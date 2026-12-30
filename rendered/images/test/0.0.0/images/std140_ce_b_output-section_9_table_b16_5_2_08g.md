@@ -1,4 +1,4 @@
-# Table B16.5.2-8g. f(ODB) Sensitivity CE500 and CE530, April 30 and July 25, Latent Coil Load (Wh,thermal)
+# Table B16.5.2-8g. f(ODB) Sensitivity CE500 and CE530, April 30 and June 25, Latent Coil Load (Wh,thermal)
 | Case           | TRNSYS-TUD | DOE-2.2 NT42j | DOE-2.1E ESTSC 120 | ENERGYPLUS | CODYRUN | HOT3000 |     |  Min |  Max | Mean | Dev % $$ |     | TEST 0.0.0 | 
 |:-------------- | ----------:| -------------:| ------------------:| ----------:| -------:| -------:| ---:| ----:| ----:| ----:| --------:| ---:| ----------:| 
 | CE500 April 30 |       3811 |          3808 |               3808 |       3772 |    3804 |    3770 |     | 3770 | 3811 | 3795 |      1.1 |     |       3808 | 

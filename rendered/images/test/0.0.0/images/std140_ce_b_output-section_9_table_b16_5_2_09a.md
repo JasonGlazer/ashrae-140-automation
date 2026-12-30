@@ -1,4 +1,4 @@
-# Table B16.5.2-9a. f(ODB) Sensitivity CE500 and CE530, April 30 and July 25, Humidity Ratio (kg/kg)
+# Table B16.5.2-9a. f(ODB) Sensitivity CE500 and CE530, April 30 and June 25, Humidity Ratio (kg/kg)
 | Case           | TRNSYS-TUD | DOE-2.2 NT42j | DOE-2.1E ESTSC 120 | ENERGYPLUS | CODYRUN | HOT3000 |     |     Min |    Max |    Mean | Dev % $$ |     | TEST 0.0.0 | 
 |:-------------- | ----------:| -------------:| ------------------:| ----------:| -------:| -------:| ---:| -------:| ------:| -------:| --------:| ---:| ----------:| 
 | CE500 April 30 |     0.0107 |        0.0110 |             0.0110 |     0.0110 |  0.0109 |  0.0160 |     |  0.0107 | 0.0160 |  0.0118 |     45.3 |     |     0.0110 | 

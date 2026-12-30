@@ -1,4 +1,4 @@
-# Table B16.5.1-8a. Sensitivities Delta COP (kWh,thermal)
+# Table B16.5.1-8a. Sensitivities Delta COP
 | Case        | CA-SIS/EDF | clim2000/EDF | DOE-2.1E/CIEMAT | DOE-2.1E/NREL | EnergyPlus/GARD | TRNSYS-ideal/TUD | TRNSYS-real/TUD |     |   Min |   Max | Dev % $$ |     | Analytical/TUD | Analytical/HTAL1 | Analytical/HTAL2 |     | TEST 0.0.0 | 
 |:----------- | ----------:| ------------:| ---------------:| -------------:| ---------------:| ----------------:| ---------------:| ---:| -----:| -----:| --------:| ---:| --------------:| ----------------:| ----------------:| ---:| ----------:| 
 | CE110-CE100 |       0.99 |         0.95 |            1.03 |          1.01 |            1.00 |             1.01 |            1.01 |     |  0.95 |  1.03 |      7.6 |     |           0.99 |             0.99 |             0.99 |     |       1.03 | 

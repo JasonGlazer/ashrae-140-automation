@@ -1,4 +1,4 @@
-# Section Thermal Fabric
+# Section 10 - Heating Equipment Performance Tests
 
 # Table B16.6-1. Total Furnace Load (GJ)
 | Case                       | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E |     |   Min |   Max |  Mean | Dev % $$ |     | Analytical/Quasi-Analytical |  TEST | 
@@ -38,7 +38,7 @@ $$ For HE1xx cases ABS[ (Max-Min) / (Analytic Solution)] and for HE2xx cases ABS
 $$ For HE1xx cases ABS[ (Max-Min) / (Analytic Solution)] and for HE2xx cases ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B16.6-3. Fuel Consumption (m3/2)
+# Table B16.6-3. Fuel Consumption (m3/s)
 | Case                       | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E |     |      Min |      Max |     Mean | Dev % $$ |     | Analytical/Quasi-Analytical |     TEST | 
 |:-------------------------- | -------------:| ----------:| --------:| ---:| --------:| --------:| --------:| --------:| ---:| ---------------------------:| --------:| 
 | HE100 100% eff.            |      0.000263 |   0.000263 | 0.000265 |     | 0.000263 | 0.000265 |          |      0.9 |     |                    0.000263 | 0.000265 | 
@@ -101,3 +101,10 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
+![figure 01](images/std140_he_output-section_10_figure_b16_6_01.png)
+![figure 02](images/std140_he_output-section_10_figure_b16_6_02.png)
+![figure 03](images/std140_he_output-section_10_figure_b16_6_03.png)
+![figure 04](images/std140_he_output-section_10_figure_b16_6_04.png)
+![figure 05](images/std140_he_output-section_10_figure_b16_6_05.png)
+![figure 06](images/std140_he_output-section_10_figure_b16_6_06.png)
+![figure 07](images/std140_he_output-section_10_figure_b16_6_07.png)

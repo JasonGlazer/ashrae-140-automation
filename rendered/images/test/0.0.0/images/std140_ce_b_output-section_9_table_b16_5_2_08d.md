@@ -1,4 +1,4 @@
-# Table B16.5.2-8d. f(ODB) Sensitivity CE500 and CE530, April 30 and July 25, Energy Consumption, Supply Fan (Wh,electrical)
+# Table B16.5.2-8d. f(ODB) Sensitivity CE500 and CE530, April 30 and June 25, Energy Consumption, Supply Fan (Wh,electrical)
 | Case           | TRNSYS-TUD | DOE-2.2 NT42j | DOE-2.1E ESTSC 120 | ENERGYPLUS | CODYRUN | HOT3000 |     | Min | Max | Mean | Dev % $$ |     | TEST 0.0.0 | 
 |:-------------- | ----------:| -------------:| ------------------:| ----------:| -------:| -------:| ---:| ---:| ---:| ----:| --------:| ---:| ----------:| 
 | CE500 April 30 |        502 |           466 |                466 |        519 |     504 |     522 |     | 466 | 522 |  497 |     11.2 |     |        466 | 
