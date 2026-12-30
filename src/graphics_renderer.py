@@ -286,6 +286,8 @@ class GraphicsRenderer(Logger):
         self.df_data = {}
         # set hatches list for visualization objects
         self.hatches = ['/', '-', 'x', '\\', '//', 'o', '||', '+', 'O', '.', '*']
+        # one more color than the plotly default, so the CE_a tested program does not repeat the first color
+        self.plotly_colors = px.colors.qualitative.Plotly + ['black']
         self.colors = ['blue', 'green', 'red', 'cyan', 'yellow', 'black', 'orange']
         self.markers = ['o', '^', 'h', 'x', 'D', '*', '>']
         self._get_data()
@@ -547,6 +549,23 @@ class GraphicsRenderer(Logger):
                 last_item = bin_item
         return key_list, val_list
 
+    @staticmethod
+    def _bar_axis_limits(values, y_plot_pad, y_min=None, y_max=None):
+        """
+        Get y axis limits for a bar plot. The axis always includes zero and every bar.
+
+        :param values: flat list of all bar values
+        :param y_plot_pad: fraction added beyond the longest bars to leave room for the value labels
+        :param y_min: extends the axis to at least this minimum
+        :param y_max: extends the axis to at least this maximum
+        :return: lower and upper limits
+        """
+        limits = [0] + [i for i in values + [y_min, y_max] if i is not None and not np.isnan(i)]
+        lower, upper = min(limits) * (1 + y_plot_pad), max(limits) * (1 + y_plot_pad)
+        # the value labels have a fixed size, so also leave room based on the full height of the axis
+        label_room = 0.03 * (upper - lower)
+        return lower - label_room if lower < 0 else 0, upper + label_room if upper > 0 else 0
+
     def _create_bar_plot(
             self, data, programs, title, xticklabels, ylabel, width=0.1, y_plot_pad=0.1,
             y_max=None, y_min=None, image_name=None):
@@ -561,8 +580,8 @@ class GraphicsRenderer(Logger):
         :param ylabel: y axis plot label
         :param width: width of bars
         :param y_plot_pad: padding between the highest bar and the top of the plot
-        :param y_max: maximum override for y axis
-        :param y_min: minimum override for y axis
+        :param y_max: extends the y axis to at least this maximum
+        :param y_min: extends the y axis to at least this minimum
         :param image_name: unique name to store the plot as a png
         :return: matplotlib fig and ax objects.
         """
@@ -592,11 +611,7 @@ class GraphicsRenderer(Logger):
         ax.set_title(title, fontsize=30)
         ax.set_xticklabels(['\n'.join(wrap(i, 15)) for i in xticklabels])
         ax.set_ylabel(ylabel, fontsize=14)
-        ymin = y_min or min([i for i in map(min, data) if not np.isnan(i)])
-        ymax = y_max or max([i for i in map(max, data) if not np.isnan(i)])
-        ax.set_ylim(
-            ymin - abs(ymin * y_plot_pad),
-            ymax + abs(ymax * y_plot_pad))
+        ax.set_ylim(*self._bar_axis_limits([j for i in data for j in i], y_plot_pad, y_min, y_max))
         fig.patch.set_facecolor('white')
         if image_name:
             self._make_image_from_plt(image_name)
@@ -619,8 +634,8 @@ class GraphicsRenderer(Logger):
         :param ylabel: y axis plot label
         :param width: width of bars
         :param y_plot_pad: padding between the highest bar and the top of the plot
-        :param y_max: maximum override for y axis
-        :param y_min: minimum override for y axis
+        :param y_max: extends the y axis to at least this maximum
+        :param y_min: extends the y axis to at least this minimum
         :param image_name: unique name to store the plot as a png
         :return: matplotlib fig and ax objects.
         """
@@ -685,11 +700,7 @@ class GraphicsRenderer(Logger):
             title_lines = len(title.split('\n'))
             fig.subplots_adjust(top=0.9 - (0.05 * title_lines), wspace=0.001)
         ax[0].set_ylabel(ylabel, fontsize=14)
-        ymin = y_min or min([j for i in data for j in map(min, i) if not np.isnan(j)])
-        ymax = y_max or max([j for i in data for j in map(max, i) if not np.isnan(j)])
-        ax[0].set_ylim(
-            ymin - abs(ymin * y_plot_pad),
-            ymax + abs(ymax * y_plot_pad))
+        ax[0].set_ylim(*self._bar_axis_limits([k for i in data for j in i for k in j], y_plot_pad, y_min, y_max))
         fig.patch.set_facecolor('white')
         if image_name:
             self._make_image_from_plt(image_name)
@@ -1017,6 +1028,19 @@ class GraphicsRenderer(Logger):
                 list_out.append('')
         return list_out
 
+    @staticmethod
+    def _plotly_title(caption):
+        """
+        Get plotly layout settings that keep a chart title inside the image and above the plot area.
+
+        :param caption: the title of the chart, may contain <br> line breaks
+        :return: dictionary of layout settings
+        """
+        lines = [line for part in caption.split('<br>') for line in wrap(part, 100)]
+        return {
+            'title': dict(text='<br>'.join(lines), font=dict(size=25), xanchor='center', x=0.5),
+            'margin': dict(t=100 + 35 * (len(lines) - 1))}
+
     def _create_plotly_bar(self, file_name, table, row_headings, column_headings, yaxis_title, caption):
         """"
         Create a plotly bar chart from a data table.
@@ -1052,8 +1076,9 @@ class GraphicsRenderer(Logger):
             row_with_heading.extend(row)
             table_with_row_headings.append(row_with_heading)
         df = pd.DataFrame(table_with_row_headings, columns=column_headings)
-        fig = px.bar(df, x="Case", y=column_headings[1:], text_auto='.2f')
-        fig.update_layout(barmode='group', title=dict(text=caption, font=dict(size=25), xanchor='center', x=0.5),
+        fig = px.bar(df, x="Case", y=column_headings[1:], text_auto='.2f',
+                     color_discrete_sequence=self.plotly_colors)
+        fig.update_layout(barmode='group', **self._plotly_title(caption),
                           yaxis_title=yaxis_title, xaxis_title="", legend_title=None)
         # fig.show() # for debugging purposes shows the figure in the browser
         # fig.write_html(file_name + '.html') # save the interactive version of the chart
@@ -1095,8 +1120,12 @@ class GraphicsRenderer(Logger):
             row_with_heading.extend(row)
             table_with_row_headings.append(row_with_heading)
         df = pd.DataFrame(table_with_row_headings, columns=column_headings)
-        fig = px.line(df, x="Hour", y=column_headings[1:], markers=True)
-        fig.update_layout(barmode='group', title=dict(text=caption, font=dict(size=25), xanchor='center', x=0.5),
+        fig = px.line(df, x="Hour", y=column_headings[1:], markers=True, color_discrete_sequence=self.plotly_colors)
+        # when each program has more than one series, keep its color and change the line style
+        for idx, trace in enumerate(fig.data):
+            trace.line.color = self.plotly_colors[idx % len(self.json_data)]
+            trace.line.dash = ['solid', 'dash'][idx // len(self.json_data)]
+        fig.update_layout(barmode='group', **self._plotly_title(caption),
                           yaxis_title=yaxis_title, xaxis_title=xaxis_title, legend_title=None)
         # fig.show() # for debugging purposes shows the figure in the browser
         # fig.write_html(file_name + '.html') # save the interactive version of the chart
@@ -1291,7 +1320,7 @@ class GraphicsRenderer(Logger):
             title='Figure B8-6. \nAverage, Minimum and Maximum Sky Temperature \nCase 600',
             xticklabels=[
                 'Average', 'Minimum', 'Maximum'],
-            ylabel='Shading Coefficient',
+            ylabel=r'Temperature ($^\circ$C)',
             y_plot_pad=0.3,
             image_name='section_7_figure_b8_6')
         return fig, ax
@@ -1349,7 +1378,7 @@ class GraphicsRenderer(Logger):
             title='Figure B8-8.  Basic: Low Mass Annual Sensible Cooling',
             xticklabels=[
                 self.case_detailed_df.loc[i, 'case_name'] for i in cases],
-            ylabel='Annual Heating Load (MWh)',
+            ylabel='Annual Cooling Load (MWh)',
             image_name='section_7_figure_b8_8')
         return fig, ax
 
@@ -1887,7 +1916,7 @@ class GraphicsRenderer(Logger):
                     '930-920 High Mass, E&W Shd., Cooling',
                 ]
             ],
-            ylabel='Load Difference (MWh)',
+            ylabel='Load Difference (kWh/h)',
             y_plot_pad=0.3,
             y_max=1.0,
             image_name='section_7_figure_b8_18')
@@ -2067,7 +2096,7 @@ class GraphicsRenderer(Logger):
                     '960-900 High Mass, Sunspace, Cooling'
                 ]
             ],
-            ylabel='Load Difference (MWh)',
+            ylabel='Load Difference (kWh/h)',
             y_plot_pad=0.3,
             image_name='section_7_figure_b8_20')
         return fig, ax
@@ -2373,7 +2402,7 @@ class GraphicsRenderer(Logger):
                 [self.case_detailed_df.loc[i, 'case_name'] for i in cases][:6],
                 [self.case_detailed_df.loc[i, 'case_name'] for i in cases][6:]
             ],
-            ylabel='Annual Heating Load (MWh)',
+            ylabel='Annual Cooling Load (MWh)',
             y_plot_pad=0.3,
             image_name='section_7_figure_b8_24')
         return fig, ax
@@ -2930,7 +2959,7 @@ class GraphicsRenderer(Logger):
                     '995-985\n985 with\nGreater\nInsulation,\nCooling',
                 ],
             ],
-            ylabel='Load Difference (MWh)',
+            ylabel='Load Difference (kWh/h)',
             y_plot_pad=0.3,
             y_max=1.25,
             y_min=-1.5,
@@ -3073,7 +3102,7 @@ class GraphicsRenderer(Logger):
                 '995-695 Mass, Heating w/ > Insul. & 20/20 Tstat',
                 '995-695 Mass, Cooling w/ > Insul. & 20/20 Tstat',
             ],
-            ylabel='Load Difference (MWh)',
+            ylabel='Load Difference (kWh/h)',
             y_plot_pad=0.1,
             image_name='section_7_figure_b8_32')
         return fig, ax
@@ -3715,8 +3744,8 @@ class GraphicsRenderer(Logger):
                 tmp_data.append(float('NaN'))
             try:
                 tmp_data.append(
-                    json_obj['conditioned_zone_loads_non_free_float']['320']['annual_heating_MWh'] - json_obj[
-                        'conditioned_zone_loads_non_free_float']['270']['annual_heating_MWh'])
+                    json_obj['conditioned_zone_loads_non_free_float']['320']['annual_cooling_MWh'] - json_obj[
+                        'conditioned_zone_loads_non_free_float']['270']['annual_cooling_MWh'])
             except (KeyError, ValueError):
                 tmp_data.append(float('NaN'))
             try:
@@ -3845,7 +3874,7 @@ class GraphicsRenderer(Logger):
             xticklabels=[
                 self.case_detailed_df.loc[i, 'case_name']
                 for i in cases],
-            ylabel='Load Difference (MWh)',
+            ylabel='Annual Heating Load (MWh)',
             image_name='section_7_figure_b8_50')
         return fig, ax
 
@@ -3874,7 +3903,7 @@ class GraphicsRenderer(Logger):
             xticklabels=[
                 self.case_detailed_df.loc[i, 'case_name']
                 for i in cases],
-            ylabel='Load Difference (MWh)',
+            ylabel='Annual Cooling Load (MWh)',
             image_name='section_7_figure_b8_51')
         return fig, ax
 
@@ -3903,7 +3932,7 @@ class GraphicsRenderer(Logger):
             xticklabels=[
                 self.case_detailed_df.loc[i, 'case_name']
                 for i in cases],
-            ylabel='Load Difference (kWh/h)',
+            ylabel='Peak Heating Load (kWh/h)',
             image_name='section_7_figure_b8_52')
         return fig, ax
 
@@ -3932,7 +3961,7 @@ class GraphicsRenderer(Logger):
             xticklabels=[
                 self.case_detailed_df.loc[i, 'case_name']
                 for i in cases],
-            ylabel='Load Difference (kWh/h)',
+            ylabel='Peak Cooling Load (kWh/h)',
             image_name='section_7_figure_b8_53')
         return fig, ax
 
@@ -4990,11 +5019,11 @@ class GraphicsRenderer(Logger):
             image_name='section_7_figure_b8_h5',
             annotations=[
                 {
-                    'text': r'Low-E (Case 600)',
+                    'text': r'Low-E (Case 660)',
                     'xy': (11, 210),
                     'fontsize': 18},
                 {
-                    'text': r'Double-Pane (Case 660)',
+                    'text': r'Double-Pane (Case 600)',
                     'xy': (11, 510),
                     'fontsize': 18},
                 {
@@ -6527,7 +6556,7 @@ class GraphicsRenderer(Logger):
 
     def render_section_tf_table_b8_1(self):
         figure_name = 'section_7_table_b8_01'
-        caption = 'Table B8-1. Annual Heating Loads (kWh)'
+        caption = 'Table B8-1. Annual Heating Loads (MWh)'
         data_table = []
         footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
         row_headings = list(self.case_map.values())
@@ -6548,7 +6577,7 @@ class GraphicsRenderer(Logger):
 
     def render_section_tf_table_b8_2(self):
         figure_name = 'section_7_table_b8_02'
-        caption = 'Table B8-2. Annual Sensible Cooling Loads (kWh)'
+        caption = 'Table B8-2. Annual Sensible Cooling Loads (MWh)'
         data_table = []
         footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
         row_headings = list(self.case_map.values())
@@ -6569,7 +6598,7 @@ class GraphicsRenderer(Logger):
 
     def render_section_tf_table_b8_3(self):
         figure_name = 'section_7_table_b8_03'
-        caption = 'Table B8-3. Annual Hourly Integrated Peak Heating Loads (kWh)'
+        caption = 'Table B8-3. Annual Hourly Integrated Peak Heating Loads (kW)'
         data_table = []
         time_stamp_table = []
         footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
@@ -6599,7 +6628,7 @@ class GraphicsRenderer(Logger):
 
     def render_section_tf_table_b8_4(self):
         figure_name = 'section_7_table_b8_04'
-        caption = 'Table B8-4. Annual Hourly Integrated Peak Sensible Cooling Loads (kWh)'
+        caption = 'Table B8-4. Annual Hourly Integrated Peak Sensible Cooling Loads (kW)'
         data_table = []
         time_stamp_table = []
         footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
@@ -7874,7 +7903,8 @@ class GraphicsRenderer(Logger):
         return
 
     def render_section_he_table_b16_6_1(self):
-        figure_name = 'section_10_table_b16_6_01'
+        table_name = 'section_10_table_b16_6_01'
+        chart_name = 'section_10_figure_b16_6_01'
         caption = 'Table B16.6-1. Total Furnace Load (GJ)'
         figure_caption = 'Figure B16.6-1. Comparison of the Energy Delivered for the Fuel-Fired Furnace Test Cases'
         yaxis_name = 'Total Furnace Load (GJ)'
@@ -7892,12 +7922,13 @@ class GraphicsRenderer(Logger):
         data_table.insert(8, [])  # add blank line as separator
         row_headings.insert(8, '')
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=2)
-        self._make_markdown_from_table(figure_name, caption, text_table_with_stats, footnotes)
-        self._create_plotly_bar(figure_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
+        self._make_markdown_from_table(table_name, caption, text_table_with_stats, footnotes)
+        self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
         return
 
     def render_section_he_table_b16_6_2(self):
-        figure_name = 'section_10_table_b16_6_02'
+        table_name = 'section_10_table_b16_6_02'
+        chart_name = 'section_10_figure_b16_6_02'
         caption = 'Table B16.6-2. Total Furnace Input (GJ)'
         figure_caption = 'Figure B16.6-2. Comparison of the Energy Consumed for the Fuel-Fired Furnace Test Cases'
         yaxis_name = 'Total Furnace Input (GJ)'
@@ -7915,12 +7946,13 @@ class GraphicsRenderer(Logger):
         data_table.insert(8, [])  # add blank line as separator
         row_headings.insert(8, '')
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=2)
-        self._make_markdown_from_table(figure_name, caption, text_table_with_stats, footnotes)
-        self._create_plotly_bar(figure_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
+        self._make_markdown_from_table(table_name, caption, text_table_with_stats, footnotes)
+        self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
         return
 
     def render_section_he_table_b16_6_3(self):
-        figure_name = 'section_10_table_b16_6_03'
+        table_name = 'section_10_table_b16_6_03'
+        chart_name = 'section_10_figure_b16_6_03'
         caption = 'Table B16.6-3. Fuel Consumption (m3/s)'
         figure_caption = 'Figure B16.6-3. Comparison of the Fuel Consumed for the Fuel-Fired Furnace Test Cases'
         yaxis_name = 'Fuel Consumption (m3/s)'
@@ -7938,15 +7970,16 @@ class GraphicsRenderer(Logger):
         data_table.insert(8, [])  # add blank line as separator
         row_headings.insert(8, '')
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=6)
-        self._make_markdown_from_table(figure_name, caption, text_table_with_stats, footnotes)
-        self._create_plotly_bar(figure_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
+        self._make_markdown_from_table(table_name, caption, text_table_with_stats, footnotes)
+        self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
         return
 
     def render_section_he_table_b16_6_4(self):
-        figure_name = 'section_10_table_b16_6_04'
+        table_name = 'section_10_table_b16_6_04'
+        chart_name = 'section_10_figure_b16_6_04'
         caption = 'Table B16.6-4. Fan Energy, both fans (kWh)'
         figure_caption = 'Figure B16.6-4. Comparison of the Fan Energy for the Fuel-Fired Furnace Test Cases'
-        yaxis_name = 'Fuel Consumption (m3/s)'
+        yaxis_name = 'Cumulative Fan Energy (kWh)'
         fan_energy_cases = {
             'HE150': 'HE150 Continuous Circ. Fan',
             'HE160': 'HE160 Cycling Circ. Fan',
@@ -7969,12 +8002,13 @@ class GraphicsRenderer(Logger):
         data_table.insert(3, [])  # add blank line as separator
         row_headings.insert(3, '')
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=1)
-        self._make_markdown_from_table(figure_name, caption, text_table_with_stats, footnotes)
-        self._create_plotly_bar(figure_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
+        self._make_markdown_from_table(table_name, caption, text_table_with_stats, footnotes)
+        self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
         return
 
     def render_section_he_table_b16_6_5(self):
-        figure_name = 'section_10_table_b16_6_05'
+        table_name = 'section_10_table_b16_6_05'
+        chart_name = 'section_10_figure_b16_6_05'
         caption = 'Table B16.6-5. Mean Zone Temperature (C)'
         figure_caption = ('Figure B16.6-5. Comparison of the Mean Zone Temperature for the Fuel-Fired Furnace '
                           'Comparative Test Cases')
@@ -7996,12 +8030,13 @@ class GraphicsRenderer(Logger):
                 row.append(json_obj['mean_zone_temperature'][case])
             data_table.append(row)
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=2)
-        self._make_markdown_from_table(figure_name, caption, text_table_with_stats, footnotes)
-        self._create_plotly_bar(figure_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
+        self._make_markdown_from_table(table_name, caption, text_table_with_stats, footnotes)
+        self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
         return
 
     def render_section_he_table_b16_6_6(self):
-        figure_name = 'section_10_table_b16_6_06'
+        table_name = 'section_10_table_b16_6_06'
+        chart_name = 'section_10_figure_b16_6_06'
         caption = 'Table B16.6-6. Maximum Zone Temperature (C)'
         figure_caption = ('Figure B16.6-6. Comparison of the Maximum Zone Temperature for the Fuel-Fired Furnace '
                           'Comparative Test Cases')
@@ -8023,12 +8058,13 @@ class GraphicsRenderer(Logger):
                 row.append(json_obj['maximum_zone_temperature'][case])
             data_table.append(row)
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=2)
-        self._make_markdown_from_table(figure_name, caption, text_table_with_stats, footnotes)
-        self._create_plotly_bar(figure_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
+        self._make_markdown_from_table(table_name, caption, text_table_with_stats, footnotes)
+        self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
         return
 
     def render_section_he_table_b16_6_7(self):
-        figure_name = 'section_10_table_b16_6_07'
+        table_name = 'section_10_table_b16_6_07'
+        chart_name = 'section_10_figure_b16_6_07'
         caption = 'Table B16.6-7. Minimum Zone Temperature (C)'
         figure_caption = ('Figure B16.6-7. Comparison of the Minimum Zone Temperature for the Fuel-Fired Furnace '
                           'Comparative Test Cases')
@@ -8050,8 +8086,8 @@ class GraphicsRenderer(Logger):
                 row.append(json_obj['minimum_zone_temperature'][case])
             data_table.append(row)
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=2)
-        self._make_markdown_from_table(figure_name, caption, text_table_with_stats, footnotes)
-        self._create_plotly_bar(figure_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
+        self._make_markdown_from_table(table_name, caption, text_table_with_stats, footnotes)
+        self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
         return
 
     def render_section_ce_a_table_b16_5_1_01a(self):
@@ -8896,6 +8932,31 @@ class GraphicsRenderer(Logger):
         self._create_plotly_bar(chart_name, data_table, chart_row_headings, column_headings, yaxis_name, chart_caption)
         return
 
+    def _compressor_includes_condenser_fan(self, program, results):
+        """
+        Check if an example program reported the condenser fan energy as part of the compressor energy. EnergyPlus did
+        this, so its condenser fan results are blank. The tested program is always shown as submitted.
+
+        :param program: key of the program in json_data
+        :param results: dictionary with the compressor and condenser fan results
+        :return: True if the compressor result includes the condenser fan
+        """
+        condenser_fan = results['condenser_fan_kWh' if 'condenser_fan_kWh' in results else 'condenser_fans_Wh']
+        return program != self.model_name and math.isnan(condenser_fan)
+
+    def _get_ce_b_value(self, program, results, json_key):
+        """
+        Get a result, leaving out a compressor result that includes the condenser fan.
+
+        :param program: key of the program in json_data
+        :param results: dictionary of results that contains json_key
+        :param json_key: name of the result
+        :return: the result or NAN
+        """
+        if json_key == 'cooling_energy_compressor_kWh' and self._compressor_includes_condenser_fan(program, results):
+            return math.nan
+        return results[json_key]
+
     def render_section_ce_b_table_b16_5_2_01b(self):
         table_name = 'section_9_table_b16_5_2_01b'
         table_caption = 'Table B16.5.2-1b. Annual Space Cooling Electricity Consumption - Compressor (kWh,electrical)'
@@ -8913,7 +8974,8 @@ class GraphicsRenderer(Logger):
                 continue
             row = []
             for tst, json_obj in self.json_data.items():
-                row.append(json_obj['annual_sums_means'][case]['cooling_energy_compressor_kWh'])
+                row.append(self._get_ce_b_value(tst, json_obj['annual_sums_means'][case],
+                                                'cooling_energy_compressor_kWh'))
             data_table.append(row)
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=0)
         self._make_markdown_from_table(table_name, table_caption, text_table_with_stats, footnotes)
@@ -9234,8 +9296,8 @@ class GraphicsRenderer(Logger):
             june_25_row = []
             diff_row = []
             for tst, json_obj in self.json_data.items():
-                april_30_value = json_obj[test_name + '_avg_daily']['April 30'][json_key]
-                june_25_value = json_obj[test_name + '_avg_daily']['June 25'][json_key]
+                april_30_value = self._get_ce_b_value(tst, json_obj[test_name + '_avg_daily']['April 30'], json_key)
+                june_25_value = self._get_ce_b_value(tst, json_obj[test_name + '_avg_daily']['June 25'], json_key)
                 diff_value = june_25_value - april_30_value
                 april_30_row.append(april_30_value)
                 june_25_row.append(june_25_value)
@@ -9480,8 +9542,8 @@ class GraphicsRenderer(Logger):
                 if json_dict != 'annual_sums_means':
                     case_a_lookup = case_a_lookup[:5]
                     case_b_lookup = case_b_lookup[:5]
-                case_a_value = json_obj[json_dict][case_a_lookup][json_key]
-                case_b_value = json_obj[json_dict][case_b_lookup][json_key]
+                case_a_value = self._get_ce_b_value(tst, json_obj[json_dict][case_a_lookup], json_key)
+                case_b_value = self._get_ce_b_value(tst, json_obj[json_dict][case_b_lookup], json_key)
                 if math.isnan(case_a_value) or math.isnan(case_b_value):
                     row.append(math.nan)
                 else:
@@ -9758,8 +9820,8 @@ class GraphicsRenderer(Logger):
                 if json_dict != 'annual_sums_means':
                     case_a_lookup = case_a_lookup[:5]
                     case_b_lookup = case_b_lookup[:5]
-                case_a_value = json_obj[json_dict][case_a_lookup][json_key]
-                case_b_value = json_obj[json_dict][case_b_lookup][json_key]
+                case_a_value = self._get_ce_b_value(tst, json_obj[json_dict][case_a_lookup], json_key)
+                case_b_value = self._get_ce_b_value(tst, json_obj[json_dict][case_b_lookup], json_key)
                 if math.isnan(case_a_value) or math.isnan(case_b_value):
                     row.append(math.nan)
                 else:
@@ -9964,6 +10026,8 @@ class GraphicsRenderer(Logger):
             for tst, json_obj in self.json_data.items():
                 hour_value_a = json_obj['june28_hourly'][str(hour)][json_key_a]
                 hour_value_b = json_obj['june28_hourly'][str(hour)][json_key_b]
+                if self._compressor_includes_condenser_fan(tst, json_obj['june28_hourly'][str(hour)]):
+                    hour_value_b = 0
                 row.append(hour_value_a + hour_value_b)
             data_table.append(row)
         self._create_plotly_line(chart_name, data_table, row_headings, column_headings, yaxis, chart_caption,

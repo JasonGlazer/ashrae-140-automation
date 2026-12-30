@@ -136,7 +136,8 @@ def create_markdown(input_file):
         md_table_files = []
 
 #    img_files.sort(key=lambda x: int(re.split(r'(\d.*)', x.split('_')[-1].split('.png')[0])[1]))
-    img_files.sort()
+    # sort numbers by value so that figure 2 comes before figure 10
+    img_files.sort(key=lambda x: [int(i) if i.isdigit() else i for i in re.split(r'(\d+)', x)])
 
     sorted_files = []
     # get all tables and figures in folder
