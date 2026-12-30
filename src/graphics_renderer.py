@@ -4802,7 +4802,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H1. Case 900FF Annual Hourly Zone Air Temperature Frequency',
-            xlabel=r'Hour of Day',
+            xlabel=r'Zone Air Temperature ($^\circ$C)',
             ylabel='Number of Occurrences',
             image_name='section_7_figure_b8_h1',
             x_min=-5,
