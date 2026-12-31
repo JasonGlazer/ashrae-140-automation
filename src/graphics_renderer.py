@@ -51,6 +51,21 @@ class GraphicsRenderer(Logger):
     doe_humidity_note = ('Note: The original reference leaves CE510-CE500 blank for DOE-2.2 and DOE-2.1E. '
                          'The differences shown here use their May-Sep results.')
 
+    # alternative sky temperatures in degrees C from the test specification (Annex A1, Section A1.1.1.2), which are
+    # shown with the results of the programs in Table B8-16 and Figures B8-6, B8-H10, and B8-H11
+    test_spec_alt_name = 'TestSpec-Alt'
+    test_spec_alt_annual = {'Average': -5.9, 'Minimum': -46.85, 'Maximum': 24.62}
+    test_spec_alt_hourly = {  # hours 1 to 24
+        'feb_1': [
+            -30.282, -27.457, -33.838, -37.567, -35.023, -35.993, -38.702, -35.424, -36.869, -36.103, -34.564, -33.676,
+            -31.670, -33.237, -33.224, -33.500, -34.038, -36.346, -36.473, -36.913, -37.974, -38.906, -38.955, -38.519],
+        'may_4': [
+            3.688, 4.425, 3.894, 3.672, 3.664, 3.803, 4.321, 4.395, 4.906, 6.201, 6.976, 6.265,
+            4.191, 3.179, 1.924, 1.149, 3.298, 3.298, 2.498, 1.998, 2.006, 1.832, 0.951, 0.952],
+        'july_14': [
+            0.757, 0.163, -1.434, -2.701, -4.100, -1.779, 0.211, 1.200, 2.285, 5.059, 5.408, 5.115,
+            5.571, 4.991, 6.013, 5.456, 6.539, 5.668, 5.189, 5.718, 2.139, 2.139, 1.541, 0.448]}
+
     def __init__(
             self,
             model_results_file,
@@ -743,7 +758,13 @@ class GraphicsRenderer(Logger):
         is_unique = []
         line_counter = 0
         for i in range(len(data_x)):
-            if programs[i] not in tmp_programs:
+            if programs[i] == self.test_spec_alt_name:
+                # a separate style, so the programs keep the colors and markers that they have in the other figures
+                is_unique.append(programs[i] not in tmp_programs)
+                tmp_programs.append(programs[i])
+                tmp_markers.append('')
+                tmp_colors.append('magenta')
+            elif programs[i] not in tmp_programs:
                 tmp_programs.append(programs[i])
                 tmp_markers.append(self.markers[line_counter])
                 tmp_colors.append(self.colors[line_counter])
@@ -756,7 +777,9 @@ class GraphicsRenderer(Logger):
                 is_unique.append(False)
         # Add line plots for each program
         for dx, dy, p, c, m, u in zip(data_x, data_y, tmp_programs, tmp_colors, tmp_markers, is_unique):
-            ax.plot(dx, dy, color=c, marker=m, label=p if u else '')
+            # dashed, so the programs that use the alternative values can be seen below its line
+            line_style = '--' if p == self.test_spec_alt_name else '-'
+            ax.plot(dx, dy, color=c, marker=m, linestyle=line_style, label=p if u else '')
         # Format plot area
         ax.grid(which='major', axis='y')
         # get minimum/maximum of all x rounded to nearest ten, then increment by 5
@@ -1351,6 +1374,9 @@ class GraphicsRenderer(Logger):
                 tmp_data.append(float('NaN'))
             data.insert(idx, tmp_data)
             programs.insert(idx, json_obj['identifying_information']['software_name'])
+        # add the alternative values before the tested program
+        data.insert(len(data) - 1, [self.test_spec_alt_annual[key] for key in ('Average', 'Minimum', 'Maximum')])
+        programs.insert(len(programs) - 1, self.test_spec_alt_name)
         fig, ax = self._create_bar_plot(
             data=data,
             programs=programs,
@@ -5244,6 +5270,21 @@ class GraphicsRenderer(Logger):
                     'fontsize': 18}])
         return fig, ax
 
+    def _insert_test_spec_alt_days(self, data_x, data_y, programs, specific_days):
+        """
+        Insert the alternative hourly sky temperatures before the lines of the tested program
+
+        :param data_x: hours of each line, with one line for each program and day
+        :param data_y: sky temperatures of each line
+        :param programs: program name of each line
+        :param specific_days: days shown for each program, such as 'feb_1'
+        """
+        position = len(programs) - len(specific_days)
+        temperatures = [self.test_spec_alt_hourly[day] for day in specific_days]
+        data_x[position:position] = [list(range(1, len(values) + 1)) for values in temperatures]
+        data_y[position:position] = temperatures
+        programs[position:position] = [self.test_spec_alt_name] * len(specific_days)
+
     def render_section_tf_figure_b8_h10(self):
         """
         Render Section Thermal Fabric Figure B8-H10 by modifying fig an ax inputs from matplotlib
@@ -5268,6 +5309,7 @@ class GraphicsRenderer(Logger):
                     data_x.append([])
                     data_y.append([])
                     programs.append('NA')
+        self._insert_test_spec_alt_days(data_x, data_y, programs, specific_days)
         fig, ax = self._create_line_plot(
             data_x=data_x,
             data_y=data_y,
@@ -5313,6 +5355,7 @@ class GraphicsRenderer(Logger):
                     data_x.append([])
                     data_y.append([])
                     programs.append('NA')
+        self._insert_test_spec_alt_days(data_x, data_y, programs, specific_days)
         fig, ax = self._create_line_plot(
             data_x=data_x,
             data_y=data_y,
@@ -6539,10 +6582,12 @@ class GraphicsRenderer(Logger):
         averages.pop()
 
         # add test spec alt
-        row = ['TestSpec-Alt', 'T(C)', -5.9, -46.9, 24.6]
-        averages.append(-5.9)
-        minimums.append(-46.9)
-        maximums.append(24.6)
+        alternative = self.test_spec_alt_annual
+        row = [self.test_spec_alt_name, 'T(C)', round(alternative['Average'], 1), round(alternative['Minimum'], 1),
+               round(alternative['Maximum'], 1)]
+        averages.append(alternative['Average'])
+        minimums.append(alternative['Minimum'])
+        maximums.append(alternative['Maximum'])
         top_table.append(row)
         top_table.append(['', ])  # add blank row
 
@@ -7621,11 +7666,6 @@ class GraphicsRenderer(Logger):
             'Annual Hourly Integrated Minimum': 'Minimum',
             'Annual Hourly Integrated Maximum': 'Maximum'
         }
-        test_spec_alt = {
-            'Average': -5.9,
-            'Minimum': -46.9,
-            'Maximum': 24.6
-        }
         data_table = []
         time_stamp_table = []
         footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
@@ -7633,7 +7673,7 @@ class GraphicsRenderer(Logger):
         column_headings = ['Case']
         for _, json_obj in self.json_data.items():
             column_headings.append(json_obj['identifying_information']['software_name'])
-        column_headings.insert(len(column_headings) - 1, 'TestSpec-Alt')
+        column_headings.insert(len(column_headings) - 1, self.test_spec_alt_name)
         for case in cases.values():
             row = []
             time_stamp_row = []
@@ -7648,7 +7688,7 @@ class GraphicsRenderer(Logger):
                 else:
                     time_stamp_row.append('')
             # add the test spec column
-            row.insert(len(row) - 1, test_spec_alt[case])
+            row.insert(len(row) - 1, self.test_spec_alt_annual[case])
             time_stamp_row.insert(len(time_stamp_row) - 1, '')
             data_table.append(row)
             time_stamp_table.append(time_stamp_row)

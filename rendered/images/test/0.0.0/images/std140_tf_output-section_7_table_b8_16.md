@@ -2,8 +2,8 @@
 | Case                             | BSIMAC 9 |       CSE |      DeST | EnergyPlus |     ESP-r |    TRNSYS | TestSpec-Alt |     |   Min |   Max |  Mean | Dev % $$ |     | TestSoftware1 | 
 |:-------------------------------- | --------:| ---------:| ---------:| ----------:| ---------:| ---------:| ------------:| ---:| -----:| -----:| -----:| --------:| ---:| -------------:| 
 | Annual Hourly Integrated Average |          |      -3.9 |      -5.9 |       -2.0 |      -5.2 |      -5.1 |         -5.9 |     |  -5.9 |  -2.0 |  -4.7 |     83.2 |     |          -2.0 | 
-| Annual Hourly Integrated Minimum |          |     -46.2 |     -46.9 |      -38.0 |     -46.9 |     -46.2 |        -46.9 |     | -46.9 | -38.0 | -45.2 |     19.7 |     |         -38.0 | 
-| Annual Hourly Integrated Maximum |          |      30.1 |      24.6 |       24.7 |      26.7 |      26.0 |         24.6 |     |  24.6 |  30.1 |  26.1 |     21.0 |     |          24.7 | 
+| Annual Hourly Integrated Minimum |          |     -46.2 |     -46.9 |      -38.0 |     -46.9 |     -46.2 |        -46.9 |     | -46.9 | -38.0 | -45.2 |     19.8 |     |         -38.0 | 
+| Annual Hourly Integrated Maximum |          |      30.1 |      24.6 |       24.7 |      26.7 |      26.0 |         24.6 |     |  24.6 |  30.1 |  26.1 |     20.9 |     |          24.7 | 
 |                                  | 
 | Time Stamps                      | 
 | Month                            |   Day-Hr |    Day-Hr |    Day-Hr |     Day-Hr |    Day-Hr |    Day-Hr |       Day-Hr |     |       |       |       |          |     |        Day-Hr | 

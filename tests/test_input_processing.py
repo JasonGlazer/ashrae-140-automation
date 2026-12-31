@@ -8,6 +8,10 @@ import sys
 from argparse import Namespace
 from unittest import mock
 
+import matplotlib
+import matplotlib.pyplot as plt
+
+matplotlib.use('Agg')
 this_script_path = pathlib.Path(__file__)
 sys.path.append(str(this_script_path.parent.parent.joinpath('src', )))
 from src.main import create_images, main
@@ -177,6 +181,41 @@ class TestInputProcessor(unittest.TestCase):
         for month in ('Jul', 'Aug'):  # the peak is missing, since there is heating or it is not known
             self.assertEqual(table[month], 'nan')
             self.assertTrue(math.isnan(figure[month]))
+        return
+
+    def test_tf_sky_temperature_figures_show_the_alternative_values(self):
+        def get_results(name, temperature):
+            hours = {'hour': {str(hour): {'C': temperature} for hour in range(1, 25)}}
+            return {'identifying_information': {'software_name': name},
+                    'sky_temperature_output': {
+                        '600': {key: {'C': temperature} for key in ('Average', 'Minimum', 'Maximum')}},
+                    'specific_day_hourly_output': {
+                        '600': {'sky_temperature': dict.fromkeys(('feb_1', 'may_4', 'july_14'), hours)}}}
+
+        gr = GraphicsRenderer.__new__(GraphicsRenderer)
+        gr.json_data = {'a': get_results('Program', -10.0), 'b': get_results('Tested', -20.0)}
+        gr._create_bar_plot = mock.Mock(return_value=(None, None))
+        gr.render_section_tf_figure_b8_6()
+        arguments = gr._create_bar_plot.call_args.kwargs
+        self.assertEqual(arguments['programs'], ['Program', 'TestSpec-Alt', 'Tested'])
+        self.assertEqual(arguments['data'], [[-10.0] * 3, [-5.9, -46.85, 24.62], [-20.0] * 3])
+
+        gr._set_theme = mock.Mock(side_effect=lambda fig, ax: (fig, ax))
+        gr.colors = ['blue', 'green']
+        gr.markers = ['o', '^']
+        gr._make_image_from_plt = mock.Mock()
+        for render_function, second_day in (
+                (gr.render_section_tf_figure_b8_h10, 'may_4'), (gr.render_section_tf_figure_b8_h11, 'july_14')):
+            with self.subTest(second_day=second_day):
+                fig, ax = render_function()
+                self.addCleanup(plt.close, fig)
+                lines = ax.get_lines()
+                self.assertEqual([line.get_color() for line in lines], ['blue'] * 2 + ['magenta'] * 2 + ['green'] * 2)
+                self.assertEqual([line.get_linestyle() for line in lines], ['-', '-', '--', '--', '-', '-'])
+                self.assertEqual(ax.get_legend_handles_labels()[1], ['Program', 'TestSpec-Alt', 'Tested'])
+                for line, day in zip(lines[2:4], ('feb_1', second_day)):
+                    self.assertEqual(list(line.get_xdata()), list(range(1, 25)))
+                    self.assertEqual(list(line.get_ydata()), gr.test_spec_alt_hourly[day])
         return
 
     def get_ce_b_renderer(self, keys, programs):
