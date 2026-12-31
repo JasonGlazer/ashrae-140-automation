@@ -109,7 +109,7 @@ class GraphicsRenderer(Logger):
                     '900': ['900 South Windows', 12],
                     '910': ['910 S. Windows + Overhang', 13],
                     '920': ['920 East & West Windows', 14],
-                    '930': ['930 E&W Windows + Overhang + Fins', 15],
+                    '930': ['930 E&W Windows + Overhang & Fins', 15],
                     '940': ['940 Case 900 with Htg Temp. Setback', 16],
                     '950': ['950 Case 900 with Night Ventilation', 17],
                     '960': ['960 Sunspace', 18],
@@ -131,7 +131,7 @@ class GraphicsRenderer(Logger):
                     '310': ['310 East/West Shading', 34],
                     '320': ['320 Thermostat', 35],
                     '395': ['395 Low Mass Solid Conduction', 36],
-                    '400': ['400 Low Mass High Cond. Wall Elements', 37],
+                    '400': ['400 Low Mass High-Cond. Wall Elements', 37],
                     '410': ['410 Low Mass Infiltration', 38],
                     '420': ['420 Low Mass Internal Gains', 39],
                     '430': ['430 Low Mass Ext. Shortwave Absorptance', 40],
@@ -330,7 +330,7 @@ class GraphicsRenderer(Logger):
                 '900': '900 South Windows',
                 '910': '910 S. Windows + Overhang',
                 '920': '920 East & West Windows',
-                '930': '930 E&W Windows + Overhang + Fins',
+                '930': '930 E&W Windows + Overhang & Fins',
                 '940': '940 Case 900 with Htg Temp. Setback',
                 '950': '950 Case 900 with Night Ventilation',
                 '960': '960 Sunspace',
@@ -352,7 +352,7 @@ class GraphicsRenderer(Logger):
                 '310': '310 East/West Shading',
                 '320': '320 Thermostat',
                 '395': '395 Low Mass Solid Conduction',
-                '400': '400 Low Mass High Cond. Wall Elements',
+                '400': '400 Low Mass High-Cond. Wall Elements',
                 '410': '410 Low Mass Infiltration',
                 '420': '420 Low Mass Internal Gains',
                 '430': '430 Low Mass Ext. Shortwave Absorptance',
@@ -4267,7 +4267,7 @@ class GraphicsRenderer(Logger):
                 [self.case_detailed_df.loc[i, 'case_name'] for i in cases],
                 [self.case_detailed_df.loc[i, 'case_name'] for i in cases]
             ],
-            ylabel='Annual Heating Load (MWh)',
+            ylabel='Annual Load (MWh)',
             image_name='section_7_figure_b8_56')
         return fig, ax
 
@@ -4313,7 +4313,7 @@ class GraphicsRenderer(Logger):
                 [self.case_detailed_df.loc[i, 'case_name'] for i in cases],
                 [self.case_detailed_df.loc[i, 'case_name'] for i in cases]
             ],
-            ylabel='Peak Heating Load (kWh/h)',
+            ylabel='Peak Load (kWh/h)',
             image_name='section_7_figure_b8_57')
         return fig, ax
 
