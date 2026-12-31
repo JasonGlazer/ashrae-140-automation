@@ -47,7 +47,7 @@
 | 420 Low Mass Internal Gains                        |    6.399 | 6.834 |  7.433 |      6.906 | 7.027 |  7.236 |     | 6.399 |  7.433 |  6.973 |     14.8 |     |         6.906 | 
 | 430 Low Mass Ext. Shortwave Absorptance            |    5.171 | 5.454 |  5.954 |      5.620 | 5.545 |  5.851 |     | 5.171 |  5.954 |  5.599 |     14.0 |     |         5.620 | 
 | 440 Low Mass Cavity Albedo                         |          | 4.156 |  4.330 |      4.500 | 4.504 |  4.721 |     | 4.156 |  4.721 |  4.442 |     12.7 |     |         4.500 | 
-| 450 Constant Interior and Exterior Surf Coeffs     |    3.743 | 3.990 |  3.375 |      3.962 | 3.850 |  3.871 |     | 3.375 |  3.990 |  3.799 |     16.2 |     |         3.962 | 
+| 450 Constant Interior and Exterior Surf Coefs      |    3.743 | 3.990 |  3.375 |      3.962 | 3.850 |  3.871 |     | 3.375 |  3.990 |  3.799 |     16.2 |     |         3.962 | 
 | 460 Constant Interior Surface Coefficients         |    3.828 | 4.056 |  3.873 |      4.194 | 4.263 |  4.290 |     | 3.828 |  4.290 |  4.084 |     11.3 |     |         4.194 | 
 | 470 Constant Exterior Surface Coefficients         |    4.042 | 3.899 |  3.540 |      4.094 | 3.960 |  4.075 |     | 3.540 |  4.094 |  3.935 |     14.1 |     |         4.094 | 
 |                                                    | 
@@ -106,7 +106,7 @@ In the Dev % column, a dash (-) means it cannot be calculated because the mean i
 | 420 Low Mass Internal Gains                        |    0.228 | 0.141 | 0.119 |      0.153 | 0.142 |  0.109 |     | 0.109 | 0.228 | 0.149 |     79.8 |     |         0.153 | 
 | 430 Low Mass Ext. Shortwave Absorptance            |    1.084 | 0.906 | 0.944 |      0.856 | 0.953 |  0.739 |     | 0.739 | 1.084 | 0.914 |     37.8 |     |         0.856 | 
 | 440 Low Mass Cavity Albedo                         |          | 3.985 | 3.458 |      4.085 | 4.414 |  3.741 |     | 3.458 | 4.414 | 3.937 |     24.3 |     |         4.085 | 
-| 450 Constant Interior and Exterior Surf Coeffs     |    6.172 | 5.689 | 6.161 |      6.507 | 6.613 |  6.531 |     | 5.689 | 6.613 | 6.279 |     14.7 |     |         6.507 | 
+| 450 Constant Interior and Exterior Surf Coefs      |    6.172 | 5.689 | 6.161 |      6.507 | 6.613 |  6.531 |     | 5.689 | 6.613 | 6.279 |     14.7 |     |         6.507 | 
 | 460 Constant Interior Surface Coefficients         |    6.260 | 5.940 | 5.929 |      6.475 | 6.729 |  6.243 |     | 5.929 | 6.729 | 6.263 |     12.8 |     |         6.475 | 
 | 470 Constant Exterior Surface Coefficients         |    5.987 | 5.644 | 5.649 |      6.029 | 6.005 |  6.056 |     | 5.644 | 6.056 | 5.895 |      7.0 |     |         6.029 | 
 |                                                    | 
@@ -163,7 +163,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 420 Low Mass Internal Gains                        |     3.138 |    3.256 |    3.365 |      3.319 |     3.290 |    3.411 |     | 3.138 | 3.411 | 3.297 |      8.3 |     |         3.319 | 
 | 430 Low Mass Ext. Shortwave Absorptance            |     3.300 |    3.254 |    3.360 |      3.316 |     3.285 |    3.409 |     | 3.254 | 3.409 | 3.321 |      4.7 |     |         3.316 | 
 | 440 Low Mass Cavity Albedo                         |           |    3.027 |    3.060 |      3.219 |     3.237 |    3.374 |     | 3.027 | 3.374 | 3.183 |     10.9 |     |         3.219 | 
-| 450 Constant Interior and Exterior Surf Coeffs     |     2.989 |    2.978 |    2.753 |      3.100 |     3.042 |    3.037 |     | 2.753 | 3.100 | 2.983 |     11.6 |     |         3.100 | 
+| 450 Constant Interior and Exterior Surf Coefs      |     2.989 |    2.978 |    2.753 |      3.100 |     3.042 |    3.037 |     | 2.753 | 3.100 | 2.983 |     11.6 |     |         3.100 | 
 | 460 Constant Interior Surface Coefficients         |     3.055 |    2.971 |    2.980 |      3.091 |     3.101 |    3.160 |     | 2.971 | 3.160 | 3.060 |      6.2 |     |         3.091 | 
 | 470 Constant Exterior Surface Coefficients         |     3.118 |    3.001 |    2.807 |      3.207 |     3.169 |    3.231 |     | 2.807 | 3.231 | 3.089 |     13.7 |     |         3.207 | 
 |                                                    | 
@@ -216,7 +216,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 420 Low Mass Internal Gains                        | Dec 31-24 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 430 Low Mass Ext. Shortwave Absorptance            | Dec 31-24 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 440 Low Mass Cavity Albedo                         |           |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
-| 450 Constant Interior and Exterior Surf Coeffs     |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
+| 450 Constant Interior and Exterior Surf Coefs      |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 460 Constant Interior Surface Coefficients         |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 470 Constant Exterior Surface Coefficients         |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 |                                                    | 
@@ -275,7 +275,7 @@ In the Dev % column, a dash (-) means it cannot be calculated because the mean i
 | 420 Low Mass Internal Gains                        |     1.208 |     0.909 |     0.917 |      1.033 |      0.836 |     0.814 |     | 0.814 | 1.208 | 0.953 |     41.3 |     |         1.033 | 
 | 430 Low Mass Ext. Shortwave Absorptance            |     2.167 |     1.840 |     1.840 |      1.929 |      1.874 |     1.704 |     | 1.704 | 2.167 | 1.892 |     24.5 |     |         1.929 | 
 | 440 Low Mass Cavity Albedo                         |           |     4.666 |     3.766 |      4.686 |      4.679 |     4.308 |     | 3.766 | 4.686 | 4.421 |     20.8 |     |         4.686 | 
-| 450 Constant Interior and Exterior Surf Coeffs     |     5.812 |     6.180 |     6.063 |      6.466 |      6.501 |     6.313 |     | 5.812 | 6.501 | 6.223 |     11.1 |     |         6.466 | 
+| 450 Constant Interior and Exterior Surf Coefs      |     5.812 |     6.180 |     6.063 |      6.466 |      6.501 |     6.313 |     | 5.812 | 6.501 | 6.223 |     11.1 |     |         6.466 | 
 | 460 Constant Interior Surface Coefficients         |     5.804 |     6.243 |     5.902 |      6.374 |      6.304 |     6.069 |     | 5.804 | 6.374 | 6.116 |      9.3 |     |         6.374 | 
 | 470 Constant Exterior Surface Coefficients         |     5.695 |     6.388 |     5.570 |      6.444 |      6.407 |     6.320 |     | 5.570 | 6.444 | 6.137 |     14.2 |     |         6.444 | 
 |                                                    | 
@@ -328,7 +328,7 @@ In the Dev % column, a dash (-) means it cannot be calculated because the mean i
 | 420 Low Mass Internal Gains                        | Jun 26-17 | Jun 26-18 | Jun 26-16 |  Jun 26-18 |  Jun 26-17 | Jun 26-18 |     |       |       |       |          |     |     Jun 26-18 | 
 | 430 Low Mass Ext. Shortwave Absorptance            | Jun 26-16 | Jun 26-15 | Jun 26-15 |  Jun 26-16 |  Jul 17-14 | Jun 26-15 |     |       |       |       |          |     |     Jun 26-16 | 
 | 440 Low Mass Cavity Albedo                         |           |  Oct 1-13 | Oct 11-13 |  Oct 18-14 |  Oct 18-14 | Oct 18-14 |     |       |       |       |          |     |     Oct 18-14 | 
-| 450 Constant Interior and Exterior Surf Coeffs     | Jan 22-15 | Jan 22-14 | Jan 22-13 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
+| 450 Constant Interior and Exterior Surf Coefs      | Jan 22-15 | Jan 22-14 | Jan 22-13 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
 | 460 Constant Interior Surface Coefficients         | Jan 22-15 | Jan 22-14 | Jan 22-13 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
 | 470 Constant Exterior Surface Coefficients         | Jan 22-15 | Jan 22-14 | Jan 22-14 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
 |                                                    | 
