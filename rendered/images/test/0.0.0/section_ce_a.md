@@ -125,6 +125,8 @@ $$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 
 $$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
+
 
 # Table B16.5.1-3a. Coil Loads, Total (kWh,thermal)
 | Case                     | CA-SIS/EDF | clim2000/EDF | DOE-2.1E/CIEMAT | DOE-2.1E/NREL | EnergyPlus/GARD | TRNSYS-ideal/TUD | TRNSYS-real/TUD |     |  Min |  Max | Dev % $$ |     | Analytical/TUD | Analytical/HTAL1 | Analytical/HTAL2 |     | TEST 0.0.0 | 
@@ -187,6 +189,8 @@ $$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 | CE200 ARI  PLR=1 hi SHR  |       1222 |         1221 |            1221 |          1219 |            1210 |             1221 |            1221 |     | 1210 | 1222 |      1.0 |     |           1221 |             1221 |             1221 |     |       1221 | 
 
 $$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
+
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
 
 
 # Table B16.5.1-4. Sensible Coil Load minus Zone Load (Fan Heat) (kWh,thermal)
@@ -272,6 +276,8 @@ $$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 
 $$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
+
 
 # Table B16.5.1-6. Latent Coil Load minus Zone Load (Should be 0) (kWh,thermal)
 | Case                     | CA-SIS/EDF | clim2000/EDF | DOE-2.1E/CIEMAT | DOE-2.1E/NREL | EnergyPlus/GARD | TRNSYS-ideal/TUD | TRNSYS-real/TUD |     | Min | Max | Dev % $$ |     | Analytical/TUD | Analytical/HTAL1 | Analytical/HTAL2 |     | TEST 0.0.0 | 
@@ -281,17 +287,21 @@ $$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 | CE120 as 100 hi IDB      |          0 |            0 |               0 |             0 |               0 |                0 |               0 |     |   0 |   0 |        - |     |              0 |                0 |                0 |     |          0 | 
 | CE130 as 100 lo PLR      |          0 |            0 |               0 |             0 |               0 |                0 |               0 |     |   0 |   0 |        - |     |              0 |                0 |                0 |     |          0 | 
 | CE140 as 130 lo ODB      |          0 |            0 |               0 |             0 |               0 |                0 |               0 |     |   0 |   0 |        - |     |              0 |                0 |                0 |     |          0 | 
-| CE150 as 110 hi SHR      |          0 |            0 |               0 |             2 |              -7 |                0 |               0 |     |  -7 |   2 |        - |     |              0 |                0 |                0 |     |          0 | 
-| CE160 as 150 hi IDB      |          1 |            0 |               0 |             0 |              -7 |                0 |               0 |     |  -7 |   1 |        - |     |              0 |                0 |                0 |     |          0 | 
-| CE165 as 150 m IDB m ODB |          1 |            0 |               0 |             1 |              -6 |                0 |               0 |     |  -6 |   1 |        - |     |              0 |                0 |                0 |     |          0 | 
-| CE170 as 150 m SHR m PLR |          1 |            0 |               0 |            -1 |              -6 |                0 |               0 |     |  -6 |   1 |        - |     |              0 |                0 |                0 |     |          0 | 
-| CE180 as 150 lo SHR      |          1 |            0 |               0 |           -30 |             -13 |                0 |               0 |     | -30 |   1 |        - |     |              1 |                0 |               -1 |     |          0 | 
-| CE185 lo SHR hi ODB      |          2 |            0 |               0 |           -28 |             -11 |                0 |               0 |     | -28 |   2 |        - |     |              1 |                0 |               -1 |     |          0 | 
-| CE190 as 180 lo PLR      |          3 |            0 |               0 |            -3 |              -2 |                0 |               0 |     |  -3 |   3 |        - |     |              0 |                0 |                0 |     |          0 | 
-| CE195 as 185 lo PLR      |          3 |            0 |               0 |            -3 |              -1 |                0 |               0 |     |  -3 |   3 |        - |     |              0 |                0 |                0 |     |          0 | 
-| CE200 ARI  PLR=1 hi SHR  |          1 |            0 |               0 |            -2 |             -11 |                0 |               0 |     | -11 |   1 |        - |     |              0 |                0 |                0 |     |          0 | 
+| CE150 as 110 hi SHR      |          0 |            0 |               0 |             2 |              -7 |                0 |               0 |     |  -7 |   2 |       >> |     |              0 |                0 |                0 |     |          0 | 
+| CE160 as 150 hi IDB      |          1 |            0 |               0 |             0 |              -7 |                0 |               0 |     |  -7 |   1 |       >> |     |              0 |                0 |                0 |     |          0 | 
+| CE165 as 150 m IDB m ODB |          1 |            0 |               0 |             1 |              -6 |                0 |               0 |     |  -6 |   1 |       >> |     |              0 |                0 |                0 |     |          0 | 
+| CE170 as 150 m SHR m PLR |          1 |            0 |               0 |            -1 |              -6 |                0 |               0 |     |  -6 |   1 |       >> |     |              0 |                0 |                0 |     |          0 | 
+| CE180 as 150 lo SHR      |          1 |            0 |               0 |           -30 |             -13 |                0 |               0 |     | -30 |   1 |       >> |     |              1 |                0 |               -1 |     |          0 | 
+| CE185 lo SHR hi ODB      |          2 |            0 |               0 |           -28 |             -11 |                0 |               0 |     | -28 |   2 |       >> |     |              1 |                0 |               -1 |     |          0 | 
+| CE190 as 180 lo PLR      |          3 |            0 |               0 |            -3 |              -2 |                0 |               0 |     |  -3 |   3 |       >> |     |              0 |                0 |                0 |     |          0 | 
+| CE195 as 185 lo PLR      |          3 |            0 |               0 |            -3 |              -1 |                0 |               0 |     |  -3 |   3 |       >> |     |              0 |                0 |                0 |     |          0 | 
+| CE200 ARI  PLR=1 hi SHR  |          1 |            0 |               0 |            -2 |             -11 |                0 |               0 |     | -11 |   1 |       >> |     |              0 |                0 |                0 |     |          0 | 
 
 $$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
+
+In the Dev % column, >> means above 250%.
+
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
 
 
 # Table B16.5.1-7a. Sensitivities for Space Cooling Electricity Consumption Delta Qtot (kWh,electrical)
@@ -486,20 +496,24 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | CE140-CE130 |          0 |            0 |               0 |             0 |               0 |                0 |               0 |     |     0 |     0 |        - |     |              0 |                0 |                0 |     |          0 | 
 | CE140-CE110 |          0 |            0 |               0 |             0 |               0 |                0 |               0 |     |     0 |     0 |        - |     |              0 |                0 |                0 |     |          0 | 
 | CE150-CE110 |        739 |          739 |             739 |           742 |             733 |              739 |             739 |     |   733 |   742 |      1.2 |     |            739 |              739 |              739 |     |        739 | 
-| CE160-CE150 |          1 |            0 |               0 |            -2 |              -1 |                0 |               0 |     |    -2 |     1 |        - |     |              0 |                0 |                0 |     |          0 | 
-| CE165-CE160 |          0 |            0 |               0 |             1 |               1 |                0 |               0 |     |     0 |     1 |        - |     |              0 |                0 |                0 |     |          0 | 
-| CE170-CE150 |          1 |            0 |               0 |            -3 |               1 |                0 |               0 |     |    -3 |     1 |        - |     |              0 |                0 |                0 |     |          0 | 
+| CE160-CE150 |          1 |            0 |               0 |            -2 |              -1 |                0 |               0 |     |    -2 |     1 |       >> |     |              0 |                0 |                0 |     |          0 | 
+| CE165-CE160 |          0 |            0 |               0 |             1 |               1 |                0 |               0 |     |     0 |     1 |       >> |     |              0 |                0 |                0 |     |          0 | 
+| CE170-CE150 |          1 |            0 |               0 |            -3 |               1 |                0 |               0 |     |    -3 |     1 |       >> |     |              0 |                0 |                0 |     |          0 | 
 | CE180-CE150 |       2219 |         2218 |            2218 |          2186 |            2211 |             2218 |            2218 |     |  2186 |  2219 |      1.5 |     |           2218 |             2218 |             2217 |     |       2218 | 
 | CE180-CE170 |       2218 |         2218 |            2218 |          2189 |            2210 |             2218 |            2218 |     |  2189 |  2218 |      1.3 |     |           2218 |             2218 |             2217 |     |       2218 | 
-| CE185-CE180 |          1 |            0 |               0 |             2 |               2 |                0 |               0 |     |     0 |     2 |        - |     |              0 |                0 |                0 |     |          0 | 
+| CE185-CE180 |          1 |            0 |               0 |             2 |               2 |                0 |               0 |     |     0 |     2 |       >> |     |              0 |                0 |                0 |     |          0 | 
 | CE190-CE180 |      -2588 |        -2587 |           -2587 |         -2562 |           -2576 |            -2587 |           -2587 |     | -2588 | -2562 |      1.0 |     |          -2588 |            -2587 |            -2586 |     |      -2587 | 
 | CE190-CE140 |        370 |          370 |             370 |           366 |             368 |              370 |             370 |     |   366 |   370 |      1.0 |     |            370 |              370 |              370 |     |        370 | 
-| CE195-CE190 |          0 |            0 |               0 |             0 |               0 |                0 |               0 |     |     0 |     0 |        - |     |              0 |                0 |                0 |     |          0 | 
+| CE195-CE190 |          0 |            0 |               0 |             0 |               0 |                0 |               0 |     |     0 |     0 |       >> |     |              0 |                0 |                0 |     |          0 | 
 | CE195-CE185 |      -2589 |        -2587 |           -2587 |         -2563 |           -2578 |            -2587 |           -2587 |     | -2589 | -2563 |      1.0 |     |          -2588 |            -2587 |            -2587 |     |      -2587 | 
 | CE195-CE130 |        370 |          370 |             370 |           367 |             368 |              370 |             370 |     |   367 |   370 |      0.9 |     |            370 |              370 |              370 |     |        370 | 
 | CE200-CE100 |       1222 |         1221 |            1221 |          1219 |            1210 |             1221 |            1221 |     |  1210 |  1222 |      1.0 |     |           1221 |             1221 |             1221 |     |       1221 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+
+In the Dev % column, >> means above 250%.
+
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
 
 
 # Table B16.5.1-9a. Indoor Drybulb Temperature: Mean (C)
@@ -543,6 +557,8 @@ $$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 
 $$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
+
 
 # Table B16.5.1-10a. Humidity Ratio: Mean
 | Case                     | CA-SIS/EDF | clim2000/EDF | DOE-2.1E/CIEMAT | DOE-2.1E/NREL | EnergyPlus/GARD | TRNSYS-ideal/TUD | TRNSYS-real/TUD |     |    Min |    Max | Dev % $$ |     | Analytical/TUD | Analytical/HTAL1 | Analytical/HTAL2 |     | TEST 0.0.0 | 
@@ -584,6 +600,8 @@ $$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 | CE200 ARI  PLR=1 hi SHR  |      0.018 |        0.000 |           0.009 |         0.009 |           0.013 |            0.000 |           0.000 |     | 0.000 | 0.018 |        - |     |          0.000 |                  |            0.000 |     |      0.009 | 
 
 $$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
+
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
 
 
 ![figure 01](images/std140_ce_a_output-section_9_figure_b16_5_1_01.png)

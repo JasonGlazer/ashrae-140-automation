@@ -54,4 +54,6 @@
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
+
 
