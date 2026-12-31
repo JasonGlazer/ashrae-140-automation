@@ -21,6 +21,21 @@ Automation of ASHRAE 140 Testing Verification
 6. GA renders graphics based in presence of objects in processed file
 7. Tests passed, PR ready for merge.
 
+### What triggers regeneration  
+Each push to a branch other than `main` runs the `file_processing` workflow, which commits its results back to the branch.
+
+| Pushed change | Result |
+|---|---|
+| Added or changed spreadsheet in `input/` | Processed, and rendered if the processed file changes |
+| Added or changed file in `processed/` | Rendered |
+| Deleted file in `processed/` | Recreated from its spreadsheet and rendered |
+| Deleted table, figure, or section file in `rendered/images/` | That section is rendered again |
+| Changed `src/*.py`, `requirements.txt`, or the workflow itself | All sections of the `Test` program are processed and rendered |
+
+The run fails if a spreadsheet can't be read or a table or figure can't be rendered. If the branch has an open pull request, a comment shows how many outputs were expected, how many were generated, and which ones failed.
+
+To remove a program for good, delete its files from `input/`, `processed/`, and `rendered/` in the same push.
+
 ### Notes  
 - If this repository is forked, then a personal access token must be [created](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) and saved as a [repository secret](https://docs.github.com/en/actions/security-guides/encrypted-secrets#creating-encrypted-secrets-for-a-repository) name 'PAT'.  Note, only `workflow` permissions need to be granted for this token.
 

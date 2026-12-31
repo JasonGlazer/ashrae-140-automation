@@ -1,107 +1,6 @@
-# Section Thermal Fabric
+# Section 7 - Building Thermal Envelope and Fabric Load Tests
 
-# Table B16.6-1. Total Furnace Load (GJ)
-| Case                       | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E |     |   Min |   Max |  Mean | Dev % $$ |     | Analytical/Quasi-Analytical |  TEST | 
-|:-------------------------- | -------------:| ----------:| --------:| ---:| -----:| -----:| -----:| --------:| ---:| ---------------------------:| -----:| 
-| HE100 100% eff.            |         77.94 |      77.75 |    77.75 |     | 77.75 | 77.94 |       |      0.2 |     |                       77.74 | 77.75 | 
-| HE110 80% eff.             |         77.94 |      77.75 |    77.75 |     | 77.75 | 77.94 |       |      0.2 |     |                       77.74 | 77.75 | 
-| HE120 80% eff., PLR=0.4    |         31.25 |      31.10 |    31.13 |     | 31.10 | 31.25 |       |      0.5 |     |                       31.10 | 31.13 | 
-| HE130 No Load              |          0.00 |       0.00 |     0.15 |     |  0.00 |  0.15 |       |        - |     |                        0.00 |  0.15 | 
-| HE140 Periodic PLR         |         31.26 |      31.10 |    31.12 |     | 31.10 | 31.26 |       |      0.5 |     |                       31.10 | 31.12 | 
-| HE150 Continuous Circ. Fan |         29.88 |      29.59 |    29.57 |     | 29.57 | 29.88 |       |      1.1 |     |                       29.65 | 29.57 | 
-| HE160 Cycling Circ. Fan    |         31.26 |      30.46 |    30.49 |     | 30.46 | 31.26 |       |      2.6 |     |                       31.10 | 30.49 | 
-| HE170 Draft Fan            |         29.88 |      29.59 |    29.57 |     | 29.57 | 29.88 |       |      1.1 |     |                       29.65 | 29.57 | 
-|                            | 
-| HE210 Realistic Weather    |         41.36 |      42.04 |    42.06 |     | 41.36 | 42.06 | 41.82 |      1.7 |     |                             | 42.06 | 
-| HE220 Setback Thermostat   |         39.41 |      39.87 |    39.76 |     | 39.41 | 39.87 | 39.68 |      1.2 |     |                             | 39.76 | 
-| HE230 Undersized Furnace   |         34.32 |      34.59 |    34.37 |     | 34.32 | 34.59 | 34.43 |      0.8 |     |                             | 34.37 | 
-
-$$ For HE1xx cases ABS[ (Max-Min) / (Analytics Solution)] and for HE2xx cases ABS[ (Max-Min) / (Mean of Example Simulation Results)]
-
-
-# Table B16.6-2. Total Furnace Input (GJ)
-| Case                       | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E | Analytical/Quasi-Analytical |     |   Min |   Max |  Mean | Dev % $$ |     |  TEST | 
-|:-------------------------- | -------------:| ----------:| --------:| ---------------------------:| ---:| -----:| -----:| -----:| --------:| ---:| -----:| 
-| HE100 100% eff.            |         77.74 |      77.71 |    78.42 |                       77.71 |     | 77.71 | 78.42 | 77.90 |      0.9 |     | 78.42 | 
-| HE110 80% eff.             |         96.92 |      97.22 |    98.02 |                       97.22 |     | 96.92 | 98.02 | 97.34 |      1.1 |     | 98.02 | 
-| HE120 80% eff., PLR=0.4    |         38.41 |      38.27 |    38.56 |                       38.27 |     | 38.27 | 38.56 | 38.38 |      0.8 |     | 38.56 | 
-| HE130 No Load              |          0.00 |       0.00 |     0.14 |                        0.00 |     |  0.00 |  0.14 |  0.04 |    400.0 |     |  0.14 | 
-| HE140 Periodic PLR         |         39.00 |      39.00 |    38.76 |                       39.00 |     | 38.76 | 39.00 | 38.94 |      0.6 |     | 38.76 | 
-| HE150 Continuous Circ. Fan |         37.23 |      36.94 |    36.82 |                       37.02 |     | 36.82 | 37.23 | 37.00 |      1.1 |     | 36.82 | 
-| HE160 Cycling Circ. Fan    |         38.12 |      38.12 |    37.96 |                       38.09 |     | 37.96 | 38.12 | 38.07 |      0.4 |     | 37.96 | 
-| HE170 Draft Fan            |         37.23 |      36.94 |    36.82 |                       37.02 |     | 36.82 | 37.23 | 37.00 |      1.1 |     | 36.82 | 
-|                            | 
-| HE210 Realistic Weather    |         50.53 |      52.01 |    52.37 |                             |     | 50.53 | 52.37 | 51.64 |      3.6 |     | 52.37 | 
-| HE220 Setback Thermostat   |         47.87 |      49.35 |    49.47 |                             |     | 47.87 | 49.47 | 48.89 |      3.3 |     | 49.47 | 
-| HE230 Undersized Furnace   |         41.37 |      42.55 |    43.22 |                             |     | 41.37 | 43.22 | 42.38 |      4.4 |     | 43.22 | 
-
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
-
-
-# Table B16.6-3. Fuel Consumption (m3/2)
-| Case                       | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E | Analytical/Quasi-Analytical |     |      Min |      Max |     Mean | Dev % $$ |     |     TEST | 
-|:-------------------------- | -------------:| ----------:| --------:| ---------------------------:| ---:| --------:| --------:| --------:| --------:| ---:| --------:| 
-| HE100 100% eff.            |      0.000263 |   0.000263 | 0.000265 |                    0.000263 |     | 0.000263 | 0.000265 | 0.000264 |      0.9 |     | 0.000265 | 
-| HE110 80% eff.             |      0.000328 |   0.000329 | 0.000332 |                    0.000329 |     | 0.000328 | 0.000332 | 0.000329 |      1.1 |     | 0.000332 | 
-| HE120 80% eff., PLR=0.4    |      0.000130 |   0.000130 | 0.000131 |                    0.000130 |     | 0.000130 | 0.000131 | 0.000130 |      0.8 |     | 0.000131 | 
-| HE130 No Load              |      0.000000 |   0.000000 | 0.000000 |                    0.000000 |     | 0.000000 | 0.000000 | 0.000000 |        - |     | 0.000000 | 
-| HE140 Periodic PLR         |      0.000132 |   0.000132 | 0.000131 |                    0.000132 |     | 0.000131 | 0.000132 | 0.000132 |      0.6 |     | 0.000131 | 
-| HE150 Continuous Circ. Fan |      0.000126 |   0.000125 | 0.000125 |                    0.000125 |     | 0.000125 | 0.000126 | 0.000125 |      1.1 |     | 0.000125 | 
-| HE160 Cycling Circ. Fan    |      0.000129 |   0.000129 | 0.000129 |                    0.000129 |     | 0.000129 | 0.000129 | 0.000129 |      0.4 |     | 0.000129 | 
-| HE170 Draft Fan            |      0.000126 |   0.000125 | 0.000125 |                    0.000125 |     | 0.000125 | 0.000126 | 0.000125 |      1.1 |     | 0.000125 | 
-|                            | 
-| HE210 Realistic Weather    |      0.000171 |   0.000176 | 0.000177 |                             |     | 0.000171 | 0.000177 | 0.000175 |      3.5 |     | 0.000177 | 
-| HE220 Setback Thermostat   |      0.000162 |   0.000167 | 0.000167 |                             |     | 0.000162 | 0.000167 | 0.000165 |      3.3 |     | 0.000167 | 
-| HE230 Undersized Furnace   |      0.000140 |   0.000144 | 0.000146 |                             |     | 0.000140 | 0.000146 | 0.000143 |      4.3 |     | 0.000146 | 
-
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
-
-
-# Table B16.6-4. Fan Energy, both fans (kWh)
-| Case                       | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E | Analytical/Quasi-Analytical |     |   Min |   Max |  Mean | Dev % $$ |     |  TEST | 
-|:-------------------------- | -------------:| ----------:| --------:| ---------------------------:| ---:| -----:| -----:| -----:| --------:| ---:| -----:| 
-| HE150 Continuous Circ. Fan |         432.0 |      433.3 |    432.1 |                       432.0 |     | 432.0 | 433.3 | 432.3 |      0.3 |     | 432.1 | 
-| HE160 Cycling Circ. Fan    |         170.2 |      172.2 |    172.4 |                       172.8 |     | 170.2 | 172.8 | 171.9 |      1.5 |     | 172.4 | 
-| HE170 Draft Fan            |         473.4 |      473.1 |    473.1 |                       473.2 |     | 473.1 | 473.4 | 473.2 |      0.1 |     | 473.1 | 
-|                            | 
-| HE210 Realistic Weather    |         281.6 |      291.4 |    298.9 |                             |     | 281.6 | 298.9 | 290.6 |      6.0 |     | 298.9 | 
-| HE220 Setback Thermostat   |         268.3 |      276.1 |    281.2 |                             |     | 268.3 | 281.2 | 275.2 |      4.7 |     | 281.2 | 
-| HE230 Undersized Furnace   |         458.3 |      431.4 |    478.4 |                             |     | 431.4 | 478.4 | 456.0 |     10.3 |     | 478.4 | 
-
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
-
-
-# Table B16.6-5. Mean Zone Temperature (C)
-| Case                     | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E | Analytical/Quasi-Analytical |     |   Min |   Max |  Mean | Dev % $$ |     |  TEST | 
-|:------------------------ | -------------:| ----------:| --------:| ---------------------------:| ---:| -----:| -----:| -----:| --------:| ---:| -----:| 
-| HE210 Realistic Weather  |         20.01 |      20.00 |    19.98 |                             |     | 19.98 | 20.01 | 20.00 |      0.2 |     | 19.98 | 
-| HE220 Setback Thermostat |         18.75 |      18.53 |    18.53 |                             |     | 18.53 | 18.75 | 18.60 |      1.2 |     | 18.53 | 
-| HE230 Undersized Furnace |         15.48 |      15.17 |    15.64 |                             |     | 15.17 | 15.64 | 15.43 |      3.0 |     | 15.64 | 
-
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
-
-
-# Table B16.6-6. Maximum Zone Temperature (C)
-| Case                     | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E | Analytical/Quasi-Analytical |     |   Min |   Max |  Mean | Dev % $$ |     |  TEST | 
-|:------------------------ | -------------:| ----------:| --------:| ---------------------------:| ---:| -----:| -----:| -----:| --------:| ---:| -----:| 
-| HE210 Realistic Weather  |         21.45 |      20.00 |    20.06 |                             |     | 20.00 | 21.45 | 20.50 |      7.1 |     | 20.06 | 
-| HE220 Setback Thermostat |         22.70 |      20.00 |    20.11 |                             |     | 20.00 | 22.70 | 20.94 |     12.9 |     | 20.11 | 
-| HE230 Undersized Furnace |         20.14 |      20.00 |    20.06 |                             |     | 20.00 | 20.14 | 20.07 |      0.7 |     | 20.06 | 
-
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
-
-
-# Table B16.6-7. Minimum Zone Temperature (C)
-| Case                     | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E | Analytical/Quasi-Analytical |     |   Min |   Max |  Mean | Dev % $$ |     |  TEST | 
-|:------------------------ | -------------:| ----------:| --------:| ---------------------------:| ---:| -----:| -----:| -----:| --------:| ---:| -----:| 
-| HE210 Realistic Weather  |         20.00 |      20.00 |    19.89 |                             |     | 19.89 | 20.00 | 19.96 |      0.6 |     | 19.89 | 
-| HE220 Setback Thermostat |         15.00 |      15.00 |    14.94 |                             |     | 14.94 | 15.00 | 14.98 |      0.4 |     | 14.94 | 
-| HE230 Undersized Furnace |          1.45 |       4.48 |     3.22 |                             |     |  1.45 |  4.48 |  3.05 |     99.3 |     |  3.22 | 
-
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
-
-
-# Table B8-1. Annual Heating Loads (kWh)
+# Table B8-1. Annual Heating Loads (MWh)
 | Case                                               | BSIMAC 9 |   CSE |   DeST | EnergyPlus | ESP-r | TRNSYS |     |   Min |    Max |   Mean | Dev % $$ |     | TestSoftware1 | 
 |:-------------------------------------------------- | --------:| -----:| ------:| ----------:| -----:| ------:| ---:| -----:| ------:| ------:| --------:| ---:| -------------:| 
 | 600 Base Case, South Windows                       |    4.050 | 3.993 |  4.047 |      4.324 | 4.362 |  4.504 |     | 3.993 |  4.504 |  4.213 |     12.1 |     |         4.324 | 
@@ -134,7 +33,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 220 In-Depth Base Case                             |    6.377 | 6.666 |  7.178 |      6.455 | 6.726 |  6.868 |     | 6.377 |  7.178 |  6.712 |     11.9 |     |         6.455 | 
 | 230 Infiltration                                   |    9.851 | 9.812 | 10.417 |      9.930 | 9.938 | 10.234 |     | 9.812 | 10.417 | 10.031 |      6.0 |     |         9.930 | 
 | 240 Internal Gains                                 |    5.116 | 5.443 |  5.944 |      5.279 | 5.539 |  5.657 |     | 5.116 |  5.944 |  5.496 |     15.1 |     |         5.279 | 
-| 250 Exterior Shortwave Absoptance                  |    4.733 | 5.044 |  5.373 |      4.899 | 4.935 |  5.105 |     | 4.733 |  5.373 |  5.015 |     12.8 |     |         4.899 | 
+| 250 Exterior Shortwave Absorptance                 |    4.733 | 5.044 |  5.373 |      4.899 | 4.935 |  5.105 |     | 4.733 |  5.373 |  5.015 |     12.8 |     |         4.899 | 
 | 270 South Solar Windows                            |          | 4.346 |  4.273 |      4.385 | 4.576 |  4.631 |     | 4.273 |  4.631 |  4.442 |      8.1 |     |         4.385 | 
 | 280 Cavity Albedo                                  |          | 4.525 |  4.619 |      4.570 | 4.738 |  4.870 |     | 4.525 |  4.870 |  4.664 |      7.4 |     |         4.570 | 
 | 290 South Shading                                  |          | 4.424 |  4.381 |      4.424 | 4.745 |  4.725 |     | 4.381 |  4.745 |  4.540 |      8.0 |     |         4.424 | 
@@ -146,19 +45,19 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 400 Low Mass High Cond. Wall Elements              |    5.906 | 6.536 |  7.047 |      6.348 | 6.610 |  6.769 |     | 5.906 |  7.047 |  6.536 |     17.5 |     |         6.348 | 
 | 410 Low Mass Infiltration                          |    7.630 | 8.045 |  8.661 |      8.080 | 8.212 |  8.445 |     | 7.630 |  8.661 |  8.179 |     12.6 |     |         8.080 | 
 | 420 Low Mass Internal Gains                        |    6.399 | 6.834 |  7.433 |      6.906 | 7.027 |  7.236 |     | 6.399 |  7.433 |  6.973 |     14.8 |     |         6.906 | 
-| 430 Low Mass Ext. Shortwave Absoptance             |    5.171 | 5.454 |  5.954 |      5.620 | 5.545 |  5.851 |     | 5.171 |  5.954 |  5.599 |     14.0 |     |         5.620 | 
+| 430 Low Mass Ext. Shortwave Absorptance            |    5.171 | 5.454 |  5.954 |      5.620 | 5.545 |  5.851 |     | 5.171 |  5.954 |  5.599 |     14.0 |     |         5.620 | 
 | 440 Low Mass Cavity Albedo                         |          | 4.156 |  4.330 |      4.500 | 4.504 |  4.721 |     | 4.156 |  4.721 |  4.442 |     12.7 |     |         4.500 | 
 | 450 Constant Interior and Exterior Surf Coeffs     |    3.743 | 3.990 |  3.375 |      3.962 | 3.850 |  3.871 |     | 3.375 |  3.990 |  3.799 |     16.2 |     |         3.962 | 
 | 460 Constant Interior Surface Coefficients         |    3.828 | 4.056 |  3.873 |      4.194 | 4.263 |  4.290 |     | 3.828 |  4.290 |  4.084 |     11.3 |     |         4.194 | 
 | 470 Constant Exterior Surface Coefficients         |    4.042 | 3.899 |  3.540 |      4.094 | 3.960 |  4.075 |     | 3.540 |  4.094 |  3.935 |     14.1 |     |         4.094 | 
 |                                                    | 
-| 800 High Mass Hig Cond. Wall Elements              |    5.141 | 4.906 |  5.403 |      5.116 | 4.980 |  5.369 |     | 4.906 |  5.403 |  5.152 |      9.7 |     |         5.116 | 
-| 810 HIgh Mass Cavity Albedo                        |          | 2.038 |  2.454 |      2.342 | 2.185 |  2.610 |     | 2.038 |  2.610 |  2.326 |     24.6 |     |         2.342 | 
+| 800 High Mass High-Cond. Wall Elements             |    5.141 | 4.906 |  5.403 |      5.116 | 4.980 |  5.369 |     | 4.906 |  5.403 |  5.152 |      9.7 |     |         5.116 | 
+| 810 High Mass Cavity Albedo                        |          | 2.038 |  2.454 |      2.342 | 2.185 |  2.610 |     | 2.038 |  2.610 |  2.326 |     24.6 |     |         2.342 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B8-2. Annual Sensible Cooling Loads (kWh)
+# Table B8-2. Annual Sensible Cooling Loads (MWh)
 | Case                                               | BSIMAC 9 |   CSE |  DeST | EnergyPlus | ESP-r | TRNSYS |     |   Min |   Max |  Mean | Dev % $$ |     | TestSoftware1 | 
 |:-------------------------------------------------- | --------:| -----:| -----:| ----------:| -----:| ------:| ---:| -----:| -----:| -----:| --------:| ---:| -------------:| 
 | 600 Base Case, South Windows                       |    5.822 | 5.913 | 5.432 |      6.027 | 6.162 |  5.780 |     | 5.432 | 6.162 | 5.856 |     12.5 |     |         6.027 | 
@@ -191,7 +90,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 220 In-Depth Base Case                             |    0.803 | 0.611 | 0.550 |      0.610 | 0.576 |  0.498 |     | 0.498 | 0.803 | 0.608 |     50.2 |     |         0.610 | 
 | 230 Infiltration                                   |    1.184 | 0.991 | 0.929 |      0.991 | 0.955 |  0.897 |     | 0.897 | 1.184 | 0.991 |     29.0 |     |         0.991 | 
 | 240 Internal Gains                                 |    1.287 | 0.982 | 0.876 |      0.979 | 0.922 |  0.834 |     | 0.834 | 1.287 | 0.980 |     46.2 |     |         0.979 | 
-| 250 Exterior Shortwave Absoptance                  |    3.612 | 3.429 | 3.471 |      3.182 | 3.467 |  2.904 |     | 2.904 | 3.612 | 3.344 |     21.2 |     |         3.182 | 
+| 250 Exterior Shortwave Absorptance                 |    3.612 | 3.429 | 3.471 |      3.182 | 3.467 |  2.904 |     | 2.904 | 3.612 | 3.344 |     21.2 |     |         3.182 | 
 | 270 South Solar Windows                            |          | 7.271 | 6.698 |      7.522 | 7.309 |  7.288 |     | 6.698 | 7.522 | 7.217 |     11.4 |     |         7.522 | 
 | 280 Cavity Albedo                                  |          | 4.996 | 4.215 |      5.183 | 5.206 |  4.808 |     | 4.215 | 5.206 | 4.882 |     20.3 |     |         5.183 | 
 | 290 South Shading                                  |          | 5.610 | 5.310 |      5.743 | 5.321 |  5.461 |     | 5.310 | 5.743 | 5.489 |      7.9 |     |         5.743 | 
@@ -203,19 +102,19 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 400 Low Mass High Cond. Wall Elements              |    0.063 | 0.023 | 0.017 |      0.031 | 0.024 |  0.013 |     | 0.013 | 0.063 | 0.028 |    176.6 |     |         0.031 | 
 | 410 Low Mass Infiltration                          |    0.096 | 0.048 | 0.041 |      0.057 | 0.052 |  0.035 |     | 0.035 | 0.096 | 0.055 |    110.6 |     |         0.057 | 
 | 420 Low Mass Internal Gains                        |    0.228 | 0.141 | 0.119 |      0.153 | 0.142 |  0.109 |     | 0.109 | 0.228 | 0.149 |     79.8 |     |         0.153 | 
-| 430 Low Mass Ext. Shortwave Absoptance             |    1.084 | 0.906 | 0.944 |      0.856 | 0.953 |  0.739 |     | 0.739 | 1.084 | 0.914 |     37.8 |     |         0.856 | 
+| 430 Low Mass Ext. Shortwave Absorptance            |    1.084 | 0.906 | 0.944 |      0.856 | 0.953 |  0.739 |     | 0.739 | 1.084 | 0.914 |     37.8 |     |         0.856 | 
 | 440 Low Mass Cavity Albedo                         |          | 3.985 | 3.458 |      4.085 | 4.414 |  3.741 |     | 3.458 | 4.414 | 3.937 |     24.3 |     |         4.085 | 
 | 450 Constant Interior and Exterior Surf Coeffs     |    6.172 | 5.689 | 6.161 |      6.507 | 6.613 |  6.531 |     | 5.689 | 6.613 | 6.279 |     14.7 |     |         6.507 | 
 | 460 Constant Interior Surface Coefficients         |    6.260 | 5.940 | 5.929 |      6.475 | 6.729 |  6.243 |     | 5.929 | 6.729 | 6.263 |     12.8 |     |         6.475 | 
 | 470 Constant Exterior Surface Coefficients         |    5.987 | 5.644 | 5.649 |      6.029 | 6.005 |  6.056 |     | 5.644 | 6.056 | 5.895 |      7.0 |     |         6.029 | 
 |                                                    | 
-| 800 High Mass Hig Cond. Wall Elements              |    0.473 | 0.380 | 0.362 |      0.374 | 0.391 |  0.282 |     | 0.282 | 0.473 | 0.377 |     50.6 |     |         0.374 | 
-| 810 HIgh Mass Cavity Albedo                        |          | 1.481 | 1.357 |      1.508 | 1.606 |  1.295 |     | 1.295 | 1.606 | 1.449 |     21.5 |     |         1.508 | 
+| 800 High Mass High-Cond. Wall Elements             |    0.473 | 0.380 | 0.362 |      0.374 | 0.391 |  0.282 |     | 0.282 | 0.473 | 0.377 |     50.6 |     |         0.374 | 
+| 810 High Mass Cavity Albedo                        |          | 1.481 | 1.357 |      1.508 | 1.606 |  1.295 |     | 1.295 | 1.606 | 1.449 |     21.5 |     |         1.508 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B8-3. Annual Hourly Integrated Peak Heating Loads (kWh)
+# Table B8-3. Annual Hourly Integrated Peak Heating Loads (kW)
 | Case                                               |  BSIMAC 9 |      CSE |     DeST | EnergyPlus |     ESP-r |   TRNSYS |     |   Min |   Max |  Mean | Dev % $$ |     | TestSoftware1 | 
 |:-------------------------------------------------- | ---------:| --------:| --------:| ----------:| ---------:| --------:| ---:| -----:| -----:| -----:| --------:| ---:| -------------:| 
 | 600 Base Case, South Windows                       |     3.255 |    3.020 |    3.035 |      3.204 |     3.228 |    3.359 |     | 3.020 | 3.359 | 3.184 |     10.6 |     |         3.204 | 
@@ -248,7 +147,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 220 In-Depth Base Case                             |     2.631 |    2.839 |    2.863 |      2.692 |     2.788 |    2.879 |     | 2.631 | 2.879 | 2.782 |      8.9 |     |         2.692 | 
 | 230 Infiltration                                   |     4.219 |    4.133 |    4.223 |      4.316 |     4.160 |    4.315 |     | 4.133 | 4.316 | 4.228 |      4.3 |     |         4.316 | 
 | 240 Internal Gains                                 |     2.431 |    2.651 |    2.685 |      2.507 |     2.605 |    2.693 |     | 2.431 | 2.693 | 2.595 |     10.1 |     |         2.507 | 
-| 250 Exterior Shortwave Absoptance                  |     2.631 |    2.837 |    2.855 |      2.687 |     2.780 |    2.874 |     | 2.631 | 2.874 | 2.777 |      8.8 |     |         2.687 | 
+| 250 Exterior Shortwave Absorptance                 |     2.631 |    2.837 |    2.855 |      2.687 |     2.780 |    2.874 |     | 2.631 | 2.874 | 2.777 |      8.8 |     |         2.687 | 
 | 270 South Solar Windows                            |           |    2.611 |    2.560 |      2.597 |     2.748 |    2.843 |     | 2.560 | 2.843 | 2.672 |     10.6 |     |         2.597 | 
 | 280 Cavity Albedo                                  |           |    2.612 |    2.568 |      2.602 |     2.752 |    2.849 |     | 2.568 | 2.849 | 2.677 |     10.5 |     |         2.602 | 
 | 290 South Shading                                  |           |    2.611 |    2.561 |      2.583 |     2.750 |    2.843 |     | 2.561 | 2.843 | 2.670 |     10.6 |     |         2.583 | 
@@ -260,14 +159,14 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 400 Low Mass High Cond. Wall Elements              |     2.559 |    2.839 |    2.863 |      2.692 |     2.788 |    2.879 |     | 2.559 | 2.879 | 2.770 |     11.5 |     |         2.692 | 
 | 410 Low Mass Infiltration                          |     3.338 |    3.441 |    3.543 |      3.504 |     3.473 |    3.597 |     | 3.338 | 3.597 | 3.483 |      7.4 |     |         3.504 | 
 | 420 Low Mass Internal Gains                        |     3.138 |    3.256 |    3.365 |      3.319 |     3.290 |    3.411 |     | 3.138 | 3.411 | 3.297 |      8.3 |     |         3.319 | 
-| 430 Low Mass Ext. Shortwave Absoptance             |     3.300 |    3.254 |    3.360 |      3.316 |     3.285 |    3.409 |     | 3.254 | 3.409 | 3.321 |      4.7 |     |         3.316 | 
+| 430 Low Mass Ext. Shortwave Absorptance            |     3.300 |    3.254 |    3.360 |      3.316 |     3.285 |    3.409 |     | 3.254 | 3.409 | 3.321 |      4.7 |     |         3.316 | 
 | 440 Low Mass Cavity Albedo                         |           |    3.027 |    3.060 |      3.219 |     3.237 |    3.374 |     | 3.027 | 3.374 | 3.183 |     10.9 |     |         3.219 | 
 | 450 Constant Interior and Exterior Surf Coeffs     |     2.989 |    2.978 |    2.753 |      3.100 |     3.042 |    3.037 |     | 2.753 | 3.100 | 2.983 |     11.6 |     |         3.100 | 
 | 460 Constant Interior Surface Coefficients         |     3.055 |    2.971 |    2.980 |      3.091 |     3.101 |    3.160 |     | 2.971 | 3.160 | 3.060 |      6.2 |     |         3.091 | 
 | 470 Constant Exterior Surface Coefficients         |     3.118 |    3.001 |    2.807 |      3.207 |     3.169 |    3.231 |     | 2.807 | 3.231 | 3.089 |     13.7 |     |         3.207 | 
 |                                                    | 
-| 800 High Mass Hig Cond. Wall Elements              |     2.957 |    2.778 |    2.864 |      2.924 |     2.840 |    2.967 |     | 2.778 | 2.967 | 2.888 |      6.6 |     |         2.924 | 
-| 810 HIgh Mass Cavity Albedo                        |           |    2.500 |    2.512 |      2.749 |     2.695 |    2.845 |     | 2.500 | 2.845 | 2.660 |     13.0 |     |         2.749 | 
+| 800 High Mass High-Cond. Wall Elements             |     2.957 |    2.778 |    2.864 |      2.924 |     2.840 |    2.967 |     | 2.778 | 2.967 | 2.888 |      6.6 |     |         2.924 | 
+| 810 High Mass Cavity Albedo                        |           |    2.500 |    2.512 |      2.749 |     2.695 |    2.845 |     | 2.500 | 2.845 | 2.660 |     13.0 |     |         2.749 | 
 |                                                    | 
 | Time Stamps                                        | 
 | Month                                              |    Day-Hr |   Day-Hr |   Day-Hr |     Day-Hr |    Day-Hr |   Day-Hr |     |       |       |       |          |     |        Day-Hr | 
@@ -301,7 +200,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 220 In-Depth Base Case                             |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 230 Infiltration                                   | Dec 31-24 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 240 Internal Gains                                 |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
-| 250 Exterior Shortwave Absoptance                  |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
+| 250 Exterior Shortwave Absorptance                 |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 270 South Solar Windows                            |           |  Jan 1-2 |  Jan 1-1 |  Dec 31-24 |   Jan 1-1 |  Jan 1-2 |     |       |       |       |          |     |     Dec 31-24 | 
 | 280 Cavity Albedo                                  |           |  Jan 1-2 |  Jan 1-1 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 290 South Shading                                  |           |  Jan 1-2 |  Jan 1-1 |  Dec 31-24 |   Jan 1-1 |  Jan 1-2 |     |       |       |       |          |     |     Dec 31-24 | 
@@ -313,19 +212,19 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 400 Low Mass High Cond. Wall Elements              |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 410 Low Mass Infiltration                          | Dec 31-24 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 420 Low Mass Internal Gains                        | Dec 31-24 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
-| 430 Low Mass Ext. Shortwave Absoptance             | Dec 31-24 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
+| 430 Low Mass Ext. Shortwave Absorptance            | Dec 31-24 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 440 Low Mass Cavity Albedo                         |           |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 450 Constant Interior and Exterior Surf Coeffs     |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 460 Constant Interior Surface Coefficients         |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 470 Constant Exterior Surface Coefficients         |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 |                                                    | 
-| 800 High Mass Hig Cond. Wall Elements              | Dec 31-24 |  Feb 9-6 |  Feb 9-5 |    Feb 9-6 |   Feb 9-7 |  Feb 9-6 |     |       |       |       |          |     |       Feb 9-6 | 
-| 810 HIgh Mass Cavity Albedo                        |           |  Feb 9-6 |  Feb 9-5 |    Feb 9-6 |   Feb 9-7 |  Feb 9-6 |     |       |       |       |          |     |       Feb 9-6 | 
+| 800 High Mass High-Cond. Wall Elements             | Dec 31-24 |  Feb 9-6 |  Feb 9-5 |    Feb 9-6 |   Feb 9-7 |  Feb 9-6 |     |       |       |       |          |     |       Feb 9-6 | 
+| 810 High Mass Cavity Albedo                        |           |  Feb 9-6 |  Feb 9-5 |    Feb 9-6 |   Feb 9-7 |  Feb 9-6 |     |       |       |       |          |     |       Feb 9-6 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B8-4. Annual Hourly Integrated Peak Sensible Cooling Loads (kWh)
+# Table B8-4. Annual Hourly Integrated Peak Sensible Cooling Loads (kW)
 | Case                                               |  BSIMAC 9 |       CSE |      DeST | EnergyPlus |      ESP-r |    TRNSYS |     |   Min |   Max |  Mean | Dev % $$ |     | TestSoftware1 | 
 |:-------------------------------------------------- | ---------:| ---------:| ---------:| ----------:| ----------:| ---------:| ---:| -----:| -----:| -----:| --------:| ---:| -------------:| 
 | 600 Base Case, South Windows                       |     5.650 |     6.481 |     5.422 |      6.352 |      6.193 |     6.046 |     | 5.422 | 6.481 | 6.024 |     17.6 |     |         6.352 | 
@@ -358,7 +257,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 220 In-Depth Base Case                             |     1.336 |     1.108 |     1.040 |      1.184 |      1.012 |     0.968 |     | 0.968 | 1.336 | 1.108 |     33.2 |     |         1.184 | 
 | 230 Infiltration                                   |     1.994 |     1.728 |     1.734 |      1.841 |      1.701 |     1.694 |     | 1.694 | 1.994 | 1.782 |     16.9 |     |         1.841 | 
 | 240 Internal Gains                                 |     1.534 |     1.295 |     1.218 |      1.366 |      1.192 |     1.150 |     | 1.150 | 1.534 | 1.292 |     29.7 |     |         1.366 | 
-| 250 Exterior Shortwave Absoptance                  |     2.913 |     2.790 |     2.751 |      2.867 |      3.034 |     2.688 |     | 2.688 | 3.034 | 2.840 |     12.2 |     |         2.867 | 
+| 250 Exterior Shortwave Absorptance                 |     2.913 |     2.790 |     2.751 |      2.867 |      3.034 |     2.688 |     | 2.688 | 3.034 | 2.840 |     12.2 |     |         2.867 | 
 | 270 South Solar Windows                            |           |     7.011 |     5.832 |      6.839 |      6.613 |     6.637 |     | 5.832 | 7.011 | 6.586 |     17.9 |     |         6.839 | 
 | 280 Cavity Albedo                                  |           |     4.765 |     3.768 |      4.727 |      4.676 |     4.400 |     | 3.768 | 4.765 | 4.467 |     22.3 |     |         4.727 | 
 | 290 South Shading                                  |           |     6.872 |     5.739 |      6.595 |      6.411 |     6.402 |     | 5.739 | 6.872 | 6.404 |     17.7 |     |         6.595 | 
@@ -370,14 +269,14 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 400 Low Mass High Cond. Wall Elements              |     0.798 |     0.494 |     0.457 |      0.607 |      0.456 |     0.372 |     | 0.372 | 0.798 | 0.531 |     80.3 |     |         0.607 | 
 | 410 Low Mass Infiltration                          |     1.011 |     0.700 |     0.709 |      0.828 |      0.624 |     0.604 |     | 0.604 | 1.011 | 0.746 |     54.6 |     |         0.828 | 
 | 420 Low Mass Internal Gains                        |     1.208 |     0.909 |     0.917 |      1.033 |      0.836 |     0.814 |     | 0.814 | 1.208 | 0.953 |     41.3 |     |         1.033 | 
-| 430 Low Mass Ext. Shortwave Absoptance             |     2.167 |     1.840 |     1.840 |      1.929 |      1.874 |     1.704 |     | 1.704 | 2.167 | 1.892 |     24.5 |     |         1.929 | 
+| 430 Low Mass Ext. Shortwave Absorptance            |     2.167 |     1.840 |     1.840 |      1.929 |      1.874 |     1.704 |     | 1.704 | 2.167 | 1.892 |     24.5 |     |         1.929 | 
 | 440 Low Mass Cavity Albedo                         |           |     4.666 |     3.766 |      4.686 |      4.679 |     4.308 |     | 3.766 | 4.686 | 4.421 |     20.8 |     |         4.686 | 
 | 450 Constant Interior and Exterior Surf Coeffs     |     5.812 |     6.180 |     6.063 |      6.466 |      6.501 |     6.313 |     | 5.812 | 6.501 | 6.223 |     11.1 |     |         6.466 | 
 | 460 Constant Interior Surface Coefficients         |     5.804 |     6.243 |     5.902 |      6.374 |      6.304 |     6.069 |     | 5.804 | 6.374 | 6.116 |      9.3 |     |         6.374 | 
 | 470 Constant Exterior Surface Coefficients         |     5.695 |     6.388 |     5.570 |      6.444 |      6.407 |     6.320 |     | 5.570 | 6.444 | 6.137 |     14.2 |     |         6.444 | 
 |                                                    | 
-| 800 High Mass Hig Cond. Wall Elements              |     1.286 |     1.102 |     1.157 |      1.046 |      1.052 |     0.936 |     | 0.936 | 1.286 | 1.096 |     32.0 |     |         1.046 | 
-| 810 HIgh Mass Cavity Albedo                        |           |     2.410 |     1.940 |      2.270 |      2.179 |     2.113 |     | 1.940 | 2.410 | 2.183 |     21.6 |     |         2.270 | 
+| 800 High Mass High-Cond. Wall Elements             |     1.286 |     1.102 |     1.157 |      1.046 |      1.052 |     0.936 |     | 0.936 | 1.286 | 1.096 |     32.0 |     |         1.046 | 
+| 810 High Mass Cavity Albedo                        |           |     2.410 |     1.940 |      2.270 |      2.179 |     2.113 |     | 1.940 | 2.410 | 2.183 |     21.6 |     |         2.270 | 
 |                                                    | 
 | Time Stamps                                        | 
 | Month                                              |    Day-Hr |    Day-Hr |    Day-Hr |     Day-Hr |     Day-Hr |    Day-Hr |     |       |       |       |          |     |        Day-Hr | 
@@ -411,7 +310,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 220 In-Depth Base Case                             | Jun 26-18 | Jun 13-15 | Jun 26-16 |  Jun 26-18 |  Jun 14-15 | Jun 26-18 |     |       |       |       |          |     |     Jun 26-18 | 
 | 230 Infiltration                                   | Jun 26-17 | Jun 26-17 | Jun 26-16 |  Jun 26-17 |  Jun 26-17 | Jun 26-17 |     |       |       |       |          |     |     Jun 26-17 | 
 | 240 Internal Gains                                 | Jun 26-18 | Jun 13-15 | Jun 26-16 |  Jun 26-18 |  Jun 14-15 | Jun 26-18 |     |       |       |       |          |     |     Jun 26-18 | 
-| 250 Exterior Shortwave Absoptance                  | Sep 12-14 | Sep 12-14 |  Sep 3-14 |  Sep 12-14 | Sept 12-14 | Sep 12-14 |     |       |       |       |          |     |     Sep 12-14 | 
+| 250 Exterior Shortwave Absorptance                 | Sep 12-14 | Sep 12-14 |  Sep 3-14 |  Sep 12-14 | Sept 12-14 | Sep 12-14 |     |       |       |       |          |     |     Sep 12-14 | 
 | 270 South Solar Windows                            |           | Jan 22-14 | Jan 22-14 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
 | 280 Cavity Albedo                                  |           | Jan 22-14 |  Dec 1-13 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
 | 290 South Shading                                  |           | Jan 22-14 | Jan 22-14 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
@@ -423,14 +322,14 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 400 Low Mass High Cond. Wall Elements              | Jun 26-18 | Jun 14-15 | Jun 26-17 |  Jun 26-18 |   Aug 5-17 | Jun 14-17 |     |       |       |       |          |     |     Jun 26-18 | 
 | 410 Low Mass Infiltration                          | Jun 26-17 | Jun 26-18 | Jun 26-16 |  Jun 26-18 |  Jun 26-18 | Jun 26-18 |     |       |       |       |          |     |     Jun 26-18 | 
 | 420 Low Mass Internal Gains                        | Jun 26-17 | Jun 26-18 | Jun 26-16 |  Jun 26-18 |  Jun 26-17 | Jun 26-18 |     |       |       |       |          |     |     Jun 26-18 | 
-| 430 Low Mass Ext. Shortwave Absoptance             | Jun 26-16 | Jun 26-15 | Jun 26-15 |  Jun 26-16 |  Jul 17-14 | Jun 26-15 |     |       |       |       |          |     |     Jun 26-16 | 
+| 430 Low Mass Ext. Shortwave Absorptance            | Jun 26-16 | Jun 26-15 | Jun 26-15 |  Jun 26-16 |  Jul 17-14 | Jun 26-15 |     |       |       |       |          |     |     Jun 26-16 | 
 | 440 Low Mass Cavity Albedo                         |           |  Oct 1-13 | Oct 11-13 |  Oct 18-14 |  Oct 18-14 | Oct 18-14 |     |       |       |       |          |     |     Oct 18-14 | 
 | 450 Constant Interior and Exterior Surf Coeffs     | Jan 22-15 | Jan 22-14 | Jan 22-13 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
 | 460 Constant Interior Surface Coefficients         | Jan 22-15 | Jan 22-14 | Jan 22-13 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
 | 470 Constant Exterior Surface Coefficients         | Jan 22-15 | Jan 22-14 | Jan 22-14 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
 |                                                    | 
-| 800 High Mass Hig Cond. Wall Elements              | Jun 26-16 |  Aug 5-15 |  Aug 5-14 |  Jun 26-16 |   Aug 5-15 |  Aug 5-15 |     |       |       |       |          |     |     Jun 26-16 | 
-| 810 HIgh Mass Cavity Albedo                        |           |  Sep 4-15 | Sep 11-14 |  Sep 11-15 |   Sep 4-15 | Sep 11-15 |     |       |       |       |          |     |     Sep 11-15 | 
+| 800 High Mass High-Cond. Wall Elements             | Jun 26-16 |  Aug 5-15 |  Aug 5-14 |  Jun 26-16 |   Aug 5-15 |  Aug 5-15 |     |       |       |       |          |     |     Jun 26-16 | 
+| 810 High Mass Cavity Albedo                        |           |  Sep 4-15 | Sep 11-14 |  Sep 11-15 |   Sep 4-15 | Sep 11-15 |     |       |       |       |          |     |     Sep 11-15 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
@@ -525,7 +424,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 670 - 600 Heat, 1-Pane Win.  |    0.717 |  0.665 |  0.522 |      0.596 |  0.358 |  0.418 |     |  0.358 |  0.717 |  0.546 |     65.7 |     |         0.596 | 
 | 680 - 600 Heat, > Ins. 20/27 |    0.116 |  0.517 |  0.500 |      0.417 |  0.368 |  0.530 |     |  0.116 |  0.530 |  0.408 |    101.6 |     |         0.417 | 
 | 685 - 600 Heat, 20/20 tstat  |    3.308 |  2.946 |  2.806 |      3.092 |  2.960 |  3.072 |     |  2.806 |  3.308 |  3.031 |     16.6 |     |         3.092 | 
-| 695 - 685 Heat, > Ins. 20/20 |   -0.375 |  0.115 |  0.148 |      0.053 |  0.028 |  0.188 |     | -0.375 |  0.188 |  0.026 |   2164.0 |     |         0.053 | 
+| 695 - 685 Heat, > Ins. 20/20 |   -0.375 |  0.115 |  0.148 |      0.053 |  0.028 |  0.188 |     | -0.375 |  0.188 |  0.026 |        - |     |         0.053 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
@@ -533,14 +432,14 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 # Table B8-6c. Low Mass Basic Sensitivity Tests - Peak Heating (kW)
 | Case                         | BSIMAC 9 |    CSE |   DeST | EnergyPlus |  ESP-r | TRNSYS |     |    Min |    Max |   Mean | Dev % $$ |     | TestSoftware1 | 
 |:---------------------------- | --------:| ------:| ------:| ----------:| ------:| ------:| ---:| ------:| ------:| ------:| --------:| ---:| -------------:| 
-| 610 - 600 Heat, S. Shade     |   -0.089 |  0.001 |  0.004 |     -0.013 |  0.005 |  0.001 |     | -0.089 |  0.005 | -0.015 |    616.7 |     |        -0.012 | 
-| 620 - 600 Heat, E&W Orient   |   -0.110 |  0.018 |  0.033 |      0.025 |  0.025 |  0.026 |     | -0.110 |  0.033 |  0.003 |   5355.3 |     |         0.025 | 
-| 630 - 620 Heat, E&W Shade    |    0.107 |  0.002 |  0.004 |     -0.023 |  0.006 |  0.003 |     | -0.023 |  0.107 |  0.016 |    786.0 |     |        -0.022 | 
+| 610 - 600 Heat, S. Shade     |   -0.089 |  0.001 |  0.004 |     -0.013 |  0.005 |  0.001 |     | -0.089 |  0.005 | -0.015 |        - |     |        -0.012 | 
+| 620 - 600 Heat, E&W Orient   |   -0.110 |  0.018 |  0.033 |      0.025 |  0.025 |  0.026 |     | -0.110 |  0.033 |  0.003 |        - |     |         0.025 | 
+| 630 - 620 Heat, E&W Shade    |    0.107 |  0.002 |  0.004 |     -0.023 |  0.006 |  0.003 |     | -0.023 |  0.107 |  0.016 |        - |     |        -0.022 | 
 | 640 - 600 Heat, Htg. Setback |    1.378 |  1.202 |  1.623 |      1.354 |  0.873 |  0.680 |     |  0.680 |  1.623 |  1.185 |     79.6 |     |         1.355 | 
 | 660 - 600 Heat, Low-E Win.   |   -0.635 | -0.262 | -0.237 |     -0.373 | -0.382 | -0.404 |     | -0.635 | -0.237 | -0.382 |    104.1 |     |        -0.373 | 
 | 670 - 600 Heat, 1-Pane Win.  |    0.867 |  0.635 |  0.777 |      0.649 |  0.764 |  0.862 |     |  0.635 |  0.867 |  0.759 |     30.5 |     |         0.650 | 
 | 680 - 600 Heat, > Ins. 20/27 |   -1.129 | -1.243 | -1.224 |     -1.152 | -1.206 | -1.244 |     | -1.244 | -1.129 | -1.200 |      9.6 |     |        -1.152 | 
-| 685 - 600 Heat, 20/20 tstat  |   -0.086 |  0.012 |  0.019 |      0.019 |  0.019 |  0.016 |     | -0.086 |  0.019 | -0.000 |  29982.6 |     |         0.019 | 
+| 685 - 600 Heat, 20/20 tstat  |   -0.086 |  0.012 |  0.019 |      0.019 |  0.019 |  0.016 |     | -0.086 |  0.019 |  0.000 |        - |     |         0.019 | 
 | 695 - 685 Heat, > Ins. 20/20 |   -1.031 | -1.237 | -1.199 |     -1.151 | -1.222 | -1.257 |     | -1.257 | -1.031 | -1.183 |     19.1 |     |        -1.151 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
@@ -600,13 +499,13 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | Case                          | BSIMAC 9 |    CSE |   DeST | EnergyPlus |  ESP-r | TRNSYS |     |    Min |    Max |   Mean | Dev % $$ |     | TestSoftware1 | 
 |:----------------------------- | --------:| ------:| ------:| ----------:| ------:| ------:| ---:| ------:| ------:| ------:| --------:| ---:| -------------:| 
 | 900 - 600 Mass, Heat          |   -0.704 | -0.577 | -0.582 |     -0.517 | -0.595 | -0.580 |     | -0.704 | -0.517 | -0.593 |     31.6 |     |        -0.517 | 
-| 910 - 900 Heat, S.Shade       |    0.210 |  0.026 |  0.021 |      0.011 |  0.051 |  0.021 |     |  0.011 |  0.210 |  0.057 |    350.6 |     |         0.012 | 
+| 910 - 900 Heat, S.Shade       |    0.210 |  0.026 |  0.021 |      0.011 |  0.051 |  0.021 |     |  0.011 |  0.210 |  0.057 |        - |     |         0.012 | 
 | 920 - 900 Heat, E&W Orient.   |    0.344 |  0.069 |  0.060 |      0.083 |  0.073 |  0.086 |     |  0.060 |  0.344 |  0.119 |    238.5 |     |         0.083 | 
 | 930 - 920 Heat, E&W Shade     |    0.073 |  0.025 |  0.036 |      0.015 |  0.059 |  0.036 |     |  0.015 |  0.073 |  0.041 |    143.7 |     |         0.015 | 
 | 940 - 900 Heat, Htg. Setback  |    1.331 |  0.609 |  1.206 |      0.455 |  0.489 |  0.626 |     |  0.455 |  1.331 |  0.786 |    111.4 |     |         0.456 | 
 | 960 - 900 Heat, Sunspace      |          | -0.311 | -0.368 |     -0.428 | -0.432 | -0.478 |     | -0.478 | -0.311 | -0.404 |     41.3 |     |        -0.428 | 
 | 980 - 900 Heat, > Ins. 20/27  |   -0.858 | -1.190 | -1.071 |     -1.150 | -1.160 | -1.186 |     | -1.190 | -0.858 | -1.102 |     30.1 |     |        -1.149 | 
-| 985 - 900 Heat, > 20/20 tstat |    0.203 |  0.009 |  0.005 |      0.008 |  0.009 |  0.007 |     |  0.005 |  0.203 |  0.040 |    493.6 |     |         0.008 | 
+| 985 - 900 Heat, > 20/20 tstat |    0.203 |  0.009 |  0.005 |      0.008 |  0.009 |  0.007 |     |  0.005 |  0.203 |  0.040 |        - |     |         0.008 | 
 | 995 - 985 Heat, > Ins. 20/20  |   -1.043 | -1.083 | -0.996 |     -1.073 | -1.082 | -1.123 |     | -1.123 | -0.996 | -1.067 |     11.9 |     |        -1.073 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
@@ -617,9 +516,9 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 |:----------------------------- | --------:| ------:| ------:| ----------:| ------:| ------:| ---:| ------:| ------:| ------:| --------:| ---:| -------------:| 
 | 900 - 600 Mass, Cool          |   -2.611 | -3.105 | -2.866 |     -3.311 | -3.297 | -3.106 |     | -3.311 | -2.611 | -3.049 |     23.0 |     |        -3.312 | 
 | 910 - 900 Cool, S.Shade       |   -0.546 | -0.654 | -0.453 |     -0.818 | -0.684 | -0.859 |     | -0.859 | -0.453 | -0.669 |     60.7 |     |        -0.818 | 
-| 920 - 900 Cool, E&W Orient.   |    0.442 | -0.320 |  0.154 |      0.220 |  0.203 |  0.214 |     | -0.320 |  0.442 |  0.152 |    500.5 |     |         0.220 | 
+| 920 - 900 Cool, E&W Orient.   |    0.442 | -0.320 |  0.154 |      0.220 |  0.203 |  0.214 |     | -0.320 |  0.442 |  0.152 |        - |     |         0.220 | 
 | 930 - 920 Cool, E&W Shade     |   -0.429 | -0.395 | -0.375 |     -0.479 | -0.605 | -0.541 |     | -0.605 | -0.375 | -0.471 |     48.9 |     |        -0.478 | 
-| 940 - 900 Cool, Htg. Setback  |    0.119 |  0.000 |  0.000 |     -0.000 | -0.005 | -0.002 |     | -0.005 |  0.119 |  0.019 |    669.9 |     |         0.000 | 
+| 940 - 900 Cool, Htg. Setback  |    0.119 |  0.000 |  0.000 |      0.000 | -0.005 | -0.002 |     | -0.005 |  0.119 |  0.019 |        - |     |         0.000 | 
 | 950 - 900 Cool, Night Vent    |   -0.673 | -1.013 | -0.502 |     -0.653 | -0.694 | -0.704 |     | -1.013 | -0.502 | -0.706 |     72.3 |     |        -0.652 | 
 | 960 - 900 Cool, Sunspace      |          | -1.999 | -1.189 |     -1.561 | -1.493 | -1.602 |     | -1.999 | -1.189 | -1.569 |     51.7 |     |        -1.560 | 
 | 980 - 900 Heat, > Ins. 20/27  |    0.345 |  0.292 |  0.374 |      0.410 |  0.445 |  0.372 |     |  0.292 |  0.445 |  0.373 |     41.1 |     |         0.410 | 
@@ -644,7 +543,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 280-270 Cavity Albedo         |          |  0.178 |  0.346 |      0.185 |  0.162 |  0.239 |     |  0.162 |  0.346 |  0.222 |     83.0 |     |         0.185 | 
 | 320-270 Thermostat            |          | -0.669 | -0.674 |     -0.614 | -0.606 | -0.600 |     | -0.674 | -0.600 | -0.633 |     11.7 |     |        -0.614 | 
 | 290-270 South Shading         |          |  0.078 |  0.108 |      0.039 |  0.168 |  0.094 |     |  0.039 |  0.168 |  0.097 |    132.8 |     |         0.039 | 
-| 300-270 E&W Windows           |          | -0.028 |  0.187 |      0.039 |  0.092 |  0.094 |     | -0.028 |  0.187 |  0.077 |    280.1 |     |         0.040 | 
+| 300-270 E&W Windows           |          | -0.028 |  0.187 |      0.039 |  0.092 |  0.094 |     | -0.028 |  0.187 |  0.077 |        - |     |         0.040 | 
 | 310-300 E&W Shading           |          |  0.262 |  0.386 |      0.267 |  0.572 |  0.437 |     |  0.262 |  0.572 |  0.385 |     80.5 |     |         0.266 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
@@ -685,9 +584,9 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 270-220 South Windows         |          | -0.228 | -0.303 |     -0.095 | -0.040 | -0.035 |     | -0.303 | -0.035 | -0.140 |    190.7 |     |        -0.095 | 
 | 280-270 Cavity Albedo         |          |  0.001 |  0.008 |      0.005 |  0.004 |  0.005 |     |  0.001 |  0.008 |  0.005 |    150.6 |     |         0.005 | 
 | 320-270 Thermostat            |          | -0.002 | -0.014 |     -0.023 | -0.015 | -0.010 |     | -0.023 | -0.002 | -0.013 |    161.1 |     |        -0.024 | 
-| 290-270 South Shading         |          |  0.000 |  0.001 |     -0.013 |  0.002 |  0.000 |     | -0.013 |  0.002 | -0.002 |    763.1 |     |        -0.014 | 
+| 290-270 South Shading         |          |  0.000 |  0.001 |     -0.013 |  0.002 |  0.000 |     | -0.013 |  0.002 | -0.002 |        - |     |        -0.014 | 
 | 300-270 E&W Windows           |          |  0.003 |  0.029 |      0.007 |  0.018 |  0.010 |     |  0.003 |  0.029 |  0.013 |    197.7 |     |         0.006 | 
-| 310-300 E&W Shading           |          |  0.001 |  0.003 |     -0.023 |  0.005 |  0.003 |     | -0.023 |  0.005 | -0.002 |   1211.6 |     |        -0.023 | 
+| 310-300 E&W Shading           |          |  0.001 |  0.003 |     -0.023 |  0.005 |  0.003 |     | -0.023 |  0.005 | -0.002 |        - |     |        -0.023 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
@@ -726,7 +625,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 460-600 Const Int Surf Coefs      |   -0.222 |  0.063 | -0.174 |     -0.131 | -0.099 | -0.214 |     | -0.222 |  0.063 | -0.130 |    219.8 |     |        -0.130 | 
 | 460-450 Auto Ext Surf Heat Transf |    0.085 |  0.065 |  0.498 |      0.231 |  0.412 |  0.419 |     |  0.065 |  0.498 |  0.285 |    151.9 |     |         0.232 | 
 | 470-600 Const Ext Surf Coefs      |   -0.008 | -0.093 | -0.507 |     -0.231 | -0.402 | -0.429 |     | -0.507 | -0.008 | -0.278 |    179.3 |     |        -0.230 | 
-| 470-450 Auto Int Surf Heat Transf |    0.299 | -0.091 |  0.165 |      0.131 |  0.109 |  0.204 |     | -0.091 |  0.299 |  0.136 |    286.2 |     |         0.132 | 
+| 470-450 Auto Int Surf Heat Transf |    0.299 | -0.091 |  0.165 |      0.131 |  0.109 |  0.204 |     | -0.091 |  0.299 |  0.136 |        - |     |         0.132 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
@@ -742,8 +641,8 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 440-600 Cavity Albedo             |          | -1.928 | -1.974 |     -1.942 | -1.748 | -2.038 |     | -2.038 | -1.748 | -1.926 |     15.1 |     |        -1.942 | 
 | 450-600 Const Int&Ext Surf Coefs  |    0.350 | -0.224 |  0.729 |      0.480 |  0.451 |  0.751 |     | -0.224 |  0.751 |  0.423 |    230.6 |     |         0.480 | 
 | 460-600 Const Int Surf Coefs      |    0.438 |  0.027 |  0.497 |      0.448 |  0.567 |  0.464 |     |  0.027 |  0.567 |  0.407 |    132.9 |     |         0.448 | 
-| 460-450 Auto Ext Surf Heat Transf |    0.088 |  0.251 | -0.232 |     -0.033 |  0.116 | -0.287 |     | -0.287 |  0.251 | -0.016 |   3319.8 |     |        -0.032 | 
-| 470-600 Const Ext Surf Coefs      |    0.165 | -0.269 |  0.217 |      0.002 | -0.156 |  0.276 |     | -0.269 |  0.276 |  0.039 |   1392.5 |     |         0.002 | 
+| 460-450 Auto Ext Surf Heat Transf |    0.088 |  0.251 | -0.232 |     -0.033 |  0.116 | -0.287 |     | -0.287 |  0.251 | -0.016 |        - |     |        -0.032 | 
+| 470-600 Const Ext Surf Coefs      |    0.165 | -0.269 |  0.217 |      0.002 | -0.156 |  0.276 |     | -0.269 |  0.276 |  0.039 |        - |     |         0.002 | 
 | 470-450 Auto Int Surf Heat Transf |   -0.185 | -0.045 | -0.512 |     -0.478 | -0.608 | -0.475 |     | -0.608 | -0.045 | -0.384 |    146.6 |     |        -0.478 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
@@ -755,12 +654,12 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 400-395 Surf. Conv. & IR          |    0.611 |  0.682 |  0.778 |      0.740 |  0.698 |  0.717 |     |  0.611 |  0.778 |  0.704 |     23.7 |     |         0.740 | 
 | 410-400 Infiltration              |    0.779 |  0.601 |  0.680 |      0.812 |  0.685 |  0.718 |     |  0.601 |  0.812 |  0.713 |     29.6 |     |         0.812 | 
 | 420-410 Internal Gains            |   -0.200 | -0.184 | -0.178 |     -0.185 | -0.183 | -0.185 |     | -0.200 | -0.178 | -0.186 |     11.8 |     |        -0.185 | 
-| 430-420 Ext Solar Abs.            |    0.162 | -0.002 | -0.005 |     -0.003 | -0.005 | -0.003 |     | -0.005 |  0.162 |  0.024 |    695.2 |     |        -0.003 | 
+| 430-420 Ext Solar Abs.            |    0.162 | -0.002 | -0.005 |     -0.003 | -0.005 | -0.003 |     | -0.005 |  0.162 |  0.024 |        - |     |        -0.003 | 
 | 600-430 South Windows             |   -0.045 | -0.234 | -0.325 |     -0.112 | -0.057 | -0.050 |     | -0.325 | -0.045 | -0.137 |    204.3 |     |        -0.112 | 
 | 440-600 Cavity Albedo             |          |  0.007 |  0.025 |      0.014 |  0.009 |  0.015 |     |  0.007 |  0.025 |  0.014 |    127.7 |     |         0.015 | 
 | 450-600 Const Int&Ext Surf Coefs  |   -0.266 | -0.042 | -0.282 |     -0.105 | -0.186 | -0.322 |     | -0.322 | -0.042 | -0.200 |    139.6 |     |        -0.104 | 
 | 460-600 Const Int Surf Coefs      |   -0.200 | -0.049 | -0.055 |     -0.113 | -0.127 | -0.199 |     | -0.200 | -0.049 | -0.124 |    122.0 |     |        -0.113 | 
-| 460-450 Auto Ext Surf Heat Transf |    0.066 | -0.007 |  0.227 |     -0.009 |  0.059 |  0.122 |     | -0.009 |  0.227 |  0.076 |    308.4 |     |        -0.009 | 
+| 460-450 Auto Ext Surf Heat Transf |    0.066 | -0.007 |  0.227 |     -0.009 |  0.059 |  0.122 |     | -0.009 |  0.227 |  0.076 |        - |     |        -0.009 | 
 | 470-600 Const Ext Surf Coefs      |   -0.137 | -0.020 | -0.228 |      0.002 | -0.059 | -0.127 |     | -0.228 |  0.002 | -0.095 |    243.0 |     |         0.003 | 
 | 470-450 Auto Int Surf Heat Transf |    0.129 |  0.022 |  0.054 |      0.107 |  0.127 |  0.194 |     |  0.022 |  0.194 |  0.106 |    162.7 |     |         0.107 | 
 
@@ -776,11 +675,11 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 430-420 Ext Solar Abs.            |    0.959 |  0.931 |  0.923 |      0.897 |  1.038 |  0.890 |     |  0.890 |  1.038 |  0.940 |     15.7 |     |         0.896 | 
 | 600-430 South Windows             |    3.483 |  4.641 |  3.582 |      4.422 |  4.319 |  4.342 |     |  3.483 |  4.641 |  4.132 |     28.0 |     |         4.423 | 
 | 440-600 Cavity Albedo             |          | -1.815 | -1.656 |     -1.666 | -1.514 | -1.738 |     | -1.815 | -1.514 | -1.678 |     18.0 |     |        -1.666 | 
-| 450-600 Const Int&Ext Surf Coefs  |    0.162 | -0.301 |  0.641 |      0.115 |  0.308 |  0.268 |     | -0.301 |  0.641 |  0.199 |    474.2 |     |         0.114 | 
-| 460-600 Const Int Surf Coefs      |    0.154 | -0.238 |  0.480 |      0.023 |  0.111 |  0.023 |     | -0.238 |  0.480 |  0.092 |    779.6 |     |         0.022 | 
-| 460-450 Auto Ext Surf Heat Transf |   -0.008 |  0.063 | -0.161 |     -0.092 | -0.197 | -0.244 |     | -0.244 |  0.063 | -0.107 |    288.5 |     |        -0.092 | 
-| 470-600 Const Ext Surf Coefs      |    0.045 | -0.093 |  0.148 |      0.092 |  0.214 |  0.274 |     | -0.093 |  0.274 |  0.113 |    324.3 |     |         0.092 | 
-| 470-450 Auto Int Surf Heat Transf |   -0.117 |  0.208 | -0.493 |     -0.023 | -0.094 |  0.007 |     | -0.493 |  0.208 | -0.085 |    821.0 |     |        -0.022 | 
+| 450-600 Const Int&Ext Surf Coefs  |    0.162 | -0.301 |  0.641 |      0.115 |  0.308 |  0.268 |     | -0.301 |  0.641 |  0.199 |        - |     |         0.114 | 
+| 460-600 Const Int Surf Coefs      |    0.154 | -0.238 |  0.480 |      0.023 |  0.111 |  0.023 |     | -0.238 |  0.480 |  0.092 |        - |     |         0.022 | 
+| 460-450 Auto Ext Surf Heat Transf |   -0.008 |  0.063 | -0.161 |     -0.092 | -0.197 | -0.244 |     | -0.244 |  0.063 | -0.107 |        - |     |        -0.092 | 
+| 470-600 Const Ext Surf Coefs      |    0.045 | -0.093 |  0.148 |      0.092 |  0.214 |  0.274 |     | -0.093 |  0.274 |  0.113 |        - |     |         0.092 | 
+| 470-450 Auto Int Surf Heat Transf |   -0.117 |  0.208 | -0.493 |     -0.023 | -0.094 |  0.007 |     | -0.493 |  0.208 | -0.085 |        - |     |        -0.022 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
@@ -812,7 +711,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 920-620 Mass, w/ E&W Win.         |   -1.276 | -1.290 | -1.203 |     -1.329 | -1.431 | -1.292 |     | -1.431 | -1.203 | -1.303 |     17.5 |     |        -1.329 | 
 | 930-630 Mass, w/ E&W Shade        |   -0.913 | -0.945 | -0.879 |     -0.917 | -0.942 | -0.901 |     | -0.945 | -0.879 | -0.916 |      7.2 |     |        -0.917 | 
 | 940-640 Mass, w/ Htg. Setback     |   -3.191 | -3.247 | -2.894 |     -3.339 | -3.465 | -3.274 |     | -3.465 | -2.894 | -3.235 |     17.7 |     |        -3.339 | 
-| 940-640 Mass, w/ Night Vent       |   -4.043 | -4.056 | -3.568 |     -4.110 | -4.289 | -3.991 |     | -4.289 | -3.568 | -4.009 |     18.0 |     |        -4.110 | 
+| 950-650 Mass, w/ Night Vent       |   -4.043 | -4.056 | -3.568 |     -4.110 | -4.289 | -3.991 |     | -4.289 | -3.568 | -4.009 |     18.0 |     |        -4.110 | 
 | 980-680 Mass, w/ Insulation 20/27 |   -2.437 | -2.435 | -2.174 |     -2.732 | -2.755 | -2.791 |     | -2.791 | -2.174 | -2.554 |     24.2 |     |        -2.732 | 
 | 985-685 Mass, w/ 20/20 Tstat      |   -1.857 | -2.626 | -2.358 |     -2.760 | -2.872 | -2.738 |     | -2.872 | -1.857 | -2.535 |     40.0 |     |        -2.760 | 
 | 995-695 Mass, w/ Insulation 20/20 |   -1.273 | -1.772 | -1.615 |     -1.969 | -2.000 | -1.975 |     | -2.000 | -1.273 | -1.767 |     41.1 |     |        -1.969 | 
@@ -847,7 +746,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 920-620 Mass, w/ E&W Win.         |   -1.223 | -1.436 | -1.245 |     -1.537 | -1.523 | -1.434 |     | -1.537 | -1.223 | -1.400 |     22.4 |     |        -1.537 | 
 | 930-630 Mass, w/ E&W Shade        |   -1.069 | -1.336 | -1.191 |     -1.431 | -1.477 | -1.336 |     | -1.477 | -1.069 | -1.307 |     31.2 |     |        -1.430 | 
 | 940-640 Mass, w/ Htg. Setback     |   -2.492 | -3.053 | -2.809 |     -3.257 | -3.236 | -3.029 |     | -3.257 | -2.492 | -2.979 |     25.7 |     |        -3.257 | 
-| 940-640 Mass, w/ Night Vent       |   -3.282 | -3.926 | -2.991 |     -3.751 | -3.759 | -3.561 |     | -3.926 | -2.991 | -3.545 |     26.4 |     |        -3.750 | 
+| 950-650 Mass, w/ Night Vent       |   -3.282 | -3.926 | -2.991 |     -3.751 | -3.759 | -3.561 |     | -3.926 | -2.991 | -3.545 |     26.4 |     |        -3.750 | 
 | 980-680 Mass, w/ Insulation 20/27 |   -2.377 | -3.383 | -2.931 |     -3.320 | -3.335 | -3.244 |     | -3.383 | -2.377 | -3.098 |     32.5 |     |        -3.320 | 
 | 985-685 Mass, w/ 20/20 Tstat      |   -2.341 | -2.934 | -2.863 |     -3.192 | -3.198 | -2.983 |     | -3.198 | -2.341 | -2.918 |     29.4 |     |        -3.192 | 
 | 995-695 Mass, w/ Insulation 20/20 |   -2.103 | -3.317 | -3.040 |     -3.157 | -3.285 | -3.060 |     | -3.317 | -2.103 | -2.994 |     40.6 |     |        -3.157 | 
@@ -986,7 +885,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | Jun   |      0.0 |   0.0 |   0.0 |        0.0 |   0.0 |    0.0 |     |   0.0 |   0.0 |   0.0 |        - |     |           0.0 | 
 | Jul   |      0.0 |   0.0 |   0.0 |        0.0 |   0.0 |    0.0 |     |   0.0 |   0.0 |   0.0 |        - |     |           0.0 | 
 | Aug   |      0.0 |   0.0 |   0.0 |        0.0 |   0.0 |    0.0 |     |   0.0 |   0.0 |   0.0 |        - |     |           0.0 | 
-| Sep   |      2.1 |   0.0 |   0.0 |        0.1 |   0.0 |    0.5 |     |   0.0 |   2.1 |   0.5 |    458.3 |     |           0.1 | 
+| Sep   |      2.1 |   0.0 |   0.0 |        0.1 |   0.0 |    0.5 |     |   0.0 |   2.1 |   0.5 |        - |     |           0.1 | 
 | Oct   |     80.5 |  65.1 |  63.6 |       81.1 |  70.0 |   85.0 |     |  63.6 |  85.0 |  74.2 |     28.9 |     |          81.1 | 
 | Nov   |    298.2 | 251.6 | 283.9 |      297.0 | 286.0 |  318.2 |     | 251.6 | 318.2 | 289.2 |     23.0 |     |         297.0 | 
 | Dec   |    329.8 | 254.7 | 314.3 |      307.9 | 308.0 |  339.4 |     | 254.7 | 339.4 | 309.0 |     27.4 |     |         307.9 | 
@@ -1077,7 +976,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | Jun         |    0.000 |  0.000 |        |      0.000 |  0.000 |  0.000 |     | 0.000 | 0.000 | 0.000 |        - |     |         0.000 | 
 | Jul         |    0.000 |  0.000 |        |      0.000 |  0.000 |  0.000 |     | 0.000 | 0.000 | 0.000 |        - |     |         0.000 | 
 | Aug         |    0.000 |  0.000 |        |      0.000 |  0.000 |  0.000 |     | 0.000 | 0.000 | 0.000 |        - |     |         0.000 | 
-| Sep         |    0.113 |  0.000 |        |      0.064 |  0.000 |  0.194 |     | 0.000 | 0.194 | 0.074 |    261.6 |     |         0.064 | 
+| Sep         |    0.113 |  0.000 |        |      0.064 |  0.000 |  0.194 |     | 0.000 | 0.194 | 0.074 |        - |     |         0.064 | 
 | Oct         |    1.201 |  1.188 |  1.158 |      1.326 |  1.210 |  1.331 |     | 1.158 | 1.331 | 1.236 |     14.0 |     |         1.326 | 
 | Nov         |    2.427 |  2.086 |  2.201 |      2.316 |  2.280 |  2.463 |     | 2.086 | 2.463 | 2.296 |     16.4 |     |         2.316 | 
 | Dec         |    2.120 |  1.927 |  1.981 |      2.175 |  2.040 |  2.180 |     | 1.927 | 2.180 | 2.070 |     12.2 |     |         2.175 | 

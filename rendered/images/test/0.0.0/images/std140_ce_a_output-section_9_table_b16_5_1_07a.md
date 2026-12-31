@@ -1,4 +1,4 @@
-# Table B16.5.1-7a. Sensitivities for Space Cooling Electricty Consumption Delta Qtot (kWh,electrical)
+# Table B16.5.1-7a. Sensitivities for Space Cooling Electricity Consumption Delta Qtot (kWh,electrical)
 | Case        | CA-SIS/EDF | clim2000/EDF | DOE-2.1E/CIEMAT | DOE-2.1E/NREL | EnergyPlus/GARD | TRNSYS-ideal/TUD | TRNSYS-real/TUD |     |   Min |   Max | Dev % $$ |     | Analytical/TUD | Analytical/HTAL1 | Analytical/HTAL2 |     | TEST 0.0.0 | 
 |:----------- | ----------:| ------------:| ---------------:| -------------:| ---------------:| ----------------:| ---------------:| ---:| -----:| -----:| --------:| ---:| --------------:| ----------------:| ----------------:| ---:| ----------:| 
 | CE110-CE100 |       -454 |         -441 |            -460 |          -454 |            -451 |             -455 |            -450 |     |  -460 |  -441 |      4.1 |     |           -454 |             -454 |             -453 |     |       -460 | 

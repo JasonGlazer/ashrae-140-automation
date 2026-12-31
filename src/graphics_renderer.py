@@ -101,7 +101,7 @@ class GraphicsRenderer(Logger):
                     '220': ['220 In-Depth Base Case', 26],
                     '230': ['230 Infiltration', 27],
                     '240': ['240 Internal Gains', 28],
-                    '250': ['250 Exterior Shortwave Absoptance', 29],
+                    '250': ['250 Exterior Shortwave Absorptance', 29],
                     '270': ['270 South Solar Windows', 30],
                     '280': ['280 Cavity Albedo', 31],
                     '290': ['290 South Shading', 32],
@@ -112,12 +112,12 @@ class GraphicsRenderer(Logger):
                     '400': ['400 Low Mass High Cond. Wall Elements', 37],
                     '410': ['410 Low Mass Infiltration', 38],
                     '420': ['420 Low Mass Internal Gains', 39],
-                    '430': ['430 Low Mass Ext. Shortwave Absoptance', 40],
+                    '430': ['430 Low Mass Ext. Shortwave Absorptance', 40],
                     '440': ['440 Low Mass Cavity Albedo', 41],
                     '450': ['450 Constant Interior and Exterior Surf Coeffs', 42],
                     '460': ['460 Constant Interior Surface Coefficients', 43],
                     '470': ['470 Constant Exterior Surface Coefficients', 44],
-                    '800': ['800 High Mass Hig Cond. Wall Elements', 45],
+                    '800': ['800 High Mass High-Cond. Wall Elements', 45],
                     '810': ['810 HIgh Mass Cavity Albedo', 46],
                     '600FF': ['600FF - Low Mass Building with South Windows', 47],
                     '650FF': ['650FF - Case 600FF with Night Ventilation', 48],
@@ -286,6 +286,8 @@ class GraphicsRenderer(Logger):
         self.df_data = {}
         # set hatches list for visualization objects
         self.hatches = ['/', '-', 'x', '\\', '//', 'o', '||', '+', 'O', '.', '*']
+        # one more color than the plotly default, so the CE_a tested program does not repeat the first color
+        self.plotly_colors = px.colors.qualitative.Plotly + ['black']
         self.colors = ['blue', 'green', 'red', 'cyan', 'yellow', 'black', 'orange']
         self.markers = ['o', '^', 'h', 'x', 'D', '*', '>']
         self._get_data()
@@ -320,7 +322,7 @@ class GraphicsRenderer(Logger):
                 '220': '220 In-Depth Base Case',
                 '230': '230 Infiltration',
                 '240': '240 Internal Gains',
-                '250': '250 Exterior Shortwave Absoptance',
+                '250': '250 Exterior Shortwave Absorptance',
                 '270': '270 South Solar Windows',
                 '280': '280 Cavity Albedo',
                 '290': '290 South Shading',
@@ -331,12 +333,12 @@ class GraphicsRenderer(Logger):
                 '400': '400 Low Mass High Cond. Wall Elements',
                 '410': '410 Low Mass Infiltration',
                 '420': '420 Low Mass Internal Gains',
-                '430': '430 Low Mass Ext. Shortwave Absoptance',
+                '430': '430 Low Mass Ext. Shortwave Absorptance',
                 '440': '440 Low Mass Cavity Albedo',
                 '450': '450 Constant Interior and Exterior Surf Coeffs',
                 '460': '460 Constant Interior Surface Coefficients',
                 '470': '470 Constant Exterior Surface Coefficients',
-                '800': '800 High Mass Hig Cond. Wall Elements',
+                '800': '800 High Mass High-Cond. Wall Elements',
                 '810': '810 High Mass Cavity Albedo'}
         elif self.section_type == 'HE':
             self.case_map = {
@@ -547,6 +549,23 @@ class GraphicsRenderer(Logger):
                 last_item = bin_item
         return key_list, val_list
 
+    @staticmethod
+    def _bar_axis_limits(values, y_plot_pad, y_min=None, y_max=None):
+        """
+        Get y axis limits for a bar plot. The axis always includes zero and every bar.
+
+        :param values: flat list of all bar values
+        :param y_plot_pad: fraction added beyond the longest bars to leave room for the value labels
+        :param y_min: extends the axis to at least this minimum
+        :param y_max: extends the axis to at least this maximum
+        :return: lower and upper limits
+        """
+        limits = [0] + [i for i in values + [y_min, y_max] if i is not None and not np.isnan(i)]
+        lower, upper = min(limits) * (1 + y_plot_pad), max(limits) * (1 + y_plot_pad)
+        # the value labels have a fixed size, so also leave room based on the full height of the axis
+        label_room = 0.03 * (upper - lower)
+        return lower - label_room if lower < 0 else 0, upper + label_room if upper > 0 else 0
+
     def _create_bar_plot(
             self, data, programs, title, xticklabels, ylabel, width=0.1, y_plot_pad=0.1,
             y_max=None, y_min=None, image_name=None):
@@ -561,8 +580,8 @@ class GraphicsRenderer(Logger):
         :param ylabel: y axis plot label
         :param width: width of bars
         :param y_plot_pad: padding between the highest bar and the top of the plot
-        :param y_max: maximum override for y axis
-        :param y_min: minimum override for y axis
+        :param y_max: extends the y axis to at least this maximum
+        :param y_min: extends the y axis to at least this minimum
         :param image_name: unique name to store the plot as a png
         :return: matplotlib fig and ax objects.
         """
@@ -592,11 +611,7 @@ class GraphicsRenderer(Logger):
         ax.set_title(title, fontsize=30)
         ax.set_xticklabels(['\n'.join(wrap(i, 15)) for i in xticklabels])
         ax.set_ylabel(ylabel, fontsize=14)
-        ymin = y_min or min([i for i in map(min, data) if not np.isnan(i)])
-        ymax = y_max or max([i for i in map(max, data) if not np.isnan(i)])
-        ax.set_ylim(
-            ymin - abs(ymin * y_plot_pad),
-            ymax + abs(ymax * y_plot_pad))
+        ax.set_ylim(*self._bar_axis_limits([j for i in data for j in i], y_plot_pad, y_min, y_max))
         fig.patch.set_facecolor('white')
         if image_name:
             self._make_image_from_plt(image_name)
@@ -619,8 +634,8 @@ class GraphicsRenderer(Logger):
         :param ylabel: y axis plot label
         :param width: width of bars
         :param y_plot_pad: padding between the highest bar and the top of the plot
-        :param y_max: maximum override for y axis
-        :param y_min: minimum override for y axis
+        :param y_max: extends the y axis to at least this maximum
+        :param y_min: extends the y axis to at least this minimum
         :param image_name: unique name to store the plot as a png
         :return: matplotlib fig and ax objects.
         """
@@ -685,11 +700,7 @@ class GraphicsRenderer(Logger):
             title_lines = len(title.split('\n'))
             fig.subplots_adjust(top=0.9 - (0.05 * title_lines), wspace=0.001)
         ax[0].set_ylabel(ylabel, fontsize=14)
-        ymin = y_min or min([j for i in data for j in map(min, i) if not np.isnan(j)])
-        ymax = y_max or max([j for i in data for j in map(max, i) if not np.isnan(j)])
-        ax[0].set_ylim(
-            ymin - abs(ymin * y_plot_pad),
-            ymax + abs(ymax * y_plot_pad))
+        ax[0].set_ylim(*self._bar_axis_limits([k for i in data for j in i for k in j], y_plot_pad, y_min, y_max))
         fig.patch.set_facecolor('white')
         if image_name:
             self._make_image_from_plt(image_name)
@@ -1017,6 +1028,19 @@ class GraphicsRenderer(Logger):
                 list_out.append('')
         return list_out
 
+    @staticmethod
+    def _plotly_title(caption):
+        """
+        Get plotly layout settings that keep a chart title inside the image and above the plot area.
+
+        :param caption: the title of the chart, may contain <br> line breaks
+        :return: dictionary of layout settings
+        """
+        lines = [line for part in caption.split('<br>') for line in wrap(part, 100)]
+        return {
+            'title': dict(text='<br>'.join(lines), font=dict(size=25), xanchor='center', x=0.5),
+            'margin': dict(t=100 + 35 * (len(lines) - 1))}
+
     def _create_plotly_bar(self, file_name, table, row_headings, column_headings, yaxis_title, caption):
         """"
         Create a plotly bar chart from a data table.
@@ -1052,8 +1076,9 @@ class GraphicsRenderer(Logger):
             row_with_heading.extend(row)
             table_with_row_headings.append(row_with_heading)
         df = pd.DataFrame(table_with_row_headings, columns=column_headings)
-        fig = px.bar(df, x="Case", y=column_headings[1:], text_auto='.2f')
-        fig.update_layout(barmode='group', title=dict(text=caption, font=dict(size=25), xanchor='center', x=0.5),
+        fig = px.bar(df, x="Case", y=column_headings[1:], text_auto='.2f',
+                     color_discrete_sequence=self.plotly_colors)
+        fig.update_layout(barmode='group', **self._plotly_title(caption),
                           yaxis_title=yaxis_title, xaxis_title="", legend_title=None)
         # fig.show() # for debugging purposes shows the figure in the browser
         # fig.write_html(file_name + '.html') # save the interactive version of the chart
@@ -1095,8 +1120,12 @@ class GraphicsRenderer(Logger):
             row_with_heading.extend(row)
             table_with_row_headings.append(row_with_heading)
         df = pd.DataFrame(table_with_row_headings, columns=column_headings)
-        fig = px.line(df, x="Hour", y=column_headings[1:], markers=True)
-        fig.update_layout(barmode='group', title=dict(text=caption, font=dict(size=25), xanchor='center', x=0.5),
+        fig = px.line(df, x="Hour", y=column_headings[1:], markers=True, color_discrete_sequence=self.plotly_colors)
+        # when each program has more than one series, keep its color and change the line style
+        for idx, trace in enumerate(fig.data):
+            trace.line.color = self.plotly_colors[idx % len(self.json_data)]
+            trace.line.dash = ['solid', 'dash'][idx // len(self.json_data)]
+        fig.update_layout(barmode='group', **self._plotly_title(caption),
                           yaxis_title=yaxis_title, xaxis_title=xaxis_title, legend_title=None)
         # fig.show() # for debugging purposes shows the figure in the browser
         # fig.write_html(file_name + '.html') # save the interactive version of the chart
@@ -1291,7 +1320,7 @@ class GraphicsRenderer(Logger):
             title='Figure B8-6. \nAverage, Minimum and Maximum Sky Temperature \nCase 600',
             xticklabels=[
                 'Average', 'Minimum', 'Maximum'],
-            ylabel='Shading Coefficient',
+            ylabel=r'Temperature ($^\circ$C)',
             y_plot_pad=0.3,
             image_name='section_7_figure_b8_6')
         return fig, ax
@@ -1349,7 +1378,7 @@ class GraphicsRenderer(Logger):
             title='Figure B8-8.  Basic: Low Mass Annual Sensible Cooling',
             xticklabels=[
                 self.case_detailed_df.loc[i, 'case_name'] for i in cases],
-            ylabel='Annual Heating Load (MWh)',
+            ylabel='Annual Cooling Load (MWh)',
             image_name='section_7_figure_b8_8')
         return fig, ax
 
@@ -1746,8 +1775,8 @@ class GraphicsRenderer(Logger):
                 [
                     '630-620 Low Mass. E&W Shd., Heating',
                     '630-620 Low Mass. E&W Shd., Cooling',
-                    '930-920 Low Mass. E&W Shd., Heating',
-                    '930-920 Low Mass. E&W Shd., Cooling',
+                    '930-920 High Mass, E&W Shd., Heating',
+                    '930-920 High Mass, E&W Shd., Cooling',
                 ]
             ],
             ylabel='Load Difference (MWh)',
@@ -1883,11 +1912,11 @@ class GraphicsRenderer(Logger):
                 [
                     '630-620 Low Mass. E&W Shd., Heating',
                     '630-620 Low Mass. E&W Shd., Cooling',
-                    '930-920 Low Mass. E&W Shd., Heating',
-                    '930-920 Low Mass. E&W Shd., Cooling',
+                    '930-920 High Mass, E&W Shd., Heating',
+                    '930-920 High Mass, E&W Shd., Cooling',
                 ]
             ],
-            ylabel='Load Difference (MWh)',
+            ylabel='Load Difference (kWh/h)',
             y_plot_pad=0.3,
             y_max=1.0,
             image_name='section_7_figure_b8_18')
@@ -2067,7 +2096,7 @@ class GraphicsRenderer(Logger):
                     '960-900 High Mass, Sunspace, Cooling'
                 ]
             ],
-            ylabel='Load Difference (MWh)',
+            ylabel='Load Difference (kWh/h)',
             y_plot_pad=0.3,
             image_name='section_7_figure_b8_20')
         return fig, ax
@@ -2135,7 +2164,7 @@ class GraphicsRenderer(Logger):
                 '900-600 Mass, Heating',
                 '900-600 Mass, Cooling',
                 '940-640 Mass, Heating w/ Heating Setback',
-                '950-650 Mass, Cooling w/ Cooling Setback'
+                '950-650 Mass, Cooling w/ Night Vent'
             ],
             ylabel='Load Difference (MWh)',
             y_plot_pad=0.3,
@@ -2205,7 +2234,7 @@ class GraphicsRenderer(Logger):
                 '900-600 Mass, Heating',
                 '900-600 Mass, Cooling',
                 '940-640 Mass, Heating w/ Heating Setback',
-                '950-650 Mass, Cooling w/ Cooling Setback'
+                '950-650 Mass, Cooling w/ Night Vent'
             ],
             ylabel='Load Difference (KWh/h)',
             y_plot_pad=0.3,
@@ -2373,7 +2402,7 @@ class GraphicsRenderer(Logger):
                 [self.case_detailed_df.loc[i, 'case_name'] for i in cases][:6],
                 [self.case_detailed_df.loc[i, 'case_name'] for i in cases][6:]
             ],
-            ylabel='Annual Heating Load (MWh)',
+            ylabel='Annual Cooling Load (MWh)',
             y_plot_pad=0.3,
             image_name='section_7_figure_b8_24')
         return fig, ax
@@ -2776,7 +2805,7 @@ class GraphicsRenderer(Logger):
         fig, ax = self._create_split_bar_plot(
             data=data_lists,
             programs=programs,
-            title='Figure B8-29. Basic: Window Types (Delta) Annual Heating and Sensible Cooling',
+            title='Figure B8-29. Basic: Insulation (Delta) Annual Heating and Sensible Cooling',
             sub_titles=[
                 'Low Mass',
                 'High Mass'
@@ -2907,7 +2936,7 @@ class GraphicsRenderer(Logger):
         fig, ax = self._create_split_bar_plot(
             data=data_lists,
             programs=programs,
-            title='Figure B8-30. Basic: Window Types (Delta) Peak Heating and Sensible Cooling',
+            title='Figure B8-30. Basic: Insulation (Delta) Peak Heating and Sensible Cooling',
             sub_titles=[
                 'Low Mass',
                 'High Mass'
@@ -2930,7 +2959,7 @@ class GraphicsRenderer(Logger):
                     '995-985\n985 with\nGreater\nInsulation,\nCooling',
                 ],
             ],
-            ylabel='Load Difference (MWh)',
+            ylabel='Load Difference (kWh/h)',
             y_plot_pad=0.3,
             y_max=1.25,
             y_min=-1.5,
@@ -2993,7 +3022,7 @@ class GraphicsRenderer(Logger):
         fig, ax = self._create_bar_plot(
             data=data,
             programs=programs,
-            title='Figure B8-31. Basic and In-Depth: Insulation, Mass Effect (Delta) '
+            title='Figure B8-31. Basic: Insulation, Mass Effect (Delta) '
                   'Annual Heating and Sensible Cooling',
             xticklabels=[
                 '980-680 Mass, Heating with Greater Insulation',
@@ -3064,7 +3093,7 @@ class GraphicsRenderer(Logger):
         fig, ax = self._create_bar_plot(
             data=data,
             programs=programs,
-            title='Figure B8-32. Basic and In-Depth: Insulation, Mass Effect (Delta) Peak Heating and Sensible Cooling',
+            title='Figure B8-32. Basic: Insulation, Mass Effect (Delta) Peak Heating and Sensible Cooling',
             xticklabels=[
                 '980-680 Mass, Heating with Greater Insulation',
                 '980-680 Mass, Cooling with Greater Insulation',
@@ -3073,7 +3102,7 @@ class GraphicsRenderer(Logger):
                 '995-695 Mass, Heating w/ > Insul. & 20/20 Tstat',
                 '995-695 Mass, Cooling w/ > Insul. & 20/20 Tstat',
             ],
-            ylabel='Load Difference (MWh)',
+            ylabel='Load Difference (kWh/h)',
             y_plot_pad=0.1,
             image_name='section_7_figure_b8_32')
         return fig, ax
@@ -3458,9 +3487,9 @@ class GraphicsRenderer(Logger):
                 '200-195\nHeating\nSurface\nConvection',
                 '200-195\nCooling\nSurface\nConvection',
                 '210-200\nHeating\nExt IR\n(Int IR "off")',
-                '220-215\nCooling\nExt IR\n(Int IR "off")',
-                '215-200\nHeating\nExt IR\n(Int IR "on")',
-                '215-200\nCooling\nExt IR\n(Int IR "on")',
+                '210-200\nCooling\nExt IR\n(Int IR "off")',
+                '220-215\nHeating\nExt IR\n(Int IR "on")',
+                '220-215\nCooling\nExt IR\n(Int IR "on")',
                 '215-200\nHeating\nInt IR\n(Ext IR "off")',
                 '220-210\nHeating\nInt IR\n(Ext IR "on")'
             ],
@@ -3531,7 +3560,7 @@ class GraphicsRenderer(Logger):
         fig, ax = self._create_bar_plot(
             data=data,
             programs=programs,
-            title='Figure B8-45. Cases 195 to 220 (Delta) Peak Heating and Sensible Cooling',
+            title='Figure B8-45. In-Depth: Cases 195 to 220 (Delta) Peak Heating and Sensible Cooling',
             xticklabels=[
                 '200-195\nHeating\nSurface\nConvection',
                 '200-195\nCooling\nSurface\nConvection',
@@ -3610,7 +3639,7 @@ class GraphicsRenderer(Logger):
         fig, ax = self._create_bar_plot(
             data=data,
             programs=programs,
-            title='Figure B8-46. Cases 220 to 270 (Delta) Annual Heating and Sensible Cooling',
+            title='Figure B8-46. In-Depth: Cases 220 to 270 (Delta) Annual Heating and Sensible Cooling',
             xticklabels=[
                 '230-220\nHeating\nInfiltration',
                 '230-220\nCooling\nInfiltration',
@@ -3677,13 +3706,13 @@ class GraphicsRenderer(Logger):
         fig, ax = self._create_bar_plot(
             data=data,
             programs=programs,
-            title='Figure B8-47. Cases 220 to 270 (Delta) Peak Heating and Sensible Cooling',
+            title='Figure B8-47. In-Depth: Cases 220 to 270 (Delta) Peak Heating and Sensible Cooling',
             xticklabels=[
                 '230-220\nHeating\nInfiltration',
                 '230-220\nCooling\nInfiltration',
                 '240-220\nHeating\nInternal\nGains',
                 '240-220\nCooling\nInternal\nGains',
-                '250-220\nHeating\nExt Solar\nAbsorptance',
+                '250-220\nCooling\nExt Solar\nAbsorptance',
                 '270-220\nCooling\nSouth\nWindows',
             ],
             ylabel='Load Difference (kWh/h)',
@@ -3715,8 +3744,8 @@ class GraphicsRenderer(Logger):
                 tmp_data.append(float('NaN'))
             try:
                 tmp_data.append(
-                    json_obj['conditioned_zone_loads_non_free_float']['320']['annual_heating_MWh'] - json_obj[
-                        'conditioned_zone_loads_non_free_float']['270']['annual_heating_MWh'])
+                    json_obj['conditioned_zone_loads_non_free_float']['320']['annual_cooling_MWh'] - json_obj[
+                        'conditioned_zone_loads_non_free_float']['270']['annual_cooling_MWh'])
             except (KeyError, ValueError):
                 tmp_data.append(float('NaN'))
             try:
@@ -3748,12 +3777,12 @@ class GraphicsRenderer(Logger):
         fig, ax = self._create_bar_plot(
             data=data,
             programs=programs,
-            title='Figure B8-48. Cases 270 to 320 (Delta) Annual Heating and Sensible Cooling',
+            title='Figure B8-48. In-Depth: Cases 270 to 320 (Delta) Annual Heating and Sensible Cooling',
             xticklabels=[
                 '280-270\nCooling\nCavity Albedo',
                 '320-270\nHeating\nThermostat',
                 '320-270\nCooling\nThermostat',
-                '290-270\nCooling\nCooling\nSouth Shading',
+                '290-270\nCooling\nSouth Shading',
                 '300-270\nCooling\nE&W Windows',
                 '310-300\nHeating\nE&W Shading',
                 '310-300\nCooling\nE&W Shading'
@@ -3845,7 +3874,7 @@ class GraphicsRenderer(Logger):
             xticklabels=[
                 self.case_detailed_df.loc[i, 'case_name']
                 for i in cases],
-            ylabel='Load Difference (MWh)',
+            ylabel='Annual Heating Load (MWh)',
             image_name='section_7_figure_b8_50')
         return fig, ax
 
@@ -3874,7 +3903,7 @@ class GraphicsRenderer(Logger):
             xticklabels=[
                 self.case_detailed_df.loc[i, 'case_name']
                 for i in cases],
-            ylabel='Load Difference (MWh)',
+            ylabel='Annual Cooling Load (MWh)',
             image_name='section_7_figure_b8_51')
         return fig, ax
 
@@ -3903,7 +3932,7 @@ class GraphicsRenderer(Logger):
             xticklabels=[
                 self.case_detailed_df.loc[i, 'case_name']
                 for i in cases],
-            ylabel='Load Difference (kWh/h)',
+            ylabel='Peak Heating Load (kWh/h)',
             image_name='section_7_figure_b8_52')
         return fig, ax
 
@@ -3932,7 +3961,7 @@ class GraphicsRenderer(Logger):
             xticklabels=[
                 self.case_detailed_df.loc[i, 'case_name']
                 for i in cases],
-            ylabel='Load Difference (kWh/h)',
+            ylabel='Peak Cooling Load (kWh/h)',
             image_name='section_7_figure_b8_53')
         return fig, ax
 
@@ -4116,8 +4145,8 @@ class GraphicsRenderer(Logger):
                 '400-395\nLow Mass,\nCooling\nSurf. Conv.\n& IR',
                 '410-400\nLow Mass,\nHeating\nInfiltration',
                 '410-400\nLow Mass,\nCooling\nInfiltration',
-                '420-410\nLow Mass,\nHeating\nHeating\nInt. Gains',
-                '420-410\nLow Mass,\nCooling\nHeating\nInt. Gains',
+                '420-410\nLow Mass,\nHeating\nInt. Gains',
+                '420-410\nLow Mass,\nCooling\nInt. Gains',
                 '430-420\nLow Mass,\nCooling\nExt. Solar\nAbs.',
                 '600-430\nLow Mass,\nCooling\nS. Window',
                 '440-600\nLow Mass,\nCooling\nCavity\nAlbedo',
@@ -4521,7 +4550,7 @@ class GraphicsRenderer(Logger):
             data=data,
             programs=programs,
             title='Figure B8-M4.\n'
-                  'Monthly Peak Cooling\n'
+                  'Monthly Peak Sensible Cooling\n'
                   'Case 600',
             xticklabels=months,
             ylabel='Monthly Peak Cooling Load (kW)',
@@ -4581,7 +4610,7 @@ class GraphicsRenderer(Logger):
             data=data,
             programs=programs,
             title='Figure B8-M6.\n'
-                  'Monthly Heating\n'
+                  'Monthly Sensible Cooling\n'
                   'Case 900',
             xticklabels=months,
             ylabel='Monthly Cooling Load (kWh)',
@@ -4802,7 +4831,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H1. Case 900FF Annual Hourly Zone Air Temperature Frequency',
-            xlabel=r'Hour of Day',
+            xlabel=r'Zone Air Temperature ($^\circ$C)',
             ylabel='Number of Occurrences',
             image_name='section_7_figure_b8_h1',
             x_min=-5,
@@ -4982,7 +5011,7 @@ class GraphicsRenderer(Logger):
             programs=programs,
             x_min=5,
             x_max=20,
-            title='Figure B8-H5. Case 600, 660, 670\n'
+            title='Figure B8-H5. Cases 600, 660, 670\n'
                   'Hourly Transmitted Solar, Clear/Cold Day (Feb 1)\n'
                   'Double-Pane, Low-E, Single-Pane Windows',
             xlabel=r'Hour of Day',
@@ -4990,11 +5019,11 @@ class GraphicsRenderer(Logger):
             image_name='section_7_figure_b8_h5',
             annotations=[
                 {
-                    'text': r'Low-E (Case 600)',
+                    'text': r'Low-E (Case 660)',
                     'xy': (11, 210),
                     'fontsize': 18},
                 {
-                    'text': r'Double-Pane (Case 660)',
+                    'text': r'Double-Pane (Case 600)',
                     'xy': (11, 510),
                     'fontsize': 18},
                 {
@@ -5074,7 +5103,7 @@ class GraphicsRenderer(Logger):
             programs=programs,
             x_min=4,
             x_max=21,
-            title='Figure B8-H7. Case 660, 670\n'
+            title='Figure B8-H7. Cases 660, 670\n'
                   'Hourly Transmitted Solar, Cloudy Day (May 4)\n'
                   'Low-E and Single-Pane Windows',
             xlabel=r'Hour of Day',
@@ -5162,9 +5191,9 @@ class GraphicsRenderer(Logger):
             programs=programs,
             x_min=2,
             x_max=22,
-            title='Figure B8-H9. Case 660, 670\n'
+            title='Figure B8-H9. Cases 660, 670\n'
                   'Hourly Transmitted Solar, Clear/Hot Day (July 14)\n'
-                  'Double-Pane Windows',
+                  'Low-E and Single-Pane Windows',
             xlabel=r'Hour of Day',
             ylabel='Transmitted Solar Radiation (Wh/m2)',
             image_name='section_7_figure_b8_h9',
@@ -5431,7 +5460,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H15. Hourly Loads\n'
-                  'Clear Cold Day, Cases 600 (Low Mass, Double-Clear Window)\n'
+                  'Clear Cold Day, Case 600 (Low Mass, Double-Clear Window)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -5470,7 +5499,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H16. Hourly Loads\n'
-                  'Clear Hot Day, Cases 600 (Low Mass, Double-Clear Window)\n'
+                  'Clear Hot Day, Case 600 (Low Mass, Double-Clear Window)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -5509,7 +5538,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H17. Hourly Loads\n'
-                  'Clear Cold Day, Cases 640 (Low Mass, Night Setback)\n'
+                  'Clear Cold Day, Case 640 (Low Mass, Night Setback)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -5591,7 +5620,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H19. Hourly Loads\n'
-                  'Clear Cold Day, Cases 940 (High Mass, Night Setback)\n'
+                  'Clear Cold Day, Case 940 (High Mass, Night Setback)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -5673,7 +5702,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H21. Hourly Loads\n'
-                  'Clear Cold Day, Cases 660 (Low-E Window)\n'
+                  'Clear Cold Day, Case 660 (Low-E Window)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -5712,7 +5741,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H22. Hourly Loads\n'
-                  'Clear Hot Day, Cases 660 (Low-E Window)\n'
+                  'Clear Hot Day, Case 660 (Low-E Window)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -5751,7 +5780,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H23. Hourly Loads\n'
-                  'Clear Cold Day, Cases 670 (Single-Pane Window)\n'
+                  'Clear Cold Day, Case 670 (Single-Pane Window)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -5790,7 +5819,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H24. Hourly Loads\n'
-                  'Clear Hot Day, Cases 670 (Single-Pane Window)\n'
+                  'Clear Hot Day, Case 670 (Single-Pane Window)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -5829,7 +5858,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H25. Hourly Loads\n'
-                  'Clear Cold Day, Cases 680 (Insulation)\n'
+                  'Clear Cold Day, Case 680 (Insulation)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -5868,7 +5897,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H26. Hourly Loads\n'
-                  'Clear Hot Day, Cases 680 (Insulation)\n'
+                  'Clear Hot Day, Case 680 (Insulation)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -5907,7 +5936,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H27. Hourly Loads\n'
-                  'Clear Cold Day, Cases 685 (20/20 Tstat)\n'
+                  'Clear Cold Day, Case 685 (20/20 Tstat)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -5946,7 +5975,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H28. Hourly Loads\n'
-                  'Clear Hot Day, Cases 685 (20/20 Tstat)\n'
+                  'Clear Hot Day, Case 685 (20/20 Tstat)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -5985,7 +6014,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H29. Hourly Loads\n'
-                  'Clear Cold Day, Cases 695 (20/20, Insulation)\n'
+                  'Clear Cold Day, Case 695 (20/20, Insulation)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -6024,7 +6053,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H30. Hourly Loads\n'
-                  'Clear Hot Day, Cases 695 (20/20, Insulation)\n'
+                  'Clear Hot Day, Case 695 (20/20, Insulation)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -6063,7 +6092,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H31. Hourly Loads\n'
-                  'Clear Cold Day, Cases 900 (High Mass)\n'
+                  'Clear Cold Day, Case 900 (High Mass)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -6102,7 +6131,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H32. Hourly Loads\n'
-                  'Clear Hot Day, Cases 900 (High Mass)\n'
+                  'Clear Hot Day, Case 900 (High Mass)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -6141,7 +6170,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H33. Hourly Loads\n'
-                  'Clear Cold Day, Cases 980 (High Mass, Insulation)\n'
+                  'Clear Cold Day, Case 980 (High Mass, Insulation)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -6180,7 +6209,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H34. Hourly Loads\n'
-                  'Clear Hour Day, Cases 980 (High Mass, Insulation)\n'
+                  'Clear Hot Day, Case 980 (High Mass, Insulation)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -6219,7 +6248,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H35. Hourly Loads\n'
-                  'Clear Cold Day, Cases 985 (High Mass, 20/20 Tstat)\n'
+                  'Clear Cold Day, Case 985 (High Mass, 20/20 Tstat)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -6258,7 +6287,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H36. Hourly Loads\n'
-                  'Clear Hot Day, Cases 985 (High Mass, 20/20 Tstat)\n'
+                  'Clear Hot Day, Case 985 (High Mass, 20/20 Tstat)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -6297,7 +6326,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H37. Hourly Loads\n'
-                  'Clear Cold Day, Cases 995 (High Mass, 20/20, Insulation)\n'
+                  'Clear Cold Day, Case 995 (High Mass, 20/20, Insulation)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -6336,7 +6365,7 @@ class GraphicsRenderer(Logger):
             data_y=data_y,
             programs=programs,
             title='Figure B8-H38. Hourly Loads\n'
-                  'Clear Hot Day, Cases 995 (High Mass, 20/20, Insulation)\n'
+                  'Clear Hot Day, Case 995 (High Mass, 20/20, Insulation)\n'
                   'Heating (+), Sensible Cooling (-)',
             ylabel=r'Heating or Sensible Cooling Load (kWh/h)',
             xlabel=r'Hour of Day',
@@ -6527,7 +6556,7 @@ class GraphicsRenderer(Logger):
 
     def render_section_tf_table_b8_1(self):
         figure_name = 'section_7_table_b8_01'
-        caption = 'Table B8-1. Annual Heating Loads (kWh)'
+        caption = 'Table B8-1. Annual Heating Loads (MWh)'
         data_table = []
         footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
         row_headings = list(self.case_map.values())
@@ -6548,7 +6577,7 @@ class GraphicsRenderer(Logger):
 
     def render_section_tf_table_b8_2(self):
         figure_name = 'section_7_table_b8_02'
-        caption = 'Table B8-2. Annual Sensible Cooling Loads (kWh)'
+        caption = 'Table B8-2. Annual Sensible Cooling Loads (MWh)'
         data_table = []
         footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
         row_headings = list(self.case_map.values())
@@ -6569,7 +6598,7 @@ class GraphicsRenderer(Logger):
 
     def render_section_tf_table_b8_3(self):
         figure_name = 'section_7_table_b8_03'
-        caption = 'Table B8-3. Annual Hourly Integrated Peak Heating Loads (kWh)'
+        caption = 'Table B8-3. Annual Hourly Integrated Peak Heating Loads (kW)'
         data_table = []
         time_stamp_table = []
         footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
@@ -6599,7 +6628,7 @@ class GraphicsRenderer(Logger):
 
     def render_section_tf_table_b8_4(self):
         figure_name = 'section_7_table_b8_04'
-        caption = 'Table B8-4. Annual Hourly Integrated Peak Sensible Cooling Loads (kWh)'
+        caption = 'Table B8-4. Annual Hourly Integrated Peak Sensible Cooling Loads (kW)'
         data_table = []
         time_stamp_table = []
         footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
@@ -7327,7 +7356,7 @@ class GraphicsRenderer(Logger):
             ('920', '620'): '920-620 Mass, w/ E&W Win.',
             ('930', '630'): '930-630 Mass, w/ E&W Shade',
             ('940', '640'): '940-640 Mass, w/ Htg. Setback',
-            ('950', '650'): '940-640 Mass, w/ Night Vent',
+            ('950', '650'): '950-650 Mass, w/ Night Vent',
             ('980', '680'): '980-680 Mass, w/ Insulation 20/27',
             ('985', '685'): '985-685 Mass, w/ 20/20 Tstat',
             ('995', '695'): '995-695 Mass, w/ Insulation 20/20'}
@@ -7396,7 +7425,7 @@ class GraphicsRenderer(Logger):
             ('920', '620'): '920-620 Mass, w/ E&W Win.',
             ('930', '630'): '930-630 Mass, w/ E&W Shade',
             ('940', '640'): '940-640 Mass, w/ Htg. Setback',
-            ('950', '650'): '940-640 Mass, w/ Night Vent',
+            ('950', '650'): '950-650 Mass, w/ Night Vent',
             ('980', '680'): '980-680 Mass, w/ Insulation 20/27',
             ('985', '685'): '985-685 Mass, w/ 20/20 Tstat',
             ('995', '695'): '995-695 Mass, w/ Insulation 20/20'}
@@ -7874,7 +7903,8 @@ class GraphicsRenderer(Logger):
         return
 
     def render_section_he_table_b16_6_1(self):
-        figure_name = 'section_10_table_b16_6_01'
+        table_name = 'section_10_table_b16_6_01'
+        chart_name = 'section_10_figure_b16_6_01'
         caption = 'Table B16.6-1. Total Furnace Load (GJ)'
         figure_caption = 'Figure B16.6-1. Comparison of the Energy Delivered for the Fuel-Fired Furnace Test Cases'
         yaxis_name = 'Total Furnace Load (GJ)'
@@ -7892,12 +7922,13 @@ class GraphicsRenderer(Logger):
         data_table.insert(8, [])  # add blank line as separator
         row_headings.insert(8, '')
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=2)
-        self._make_markdown_from_table(figure_name, caption, text_table_with_stats, footnotes)
-        self._create_plotly_bar(figure_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
+        self._make_markdown_from_table(table_name, caption, text_table_with_stats, footnotes)
+        self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
         return
 
     def render_section_he_table_b16_6_2(self):
-        figure_name = 'section_10_table_b16_6_02'
+        table_name = 'section_10_table_b16_6_02'
+        chart_name = 'section_10_figure_b16_6_02'
         caption = 'Table B16.6-2. Total Furnace Input (GJ)'
         figure_caption = 'Figure B16.6-2. Comparison of the Energy Consumed for the Fuel-Fired Furnace Test Cases'
         yaxis_name = 'Total Furnace Input (GJ)'
@@ -7915,13 +7946,14 @@ class GraphicsRenderer(Logger):
         data_table.insert(8, [])  # add blank line as separator
         row_headings.insert(8, '')
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=2)
-        self._make_markdown_from_table(figure_name, caption, text_table_with_stats, footnotes)
-        self._create_plotly_bar(figure_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
+        self._make_markdown_from_table(table_name, caption, text_table_with_stats, footnotes)
+        self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
         return
 
     def render_section_he_table_b16_6_3(self):
-        figure_name = 'section_10_table_b16_6_03'
-        caption = 'Table B16.6-3. Fuel Consumption (m3/2)'
+        table_name = 'section_10_table_b16_6_03'
+        chart_name = 'section_10_figure_b16_6_03'
+        caption = 'Table B16.6-3. Fuel Consumption (m3/s)'
         figure_caption = 'Figure B16.6-3. Comparison of the Fuel Consumed for the Fuel-Fired Furnace Test Cases'
         yaxis_name = 'Fuel Consumption (m3/s)'
         data_table = []
@@ -7938,15 +7970,16 @@ class GraphicsRenderer(Logger):
         data_table.insert(8, [])  # add blank line as separator
         row_headings.insert(8, '')
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=6)
-        self._make_markdown_from_table(figure_name, caption, text_table_with_stats, footnotes)
-        self._create_plotly_bar(figure_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
+        self._make_markdown_from_table(table_name, caption, text_table_with_stats, footnotes)
+        self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
         return
 
     def render_section_he_table_b16_6_4(self):
-        figure_name = 'section_10_table_b16_6_04'
+        table_name = 'section_10_table_b16_6_04'
+        chart_name = 'section_10_figure_b16_6_04'
         caption = 'Table B16.6-4. Fan Energy, both fans (kWh)'
         figure_caption = 'Figure B16.6-4. Comparison of the Fan Energy for the Fuel-Fired Furnace Test Cases'
-        yaxis_name = 'Fuel Consumption (m3/s)'
+        yaxis_name = 'Cumulative Fan Energy (kWh)'
         fan_energy_cases = {
             'HE150': 'HE150 Continuous Circ. Fan',
             'HE160': 'HE160 Cycling Circ. Fan',
@@ -7969,12 +8002,13 @@ class GraphicsRenderer(Logger):
         data_table.insert(3, [])  # add blank line as separator
         row_headings.insert(3, '')
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=1)
-        self._make_markdown_from_table(figure_name, caption, text_table_with_stats, footnotes)
-        self._create_plotly_bar(figure_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
+        self._make_markdown_from_table(table_name, caption, text_table_with_stats, footnotes)
+        self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
         return
 
     def render_section_he_table_b16_6_5(self):
-        figure_name = 'section_10_table_b16_6_05'
+        table_name = 'section_10_table_b16_6_05'
+        chart_name = 'section_10_figure_b16_6_05'
         caption = 'Table B16.6-5. Mean Zone Temperature (C)'
         figure_caption = ('Figure B16.6-5. Comparison of the Mean Zone Temperature for the Fuel-Fired Furnace '
                           'Comparative Test Cases')
@@ -7996,12 +8030,13 @@ class GraphicsRenderer(Logger):
                 row.append(json_obj['mean_zone_temperature'][case])
             data_table.append(row)
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=2)
-        self._make_markdown_from_table(figure_name, caption, text_table_with_stats, footnotes)
-        self._create_plotly_bar(figure_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
+        self._make_markdown_from_table(table_name, caption, text_table_with_stats, footnotes)
+        self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
         return
 
     def render_section_he_table_b16_6_6(self):
-        figure_name = 'section_10_table_b16_6_06'
+        table_name = 'section_10_table_b16_6_06'
+        chart_name = 'section_10_figure_b16_6_06'
         caption = 'Table B16.6-6. Maximum Zone Temperature (C)'
         figure_caption = ('Figure B16.6-6. Comparison of the Maximum Zone Temperature for the Fuel-Fired Furnace '
                           'Comparative Test Cases')
@@ -8023,12 +8058,13 @@ class GraphicsRenderer(Logger):
                 row.append(json_obj['maximum_zone_temperature'][case])
             data_table.append(row)
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=2)
-        self._make_markdown_from_table(figure_name, caption, text_table_with_stats, footnotes)
-        self._create_plotly_bar(figure_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
+        self._make_markdown_from_table(table_name, caption, text_table_with_stats, footnotes)
+        self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
         return
 
     def render_section_he_table_b16_6_7(self):
-        figure_name = 'section_10_table_b16_6_07'
+        table_name = 'section_10_table_b16_6_07'
+        chart_name = 'section_10_figure_b16_6_07'
         caption = 'Table B16.6-7. Minimum Zone Temperature (C)'
         figure_caption = ('Figure B16.6-7. Comparison of the Minimum Zone Temperature for the Fuel-Fired Furnace '
                           'Comparative Test Cases')
@@ -8050,8 +8086,8 @@ class GraphicsRenderer(Logger):
                 row.append(json_obj['minimum_zone_temperature'][case])
             data_table.append(row)
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=2)
-        self._make_markdown_from_table(figure_name, caption, text_table_with_stats, footnotes)
-        self._create_plotly_bar(figure_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
+        self._make_markdown_from_table(table_name, caption, text_table_with_stats, footnotes)
+        self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis_name, figure_caption)
         return
 
     def render_section_ce_a_table_b16_5_1_01a(self):
@@ -8380,9 +8416,9 @@ class GraphicsRenderer(Logger):
 
     def render_section_ce_a_table_b16_5_1_07a(self):
         table_name = 'section_9_table_b16_5_1_07a'
-        table_caption = 'Table B16.5.1-7a. Sensitivities for Space Cooling Electricty Consumption Delta Qtot (kWh,electrical)'
+        table_caption = 'Table B16.5.1-7a. Sensitivities for Space Cooling Electricity Consumption Delta Qtot (kWh,electrical)'
         chart_name = 'section_9_figure_b16_5_1_05'
-        chart_caption = 'Figure B16.5.1-5. HVAC BESTEST: Total Space Cooling Electricity Sensitivies'
+        chart_caption = 'Figure B16.5.1-5. HVAC BESTEST: Total Space Cooling Electricity Sensitivities'
         yaxis_name = 'delta Electricity Consumption  (kWh)'
         sensitivity_cases = [
             ('CE110', 'CE100', 'ODB'),
@@ -8527,7 +8563,7 @@ class GraphicsRenderer(Logger):
 
     def render_section_ce_a_table_b16_5_1_07d(self):
         table_name = 'section_9_table_b16_5_1_07d'
-        table_caption = 'Table B16.5.1-7d. Sensitivities for Space Cooling Electricty Consumption Delta Q ODfan (kWh,electrical)'
+        table_caption = 'Table B16.5.1-7d. Sensitivities for Space Cooling Electricity Consumption Delta Q ODfan (kWh,electrical)'
         chart_name = 'section_9_figure_b16_5_1_11'
         chart_caption = 'Figure B16.5.1-11. HVAC BESTEST: Outdoor (Condenser) Fan Electricity Sensitivities'
         yaxis_name = 'delta Electricity Consumption  (kWh)'
@@ -8576,7 +8612,7 @@ class GraphicsRenderer(Logger):
 
     def render_section_ce_a_table_b16_5_1_08a(self):
         table_name = 'section_9_table_b16_5_1_08a'
-        table_caption = 'Table B16.5.1-8a. Sensitivities Delta COP (kWh,thermal)'
+        table_caption = 'Table B16.5.1-8a. Sensitivities Delta COP'
         chart_name = 'section_9_figure_b16_5_1_03'
         chart_caption = 'Figure B16.5.1-3. HVAC BESTEST: Mean COP Sensitivities'
         sensitivity_cases = [
@@ -8896,6 +8932,31 @@ class GraphicsRenderer(Logger):
         self._create_plotly_bar(chart_name, data_table, chart_row_headings, column_headings, yaxis_name, chart_caption)
         return
 
+    def _compressor_includes_condenser_fan(self, program, results):
+        """
+        Check if an example program reported the condenser fan energy as part of the compressor energy. EnergyPlus did
+        this, so its condenser fan results are blank. The tested program is always shown as submitted.
+
+        :param program: key of the program in json_data
+        :param results: dictionary with the compressor and condenser fan results
+        :return: True if the compressor result includes the condenser fan
+        """
+        condenser_fan = results['condenser_fan_kWh' if 'condenser_fan_kWh' in results else 'condenser_fans_Wh']
+        return program != self.model_name and math.isnan(condenser_fan)
+
+    def _get_ce_b_value(self, program, results, json_key):
+        """
+        Get a result, leaving out a compressor result that includes the condenser fan.
+
+        :param program: key of the program in json_data
+        :param results: dictionary of results that contains json_key
+        :param json_key: name of the result
+        :return: the result or NAN
+        """
+        if json_key == 'cooling_energy_compressor_kWh' and self._compressor_includes_condenser_fan(program, results):
+            return math.nan
+        return results[json_key]
+
     def render_section_ce_b_table_b16_5_2_01b(self):
         table_name = 'section_9_table_b16_5_2_01b'
         table_caption = 'Table B16.5.2-1b. Annual Space Cooling Electricity Consumption - Compressor (kWh,electrical)'
@@ -8913,7 +8974,8 @@ class GraphicsRenderer(Logger):
                 continue
             row = []
             for tst, json_obj in self.json_data.items():
-                row.append(json_obj['annual_sums_means'][case]['cooling_energy_compressor_kWh'])
+                row.append(self._get_ce_b_value(tst, json_obj['annual_sums_means'][case],
+                                                'cooling_energy_compressor_kWh'))
             data_table.append(row)
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=0)
         self._make_markdown_from_table(table_name, table_caption, text_table_with_stats, footnotes)
@@ -9219,7 +9281,7 @@ class GraphicsRenderer(Logger):
         """Function that handles any table from ce_b 8 or 9 """
         table_name = f'section_9_table_b16_5_2_0{table_letter}'
         chart_name = f'section_9_figure_b16_5_2_{chart_code}'
-        table_caption = (f'Table B16.5.2-{table_letter}. f(ODB) Sensitivity CE500 and CE530, April 30 and July 25, '
+        table_caption = (f'Table B16.5.2-{table_letter}. f(ODB) Sensitivity CE500 and CE530, April 30 and June 25, '
                          f'{caption_end}')
         chart_caption = (f'Figure B16.5.2-{chart_code}. HVAC BESTEST: f(ODB) for CE500, CE530'
                          f'<br>Specific Day {caption_end}')
@@ -9234,8 +9296,8 @@ class GraphicsRenderer(Logger):
             june_25_row = []
             diff_row = []
             for tst, json_obj in self.json_data.items():
-                april_30_value = json_obj[test_name + '_avg_daily']['April 30'][json_key]
-                june_25_value = json_obj[test_name + '_avg_daily']['June 25'][json_key]
+                april_30_value = self._get_ce_b_value(tst, json_obj[test_name + '_avg_daily']['April 30'], json_key)
+                june_25_value = self._get_ce_b_value(tst, json_obj[test_name + '_avg_daily']['June 25'], json_key)
                 diff_value = june_25_value - april_30_value
                 april_30_row.append(april_30_value)
                 june_25_row.append(june_25_value)
@@ -9480,8 +9542,8 @@ class GraphicsRenderer(Logger):
                 if json_dict != 'annual_sums_means':
                     case_a_lookup = case_a_lookup[:5]
                     case_b_lookup = case_b_lookup[:5]
-                case_a_value = json_obj[json_dict][case_a_lookup][json_key]
-                case_b_value = json_obj[json_dict][case_b_lookup][json_key]
+                case_a_value = self._get_ce_b_value(tst, json_obj[json_dict][case_a_lookup], json_key)
+                case_b_value = self._get_ce_b_value(tst, json_obj[json_dict][case_b_lookup], json_key)
                 if math.isnan(case_a_value) or math.isnan(case_b_value):
                     row.append(math.nan)
                 else:
@@ -9758,8 +9820,8 @@ class GraphicsRenderer(Logger):
                 if json_dict != 'annual_sums_means':
                     case_a_lookup = case_a_lookup[:5]
                     case_b_lookup = case_b_lookup[:5]
-                case_a_value = json_obj[json_dict][case_a_lookup][json_key]
-                case_b_value = json_obj[json_dict][case_b_lookup][json_key]
+                case_a_value = self._get_ce_b_value(tst, json_obj[json_dict][case_a_lookup], json_key)
+                case_b_value = self._get_ce_b_value(tst, json_obj[json_dict][case_b_lookup], json_key)
                 if math.isnan(case_a_value) or math.isnan(case_b_value):
                     row.append(math.nan)
                 else:
@@ -9964,6 +10026,8 @@ class GraphicsRenderer(Logger):
             for tst, json_obj in self.json_data.items():
                 hour_value_a = json_obj['june28_hourly'][str(hour)][json_key_a]
                 hour_value_b = json_obj['june28_hourly'][str(hour)][json_key_b]
+                if self._compressor_includes_condenser_fan(tst, json_obj['june28_hourly'][str(hour)]):
+                    hour_value_b = 0
                 row.append(hour_value_a + hour_value_b)
             data_table.append(row)
         self._create_plotly_line(chart_name, data_table, row_headings, column_headings, yaxis, chart_caption,

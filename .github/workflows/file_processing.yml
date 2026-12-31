@@ -8,30 +8,34 @@ on:
 
 jobs:
   process:
+    # the commits made by this workflow have already been processed and rendered
+    if: ${{ !endsWith(github.event.head_commit.author.name, '-Bot') }}
     runs-on: ubuntu-latest  # windows-latest | macos-latest
     name: Process input files
+    outputs:
+      summary: ${{ steps.summary.outputs.json }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
           token: ${{ secrets.PAT }}
           fetch-depth: 0  # OR "2" -> To retrieve the preceding commit.
 
       - name: Get changed files
         id: changed-files
-        uses: tj-actions/changed-files@v46
+        uses: tj-actions/changed-files@v47
 
       - name: List all modified files
         env: 
           ALL_MODIFIED_FILES: ${{ steps.changed-files.outputs.all_modified_files }}
         run: |
-          for file in "$ALL_MODIFIED_FILES"; do
+          for file in $ALL_MODIFIED_FILES; do
             echo "$file was modified"
           done
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v2
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v7
         with:
-          python-version: 3.12
+          python-version: 3.13
 
       - name: Install Pip Dependencies
         shell: bash
@@ -41,15 +45,24 @@ jobs:
         id: process-files
         shell: bash
         env: 
-          ALL_MODIFIED_FILES: ${{ steps.changed-files.outputs.all_modified_files }}
+          CHANGED_FILES: ${{ steps.changed-files.outputs.all_modified_files }}
         run: |
           echo "DOCOMMIT=false" >> $GITHUB_ENV
-          for file in "$ALL_MODIFIED_FILES"; do
-            if [[  ${file} =~ ^input/ ]]; then
-              python3 src/main.py -l INFO ${file}
-              echo "DOCOMMIT=true" >> $GITHUB_ENV
-            fi
-          done
+          python3 .github/scripts/select_files.py process > "$RUNNER_TEMP/files.txt"
+          mapfile -t files < "$RUNNER_TEMP/files.txt"
+          if [[ ${#files[@]} -gt 0 ]]; then
+            printf 'selected %s\n' "${files[@]}"
+            python3 src/main.py -l INFO --summary_file "$RUNNER_TEMP/summary.json" "${files[@]}"
+            echo "DOCOMMIT=true" >> $GITHUB_ENV
+          fi
+
+      - name: share summary
+        id: summary
+        if: always()
+        run: |
+          if [[ -f "$RUNNER_TEMP/summary.json" ]]; then
+            echo "json=$(cat "$RUNNER_TEMP/summary.json")" >> $GITHUB_OUTPUT
+          fi
 
       - name: commit results
         id: commit-results
@@ -57,53 +70,73 @@ jobs:
         run: |
           git config --global user.name 'Processing-Bot'
           git config --global user.email 'processing-bot@users.noreply.github.com'
-          git add .
-          git commit --allow-empty -am "Automated processing"
-          git push
+          git add processed
+          if ! git diff --cached --quiet; then
+            git commit -m "Automated processing"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
   render:
     needs: process
     runs-on: ubuntu-latest  # windows-latest | macos-latest
     name: Render formatted JSON files
+    outputs:
+      summary: ${{ steps.summary.outputs.json }}
+      changed: ${{ steps.commit-results.outputs.changed }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
           token: ${{ secrets.PAT }}
           fetch-depth: 0  # OR "2" -> To retrieve the preceding commit.
 
       - name: Get changed files
         id: changed-files
-        uses: tj-actions/changed-files@v46
+        uses: tj-actions/changed-files@v47
 
       - name: List all modified files
         env: 
           ALL_MODIFIED_FILES: ${{ steps.changed-files.outputs.all_modified_files }}
         run: |
-          for file in "$ALL_MODIFIED_FILES"; do
+          for file in $ALL_MODIFIED_FILES; do
             echo "$file was modified"
           done
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v2
+      - name: Get the commit from the process job
+        run: git pull --ff-only origin "$GITHUB_REF_NAME"
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v7
         with:
-          python-version: 3.12
+          python-version: 3.13
 
       - name: Install Pip Dependencies
         shell: bash
         run: pip install -r requirements.txt
 
-      - name: process input files
-        id: process-files
+      - name: render processed files
+        id: render-files
         shell: bash
         env: 
-          ALL_MODIFIED_FILES: ${{ steps.changed-files.outputs.all_modified_files }}
+          CHANGED_FILES: ${{ steps.changed-files.outputs.all_modified_files }}
         run: |
           echo "DOCOMMIT=false" >> $GITHUB_ENV
-          for file in "$ALL_MODIFIED_FILES"; do
-            if [[  ${file} =~ ^processed/ ]]; then
-              python3 src/main.py -l INFO ${file}
-              echo "DOCOMMIT=true" >> $GITHUB_ENV
-            fi
-          done
+          # include the files that the process job just committed
+          CHANGED_FILES="$CHANGED_FILES $(git diff --name-only "$GITHUB_SHA" HEAD -- processed | tr '\n' ' ')"
+          python3 .github/scripts/select_files.py render > "$RUNNER_TEMP/files.txt"
+          mapfile -t files < "$RUNNER_TEMP/files.txt"
+          if [[ ${#files[@]} -gt 0 ]]; then
+            printf 'selected %s\n' "${files[@]}"
+            python3 src/main.py -l INFO --summary_file "$RUNNER_TEMP/summary.json" "${files[@]}"
+            echo "DOCOMMIT=true" >> $GITHUB_ENV
+          fi
+
+      - name: share summary
+        id: summary
+        if: always()
+        run: |
+          if [[ -f "$RUNNER_TEMP/summary.json" ]]; then
+            echo "json=$(cat "$RUNNER_TEMP/summary.json")" >> $GITHUB_OUTPUT
+          fi
 
       - name: commit results
         id: commit-results
@@ -111,6 +144,49 @@ jobs:
         run: |
           git config --global user.name 'Rendering-Bot'
           git config --global user.email 'rendering-bot@users.noreply.github.com'
-          git add .
-          git commit --allow-empty -am "Automated rendering"
-          git push
+          git add rendered
+          echo "changed=$(git diff --cached --name-only | wc -l)" >> $GITHUB_OUTPUT
+          if ! git diff --cached --quiet; then
+            git commit -m "Automated rendering"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+  summarize:
+    needs: [process, render]
+    # skip when there was nothing to process or render
+    if: >-
+      ${{ !cancelled() && needs.process.result != 'skipped' &&
+      (needs.process.outputs.summary || needs.render.outputs.summary ||
+      needs.process.result == 'failure' || needs.render.result == 'failure') }}
+    runs-on: ubuntu-latest
+    name: Summarize results
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: write summary
+        env:
+          PROCESS_SUMMARY: ${{ needs.process.outputs.summary }}
+          RENDER_SUMMARY: ${{ needs.render.outputs.summary }}
+          PROCESS_RESULT: ${{ needs.process.result }}
+          RENDER_RESULT: ${{ needs.render.result }}
+          CHANGED_COUNT: ${{ needs.render.outputs.changed }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 .github/scripts/summarize.py > "$RUNNER_TEMP/summary.md"
+          cat "$RUNNER_TEMP/summary.md" >> $GITHUB_STEP_SUMMARY
+
+      - name: comment on pull request
+        # a problem with the comment should not make the run fail
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh pr list --head "$GITHUB_REF_NAME" --state open --json number,isCrossRepository \
+            --jq '.[] | select(.isCrossRepository | not) | .number' > "$RUNNER_TEMP/pull_requests.txt"
+          while read -r number; do
+            gh pr comment "$number" --body-file "$RUNNER_TEMP/summary.md" < /dev/null
+          done < "$RUNNER_TEMP/pull_requests.txt"

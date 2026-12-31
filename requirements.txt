@@ -1,11 +1,11 @@
-# python 3.12
+# python 3.13
 setuptools~=80.8.0
 pandas~=2.2.3
 openpyxl~=3.1.2
 
 # for jupyterlab integration and visualization
 jupyterlab~=4.2.0
-matplotlib~=3.8.4
+matplotlib~=3.11.2
 plotly~=5.22.0
 seaborn~=0.13.2
 ipympl~=0.9.4
@@ -16,9 +16,9 @@ papermill~=2.6.0
 kaleido~=0.2.1 
 
 # for local testing
-flake8~=5.0.4
+flake8~=7.5.0
 pynose~=1.5.1
-coverage~=5.5
+coverage~=7.18.1
  
 # for CI testing
-coveralls~=3.2.0
+coveralls~=4.1.0

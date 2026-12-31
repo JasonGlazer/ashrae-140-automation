@@ -1,4 +1,4 @@
-# Section Thermal Fabric
+# Section 9 - HVAC Equipment Performance Tests CE100 through CE200
 
 # Table B16.5.1-1a. Space Cooling Energy Consumption - Total (kWh,electrical)
 | Case                     | CA-SIS/EDF | clim2000/EDF | DOE-2.1E/CIEMAT | DOE-2.1E/NREL | EnergyPlus/GARD | TRNSYS-ideal/TUD | TRNSYS-real/TUD |     |  Min |  Max | Dev % $$ |     | Analytical/TUD | Analytical/HTAL1 | Analytical/HTAL2 |     | TEST 0.0.0 | 
@@ -294,7 +294,7 @@ $$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 $$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 
 
-# Table B16.5.1-7a. Sensitivities for Space Cooling Electricty Consumption Delta Qtot (kWh,electrical)
+# Table B16.5.1-7a. Sensitivities for Space Cooling Electricity Consumption Delta Qtot (kWh,electrical)
 | Case        | CA-SIS/EDF | clim2000/EDF | DOE-2.1E/CIEMAT | DOE-2.1E/NREL | EnergyPlus/GARD | TRNSYS-ideal/TUD | TRNSYS-real/TUD |     |   Min |   Max | Dev % $$ |     | Analytical/TUD | Analytical/HTAL1 | Analytical/HTAL2 |     | TEST 0.0.0 | 
 |:----------- | ----------:| ------------:| ---------------:| -------------:| ---------------:| ----------------:| ---------------:| ---:| -----:| -----:| --------:| ---:| --------------:| ----------------:| ----------------:| ---:| ----------:| 
 | CE110-CE100 |       -454 |         -441 |            -460 |          -454 |            -451 |             -455 |            -450 |     |  -460 |  -441 |      4.1 |     |           -454 |             -454 |             -453 |     |       -460 | 
@@ -372,7 +372,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B16.5.1-7d. Sensitivities for Space Cooling Electricty Consumption Delta Q ODfan (kWh,electrical)
+# Table B16.5.1-7d. Sensitivities for Space Cooling Electricity Consumption Delta Q ODfan (kWh,electrical)
 | Case        | CA-SIS/EDF | clim2000/EDF | DOE-2.1E/CIEMAT | DOE-2.1E/NREL | EnergyPlus/GARD | TRNSYS-ideal/TUD | TRNSYS-real/TUD |     | Min | Max | Dev % $$ |     | Analytical/TUD | Analytical/HTAL1 | Analytical/HTAL2 |     | TEST 0.0.0 | 
 |:----------- | ----------:| ------------:| ---------------:| -------------:| ---------------:| ----------------:| ---------------:| ---:| ---:| ---:| --------:| ---:| --------------:| ----------------:| ----------------:| ---:| ----------:| 
 | CE110-CE100 |         -8 |           -7 |              -6 |            -7 |                 |               -7 |              -7 |     |  -8 |  -6 |     29.9 |     |             -7 |               -7 |               -7 |     |         -6 | 
@@ -398,7 +398,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B16.5.1-8a. Sensitivities Delta COP (kWh,thermal)
+# Table B16.5.1-8a. Sensitivities Delta COP
 | Case        | CA-SIS/EDF | clim2000/EDF | DOE-2.1E/CIEMAT | DOE-2.1E/NREL | EnergyPlus/GARD | TRNSYS-ideal/TUD | TRNSYS-real/TUD |     |   Min |   Max | Dev % $$ |     | Analytical/TUD | Analytical/HTAL1 | Analytical/HTAL2 |     | TEST 0.0.0 | 
 |:----------- | ----------:| ------------:| ---------------:| -------------:| ---------------:| ----------------:| ---------------:| ---:| -----:| -----:| --------:| ---:| --------------:| ----------------:| ----------------:| ---:| ----------:| 
 | CE110-CE100 |       0.99 |         0.95 |            1.03 |          1.01 |            1.00 |             1.01 |            1.01 |     |  0.95 |  1.03 |      7.6 |     |           0.99 |             0.99 |             0.99 |     |       1.03 | 
