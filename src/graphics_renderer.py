@@ -873,6 +873,16 @@ class GraphicsRenderer(Logger):
             md.write('\n')
             for footnote in footnotes:
                 md.write(footnote + '\n\n')
+            # explain the symbols used instead of a number in the Dev % column by _add_stats_to_table
+            # do not start these lines with the symbol because markdown would show a block quote or a list
+            if 'Dev % $$' in table[0]:
+                dev_index = table[0].index('Dev % $$')
+                dev_cells = [row[dev_index] for row in table[1:] if len(row) > dev_index]
+                if '>>' in dev_cells:
+                    md.write('In the Dev % column, >> means above 250%.\n\n')
+                if '-' in dev_cells:
+                    md.write('In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero '
+                             'or not available.\n\n')
             md.write('\n')
         return
 
@@ -944,10 +954,12 @@ class GraphicsRenderer(Logger):
                     row.append(formatting_string.format(row_mean))
                 if row_mean != 0:
                     row_dev = abs((row_max - row_min) / row_mean) * 100
-                    if row_dev < 250:
+                    if row_dev <= 250:
                         row.append('{:.1f}'.format(row_dev))
+                    elif row_dev > 250:
+                        row.append('>>')  # explained by a footnote in _make_markdown_from_table
                     else:
-                        row.append('-')
+                        row.append('-')  # NAN because there is no mean
                 else:
                     row.append('-')
                 row.append('')
