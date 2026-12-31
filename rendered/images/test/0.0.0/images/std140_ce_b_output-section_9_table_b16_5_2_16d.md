@@ -26,4 +26,6 @@
 | 23   |            4173 |                    |                 13191 |                     8753 |                   4437 |                      0.0116 | 3.161 |               26.32 |                25.20 |                      |                         0.0168 | 
 | 24   |            4152 |                    |                 13196 |                     8674 |                   4522 |                      0.0117 | 3.178 |               26.10 |                25.17 |                      |                         0.0171 | 
 
+Note: For EnergyPlus, the reported compressor energy includes the condenser fan energy.
+
 
