@@ -1,4 +1,5 @@
 import collections
+import math
 import os.path
 import unittest
 import tempfile
@@ -141,6 +142,41 @@ class TestInputProcessor(unittest.TestCase):
         dev, text = self.render_table('CE_a', headings, [[1.0, 2.0, nan, nan, nan, 1.0]])
         self.assertEqual(dev, ['-'])
         self.assertIn('a dash (-) means', text)
+        return
+
+    def test_tf_blank_monthly_peak_is_zero_without_heating(self):
+        months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+        def get_results(changed_months):
+            """ Get results with peaks of 3 kW for case 600 and 1 kW for case 900 except for the changed months """
+            case_600 = {month: {'peak_heating_kw': 3.0, 'total_heating_kwh': 50.0} for month in months}
+            case_900 = {month: {'peak_heating_kw': 1.0, 'total_heating_kwh': 20.0} for month in months}
+            return {'identifying_information': {'software_name': 'Program'},
+                    'monthly_conditioned_zone_loads': {'600': case_600, '900': {**case_900, **changed_months}}}
+
+        blank = float('nan')
+        gr = GraphicsRenderer.__new__(GraphicsRenderer)
+        gr._section_type = 'TF'
+        gr.json_data = {
+            'blank peaks': get_results({
+                'Jun': {'peak_heating_kw': blank, 'total_heating_kwh': 0.0},
+                'Jul': {'peak_heating_kw': blank, 'total_heating_kwh': 5.0},
+                'Aug': {'peak_heating_kw': blank, 'total_heating_kwh': blank}}),
+            'complete': get_results({}),
+            'tested': get_results({})}
+        gr._make_markdown_from_table = mock.Mock()
+        gr._create_bar_plot = mock.Mock(return_value=(None, None))
+
+        gr.render_section_tf_table_b8_m5c()
+        table = {row[0]: row[1] for row in gr._make_markdown_from_table.call_args.args[2][1:]}
+        gr.render_section_tf_figure_b8_m11()
+        figure = dict(zip(months, gr._create_bar_plot.call_args.kwargs['data'][0]))
+        for month, expected in (('May', 2.0), ('Jun', 3.0)):
+            self.assertEqual(float(table[month]), expected)
+            self.assertEqual(figure[month], expected)
+        for month in ('Jul', 'Aug'):  # the peak is missing, since there is heating or it is not known
+            self.assertEqual(table[month], 'nan')
+            self.assertTrue(math.isnan(figure[month]))
         return
 
     def get_ce_b_renderer(self, keys, programs):
