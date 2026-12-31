@@ -9,6 +9,7 @@ from unittest import mock
 this_script_path = pathlib.Path(__file__)
 sys.path.append(str(this_script_path.parent.parent.joinpath('src', )))
 from src.main import create_images, main
+from src.graphics_renderer import GraphicsRenderer
 from src.input_processor import InputProcessor
 from src.descriptors import ASHRAE140FileNotFoundError
 from src.input_processor import ASHRAE140TypeError
@@ -91,6 +92,54 @@ class TestInputProcessor(unittest.TestCase):
             'spreadsheet could not be read: {}'.format(corrupt),
             'spreadsheet could not be read: {}'.format(wrong_type),
             'file not found: {}'.format(missing)])
+        return
+
+    def render_table(self, section_type, column_headings, data_table):
+        """ Get the text of a table with statistics without loading any results """
+        gr = GraphicsRenderer.__new__(GraphicsRenderer)
+        gr._section_type = section_type
+        gr.model_results_file = pathlib.Path('processed', 'program', '1', 'std140_output.json')
+        row_headings = ['row {}'.format(i) for i in range(len(data_table))]
+        table = gr._add_stats_to_table(row_headings, column_headings, data_table)
+        with tempfile.TemporaryDirectory() as directory:
+            gr._make_markdown_from_table('table', 'Caption', table, ['$$ note'], pathlib.Path(directory))
+            text = pathlib.Path(directory, 'program', '1', 'images', 'std140_output-table.md').read_text()
+        dev_index = table[0].index('Dev % $$')
+        return [row[dev_index] for row in table[1:]], text
+
+    def test_dev_percent_symbols_have_footnotes(self):
+        above_note = 'In the Dev % column, >> means above 250%.'
+        dash_note = 'In the Dev % column, a dash (-) means it cannot be calculated'
+        headings = ['Case', 'A', 'B', 'Tested']
+        number = [9.0, 11.0, 10.0]
+        limit = [-0.25, 2.25, 1.0]  # exactly 250%
+        above = [-1.0, 1.5, 0.0]
+        zero_mean = [0.0, 0.0, 0.0]
+
+        dev, text = self.render_table('TF', headings, [number, limit])
+        self.assertEqual(dev, ['20.0', '250.0'])
+        self.assertNotIn(above_note, text)
+        self.assertNotIn(dash_note, text)
+
+        dev, text = self.render_table('TF', headings, [number, above])
+        self.assertEqual(dev, ['20.0', '>>'])
+        self.assertIn(above_note, text)
+        self.assertNotIn(dash_note, text)
+
+        dev, text = self.render_table('TF', headings, [number, zero_mean])
+        self.assertEqual(dev, ['20.0', '-'])
+        self.assertNotIn(above_note, text)
+        self.assertIn(dash_note, text)
+        # a line that starts with a symbol would be shown as a block quote or a list
+        self.assertFalse([i for i in text.splitlines() if i.startswith(('>', '-'))])
+        return
+
+    def test_dev_percent_without_analytical_mean_is_a_dash(self):
+        nan = float('nan')
+        headings = ['Case', 'A', 'B', 'Analytical 1', 'Analytical 2', 'Analytical 3', 'Tested']
+        dev, text = self.render_table('CE_a', headings, [[1.0, 2.0, nan, nan, nan, 1.0]])
+        self.assertEqual(dev, ['-'])
+        self.assertIn('a dash (-) means', text)
         return
 
     def test_no_specified_file_returns_error(self):

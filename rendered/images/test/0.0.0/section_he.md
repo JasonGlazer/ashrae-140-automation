@@ -18,6 +18,8 @@
 
 $$ For HE1xx cases ABS[ (Max-Min) / (Analytic Solution)] and for HE2xx cases ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
+
 
 # Table B16.6-2. Total Furnace Input (GJ)
 | Case                       | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E |     |   Min |   Max |  Mean | Dev % $$ |     | Analytical/Quasi-Analytical |  TEST | 
@@ -37,6 +39,8 @@ $$ For HE1xx cases ABS[ (Max-Min) / (Analytic Solution)] and for HE2xx cases ABS
 
 $$ For HE1xx cases ABS[ (Max-Min) / (Analytic Solution)] and for HE2xx cases ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
+
 
 # Table B16.6-3. Fuel Consumption (m3/s)
 | Case                       | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E |     |      Min |      Max |     Mean | Dev % $$ |     | Analytical/Quasi-Analytical |     TEST | 
@@ -55,6 +59,8 @@ $$ For HE1xx cases ABS[ (Max-Min) / (Analytic Solution)] and for HE2xx cases ABS
 | HE230 Undersized Furnace   |      0.000140 |   0.000144 | 0.000146 |     | 0.000140 | 0.000146 | 0.000143 |      4.3 |     |                             | 0.000146 | 
 
 $$ For HE1xx cases ABS[ (Max-Min) / (Analytic Solution)] and for HE2xx cases ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
 
 
 # Table B16.6-4. Fan Energy, both fans (kWh)

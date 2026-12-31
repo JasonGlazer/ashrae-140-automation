@@ -16,4 +16,6 @@
 
 $$ For HE1xx cases ABS[ (Max-Min) / (Analytic Solution)] and for HE2xx cases ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
+
 

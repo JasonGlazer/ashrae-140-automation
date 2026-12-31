@@ -18,4 +18,6 @@
 
 $$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
+
 
