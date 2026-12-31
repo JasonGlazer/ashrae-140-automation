@@ -17,6 +17,31 @@ from input_processor import InputProcessor  # noqa: E402
 from graphics_renderer import GraphicsRenderer  # noqa: E402
 from custom_exceptions import ASHRAE140TypeError  # noqa: E402
 
+# program-version of the base files that are used as comparisons for renderings and not rendered themselves
+BASELINE_PROGRAMS = [
+    'basecalc-v1.0e',
+    'bsimac-9.9.0.7.4',
+    'cse-0.861.1',
+    'dest-2.0.20190401',
+    'energyplus-9.0.1',
+    'esp-r-13.3',
+    'fluent-6.1',
+    'ght-2.02',
+    'matlab-7.0.4.365-r14-sp2',
+    'sunrel-gc-1.14.02',
+    'trnsys-18.00.0001',
+    'va114-2.20',
+]
+
+
+def is_baseline(processed_file):
+    """
+    Check if a processed file is one of the base files used as comparisons for renderings
+    :param processed_file: pathlib.Path ending in <software-name>/<version>/<file name>
+    :return: True if the file belongs to a baseline program
+    """
+    return '-'.join(processed_file.parts[-3:-1]) in BASELINE_PROGRAMS
+
 
 def get_property(prop):
     """
@@ -229,27 +254,12 @@ def main(args=None):
                     continue
         for input_file in input_files + processed_files:
             # Ignore base files used as comparisons for renderings
-            if 'processed' in input_file.parts and '-'.join([input_file.parts[-3], input_file.parts[-2]]) not in [
-                'basecalc-v1.0e',
-                'bsimac-9.9.0.7.4',
-                'cse-0.861.1',
-                'dest-2.0.20190401',
-                'energyplus-9.0.1',
-                'energyplus-9.0.1',
-                'esp-r-13.3',
-                'esp-r-13.3',
-                'fluent-6.1',
-                'ght-2.02',
-                'matlab-7.0.4.365-r14-sp2',
-                'sunrel-gc-1.14.02',
-                'trnsys-18.00.0001',
-                'trnsys-18.00.0001',
-                'va114-2.20'
-            ]:
+            if 'processed' in input_file.parts and not is_baseline(input_file):
                 create_images(input_file=input_file, args=args, logger_name=logger_name)
 
-        # create a markdown file to list all figures and tables in the rendered folder
-        if 'processed' in f.parts:
+        # create a markdown file to list all figures and tables in the rendered folder.  Base files are
+        # not rendered so they have no folder to write to.
+        if 'processed' in f.parts and not is_baseline(f):
             create_markdown(input_file=f)
     return
 

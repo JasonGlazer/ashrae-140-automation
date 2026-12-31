@@ -30,6 +30,18 @@ class TestInputProcessor(unittest.TestCase):
                 version=True))
         return
 
+    def test_baseline_file_is_not_rendered(self):
+        baseline = 'energyplus/9.0.1'
+        rendered = pathlib.Path(__file__).resolve().parent.parent.joinpath('rendered', 'images', baseline)
+        self.assertFalse(rendered.exists())
+        # raised FileNotFoundError when a markdown file was written for a baseline program
+        main(
+            Namespace(
+                render_graphics=None,
+                files=['processed/' + baseline + '/std140_tf_output.json']))
+        self.assertFalse(rendered.exists())
+        return
+
     def test_no_specified_file_returns_error(self):
         with self.assertRaises(AttributeError):
             main(Namespace())
