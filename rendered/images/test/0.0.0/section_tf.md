@@ -345,8 +345,8 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 900FF - High Mass Building with South Windows |      46.0 |      45.1 |      44.5 |       44.3 |      44.3 |      43.3 |     | 43.3 | 46.0 | 44.6 |      6.2 |     |          44.3 | 
 | 650FF - Case 600FF with Night Ventilation     |      62.1 |      66.8 |      62.6 |       62.5 |      63.3 |      61.1 |     | 61.1 | 66.8 | 63.1 |      9.1 |     |          62.5 | 
 | 950FF - Case 900FF with Night Ventilation     |      37.1 |      36.8 |      36.4 |       36.7 |      36.4 |      36.1 |     | 36.1 | 37.1 | 36.6 |      2.7 |     |          36.7 | 
-| 680FF - Case 600FF with More Insulation       |      72.5 |      78.5 |      75.0 |       70.1 |      72.2 |      69.8 |     | 69.8 | 78.5 | 73.0 |     12.0 |     |          70.1 | 
-| 980FF - Case 900FF with More Insulation       |      49.7 |      52.2 |      52.8 |       49.6 |      50.2 |      48.5 |     | 48.5 | 52.8 | 50.5 |      8.5 |     |          49.6 | 
+| 680FF - Case 600FF with Increased Insulation  |      72.5 |      78.5 |      75.0 |       70.1 |      72.2 |      69.8 |     | 69.8 | 78.5 | 73.0 |     12.0 |     |          70.1 | 
+| 980FF - Case 900FF with Increased Insulation  |      49.7 |      52.2 |      52.8 |       49.6 |      50.2 |      48.5 |     | 48.5 | 52.8 | 50.5 |      8.5 |     |          49.6 | 
 | 960 - Sunspace                                |           |      48.9 |      53.2 |       49.9 |      49.5 |      48.1 |     | 48.1 | 53.2 | 49.9 |     10.2 |     |          49.9 | 
 |                                               | 
 | Time Stamps                                   | 
@@ -355,8 +355,8 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 900FF - High Mass Building with South Windows |  Oct 1-17 |  Sep 4-15 | Sep 11-15 |  Sep 12-15 | Sep 12-16 | Sep 12-15 |     |      |      |      |          |     |     Sep 12-15 | 
 | 650FF - Case 600FF with Night Ventilation     | Oct 18-17 |  Oct 1-16 | Oct 11-15 |  Oct 18-16 |  Oct 1-16 |  Oct 1-15 |     |      |      |      |          |     |     Oct 18-16 | 
 | 950FF - Case 900FF with Night Ventilation     |  Oct 1-17 | Sep 11-15 | Sep 11-15 |  Sep 11-16 |  Aug 5-16 | Sep 11-16 |     |      |      |      |          |     |     Sep 11-16 | 
-| 680FF - Case 600FF with More Insulation       | Jan 22-17 | Jan 22-16 | Oct 12-15 |  Jan 22-16 | Oct 12-16 | Jan 22-16 |     |      |      |      |          |     |     Jan 22-16 | 
-| 980FF - Case 900FF with More Insulation       |  Oct 1-17 | Sep 12-15 | Oct 21-14 |  Sep 12-16 | Sep 12-15 | Sep 12-15 |     |      |      |      |          |     |     Sep 12-16 | 
+| 680FF - Case 600FF with Increased Insulation  | Jan 22-17 | Jan 22-16 | Oct 12-15 |  Jan 22-16 | Oct 12-16 | Jan 22-16 |     |      |      |      |          |     |     Jan 22-16 | 
+| 980FF - Case 900FF with Increased Insulation  |  Oct 1-17 | Sep 12-15 | Oct 21-14 |  Sep 12-16 | Sep 12-15 | Sep 12-15 |     |      |      |      |          |     |     Sep 12-16 | 
 | 960 - Sunspace                                |           |  Oct 2-16 | Oct 20-14 |  Oct 12-15 | Oct 12-15 | Oct 12-15 |     |      |      |      |          |     |     Oct 12-15 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
@@ -369,8 +369,8 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 900FF - High Mass Building with South Windows |       0.6 |     2.2 |       1.3 |        1.2 |     1.6 |       0.6 |     |   0.6 |   2.2 |   1.3 |    124.2 |     |           1.2 | 
 | 650FF - Case 600FF with Night Ventilation     |     -16.7 |   -17.8 |     -17.4 |      -17.1 |   -17.5 |     -17.5 |     | -17.8 | -16.7 | -17.3 |      6.1 |     |         -17.1 | 
 | 950FF - Case 900FF with Night Ventilation     |     -13.2 |   -13.2 |     -13.4 |      -12.8 |   -12.5 |     -12.8 |     | -13.4 | -12.5 | -13.0 |      6.6 |     |         -12.8 | 
-| 680FF - Case 600FF with More Insulation       |      -5.7 |    -6.2 |      -6.9 |       -7.1 |    -7.2 |      -8.1 |     |  -8.1 |  -5.7 |  -6.9 |     34.6 |     |          -7.0 | 
-| 980FF - Case 900FF with More Insulation       |       7.3 |    12.5 |      12.4 |        9.9 |    10.5 |       9.5 |     |   7.3 |  12.5 |  10.4 |     50.6 |     |           9.9 | 
+| 680FF - Case 600FF with Increased Insulation  |      -5.7 |    -6.2 |      -6.9 |       -7.1 |    -7.2 |      -8.1 |     |  -8.1 |  -5.7 |  -6.9 |     34.6 |     |          -7.0 | 
+| 980FF - Case 900FF with Increased Insulation  |       7.3 |    12.5 |      12.4 |        9.9 |    10.5 |       9.5 |     |   7.3 |  12.5 |  10.4 |     50.6 |     |           9.9 | 
 | 960 - Sunspace                                |           |     8.0 |       6.7 |        5.1 |     5.0 |       4.2 |     |   4.2 |   8.0 |   5.8 |     65.0 |     |           5.1 | 
 |                                               | 
 | Time Stamps                                   | 
@@ -379,8 +379,8 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 900FF - High Mass Building with South Windows |  Feb 8-11 | Feb 9-7 |   Feb 9-7 |    Feb 9-7 | Feb 9-7 |   Feb 9-7 |     |       |       |       |          |     |       Feb 9-7 | 
 | 650FF - Case 600FF with Night Ventilation     | Dec 31-24 | Jan 1-1 | Dec 30-23 |  Dec 31-24 | Jan 1-1 | Dec 31-24 |     |       |       |       |          |     |     Dec 31-24 | 
 | 950FF - Case 900FF with Night Ventilation     | Dec 31-24 | Jan 1-1 | Dec 30-23 |    Feb 9-7 | Feb 9-6 |   Feb 9-6 |     |       |       |       |          |     |       Feb 9-7 | 
-| 680FF - Case 600FF with More Insulation       |  Feb 8-11 | Feb 9-7 |   Feb 9-7 |    Feb 9-7 | Feb 9-7 |   Feb 9-7 |     |       |       |       |          |     |       Feb 9-7 | 
-| 980FF - Case 900FF with More Insulation       |  Feb 8-11 | Nov 4-7 |   Nov 5-6 |    Nov 4-7 | Nov 4-8 |   Nov 4-7 |     |       |       |       |          |     |       Nov 4-7 | 
+| 680FF - Case 600FF with Increased Insulation  |  Feb 8-11 | Feb 9-7 |   Feb 9-7 |    Feb 9-7 | Feb 9-7 |   Feb 9-7 |     |       |       |       |          |     |       Feb 9-7 | 
+| 980FF - Case 900FF with Increased Insulation  |  Feb 8-11 | Nov 4-7 |   Nov 5-6 |    Nov 4-7 | Nov 4-8 |   Nov 4-7 |     |       |       |       |          |     |       Nov 4-7 | 
 | 960 - Sunspace                                |           | Feb 9-8 |   Feb 9-6 |    Feb 9-7 | Feb 9-7 |   Feb 9-7 |     |       |       |       |          |     |       Feb 9-7 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
@@ -393,8 +393,8 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 900FF - High Mass Building with South Windows |     25.5 | 25.7 | 25.2 |       25.1 |  25.3 |   24.5 |     | 24.5 | 25.7 | 25.2 |      4.9 |     |          25.1 | 
 | 650FF - Case 600FF with Night Ventilation     |     17.6 | 18.5 | 18.0 |       18.4 |  18.9 |   18.4 |     | 17.6 | 18.9 | 18.3 |      7.3 |     |          18.4 | 
 | 950FF - Case 900FF with Night Ventilation     |     15.0 | 14.7 | 14.3 |       14.8 |  14.8 |   14.7 |     | 14.3 | 15.0 | 14.7 |      4.4 |     |          14.8 | 
-| 680FF - Case 600FF with More Insulation       |     31.8 | 33.1 | 33.3 |       31.0 |  31.7 |   30.2 |     | 30.2 | 33.3 | 31.8 |      9.8 |     |          31.0 | 
-| 980FF - Case 900FF with More Insulation       |     30.7 | 33.3 | 33.3 |       31.2 |  31.8 |   30.5 |     | 30.5 | 33.3 | 31.8 |      8.8 |     |          31.2 | 
+| 680FF - Case 600FF with Increased Insulation  |     31.8 | 33.1 | 33.3 |       31.0 |  31.7 |   30.2 |     | 30.2 | 33.3 | 31.8 |      9.8 |     |          31.0 | 
+| 980FF - Case 900FF with Increased Insulation  |     30.7 | 33.3 | 33.3 |       31.2 |  31.8 |   30.5 |     | 30.5 | 33.3 | 31.8 |      8.8 |     |          31.2 | 
 | 960 - Sunspace                                |          | 28.6 | 29.4 |       27.7 |  27.7 |   26.8 |     | 26.8 | 29.4 | 28.1 |      9.5 |     |          27.7 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
@@ -628,7 +628,7 @@ In the Dev % column, >> means above 250%.
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B8-9a. Low Mass In-Depth (Cases 395 thru 440) sensitivity Tests - Annual Heating (MWh)
+# Table B8-9a. Low Mass In-Depth (Cases 395 thru 440) Sensitivity Tests - Annual Heating (MWh)
 | Case                              | BSIMAC 9 |    CSE |   DeST | EnergyPlus |  ESP-r | TRNSYS |     |    Min |    Max |   Mean | Dev % $$ |     | TestSoftware1 | 
 |:--------------------------------- | --------:| ------:| ------:| ----------:| ------:| ------:| ---:| ------:| ------:| ------:| --------:| ---:| -------------:| 
 | 400-395 Surf. Conv. & IR          |    1.341 |  1.681 |  1.902 |      1.707 |  1.744 |  1.861 |     |  1.341 |  1.902 |  1.706 |     32.9 |     |         1.707 | 
@@ -832,7 +832,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B8-16. Sky Temperatures Output, Case 600
+# Table B8-16. Sky Temperature Output, Case 600
 | Case                             | BSIMAC 9 |       CSE |      DeST | EnergyPlus |     ESP-r |    TRNSYS | TestSpec-Alt |     |   Min |   Max |  Mean | Dev % $$ |     | TestSoftware1 | 
 |:-------------------------------- | --------:| ---------:| ---------:| ----------:| ---------:| ---------:| ------------:| ---:| -----:| -----:| -----:| --------:| ---:| -------------:| 
 | Annual Hourly Integrated Average |          |      -3.9 |      -5.9 |       -2.0 |      -5.2 |      -5.1 |         -5.9 |     |  -5.9 |  -2.0 |  -4.7 |     83.2 |     |          -2.0 | 
@@ -848,33 +848,33 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B8-16. Sky Temperatures Output, Case 600
-| Case                | Parameter | Annual Hourly<br>Integrated Average | Annual Hourly<br>Integrated Minimum | Annual Hourly<br>Integrated Maximum | 
-|:------------------- | ---------:| -----------------------------------:| -----------------------------------:| -----------------------------------:| 
-| BSIMAC 9            |      T(C) | 
-| CSE                 |      T(C) |                                -3.9 |                               -46.2 |                                30.1 | 
-| DeST                |      T(C) |                                -5.9 |                               -46.9 |                                24.6 | 
-| EnergyPlus          |      T(C) |                                -2.0 |                               -38.0 |                                24.7 | 
-| ESP-r               |      T(C) |                                -5.2 |                               -46.9 |                                26.7 | 
-| TRNSYS              |      T(C) |                                -5.1 |                               -46.2 |                                26.0 | 
-| TestSpec-Alt        |      T(C) |                                -5.9 |                               -46.9 |                                24.6 | 
-|                     | 
-| Min                 |      T(C) |                                -5.9 |                               -46.9 |                                24.6 | 
-| Max                 |      T(C) |                                -2.0 |                               -38.0 |                                30.1 | 
-| Mean                |      T(C) |                                -4.7 |                               -45.2 |                                26.1 | 
-| (Max-Min)/Mean [^1] |        %  |                                83.2 |                                19.8 |                                20.9 | 
-|                     | 
-| TestSoftware1       |      T(C) |                                -2.0 |                               -38.0 |                                24.7 | 
-|                     | 
-| BSIMAC 9            | Mo Day Hr |                                     | 
-| CSE                 | Mo Day Hr |                                     |                           Dec 31 24 |                           Jun 13 15 | 
-| DeST                | Mo Day Hr |                                     |                           Dec 31 23 |                            Aug 4 15 | 
-| EnergyPlus          | Mo Day Hr |                                     |                           Dec 31 24 |                            Aug 4 16 | 
-| ESP-r               | Mo Day Hr |                                     |                           Dec 31 23 |                            Aug 4 15 | 
-| TRNSYS              | Mo Day Hr |                                     |                           Dec 31 24 |                           Jun 13 18 | 
-|                     | Mo Day Hr | 
-|                     | 
-| TestSoftware1       | Mo Day Hr |                                     |                           Dec 31 24 |                            Aug 4 16 | 
+# Table B8-16. Sky Temperature Output, Case 600
+| Case              | Parameter | Annual Hourly<br>Integrated Average | Annual Hourly<br>Integrated Minimum | Annual Hourly<br>Integrated Maximum | 
+|:----------------- | ---------:| -----------------------------------:| -----------------------------------:| -----------------------------------:| 
+| BSIMAC 9          |      T(C) | 
+| CSE               |      T(C) |                                -3.9 |                               -46.2 |                                30.1 | 
+| DeST              |      T(C) |                                -5.9 |                               -46.9 |                                24.6 | 
+| EnergyPlus        |      T(C) |                                -2.0 |                               -38.0 |                                24.7 | 
+| ESP-r             |      T(C) |                                -5.2 |                               -46.9 |                                26.7 | 
+| TRNSYS            |      T(C) |                                -5.1 |                               -46.2 |                                26.0 | 
+| TestSpec-Alt      |      T(C) |                                -5.9 |                               -46.9 |                                24.6 | 
+|                   | 
+| Min               |      T(C) |                                -5.9 |                               -46.9 |                                24.6 | 
+| Max               |      T(C) |                                -2.0 |                               -38.0 |                                30.1 | 
+| Mean              |      T(C) |                                -4.7 |                               -45.2 |                                26.1 | 
+| (Max-Min)/Mean $$ |        %  |                                83.2 |                                19.8 |                                20.9 | 
+|                   | 
+| TestSoftware1     |      T(C) |                                -2.0 |                               -38.0 |                                24.7 | 
+|                   | 
+| BSIMAC 9          | Mo Day Hr |                                     | 
+| CSE               | Mo Day Hr |                                     |                           Dec 31 24 |                           Jun 13 15 | 
+| DeST              | Mo Day Hr |                                     |                           Dec 31 23 |                            Aug 4 15 | 
+| EnergyPlus        | Mo Day Hr |                                     |                           Dec 31 24 |                            Aug 4 16 | 
+| ESP-r             | Mo Day Hr |                                     |                           Dec 31 23 |                            Aug 4 15 | 
+| TRNSYS            | Mo Day Hr |                                     |                           Dec 31 24 |                           Jun 13 18 | 
+|                   | Mo Day Hr | 
+|                   | 
+| TestSoftware1     | Mo Day Hr |                                     |                           Dec 31 24 |                            Aug 4 16 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
