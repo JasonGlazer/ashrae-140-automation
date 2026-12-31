@@ -22,6 +22,8 @@
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
+Note: The original reference leaves CE510-CE500 blank for DOE-2.2 and DOE-2.1E. The differences shown here use their May-Sep results.
+
 In the Dev % column, >> means above 250%.
 
 

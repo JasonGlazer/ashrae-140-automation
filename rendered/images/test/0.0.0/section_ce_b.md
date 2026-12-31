@@ -1518,6 +1518,8 @@ In the Dev % column, >> means above 250%.
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
+Note: The original reference leaves CE510-CE500 blank for DOE-2.2 and DOE-2.1E. The differences shown here use their May-Sep results.
+
 In the Dev % column, >> means above 250%.
 
 
@@ -1544,6 +1546,8 @@ In the Dev % column, >> means above 250%.
 | CE545-CE540 |     -11.90 |               |                    |      -7.68 |   -3.18 |  -14.62 |     | -14.62 |  -3.18 |  -9.34 |    122.5 |     |            | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+
+Note: The original reference leaves CE510-CE500 blank for DOE-2.2 and DOE-2.1E. The differences shown here use their May-Sep results.
 
 In the Dev % column, >> means above 250%.
 
