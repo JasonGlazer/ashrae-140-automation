@@ -24,7 +24,7 @@ jobs:
         env: 
           ALL_MODIFIED_FILES: ${{ steps.changed-files.outputs.all_modified_files }}
         run: |
-          for file in "$ALL_MODIFIED_FILES"; do
+          for file in $ALL_MODIFIED_FILES; do
             echo "$file was modified"
           done
 
@@ -44,12 +44,17 @@ jobs:
           ALL_MODIFIED_FILES: ${{ steps.changed-files.outputs.all_modified_files }}
         run: |
           echo "DOCOMMIT=false" >> $GITHUB_ENV
-          for file in "$ALL_MODIFIED_FILES"; do
-            if [[  ${file} =~ ^input/ ]]; then
-              python3 src/main.py -l INFO ${file}
-              echo "DOCOMMIT=true" >> $GITHUB_ENV
+          # collect the input files that still exist (deleted files are also listed as modified)
+          files=()
+          for file in $ALL_MODIFIED_FILES; do
+            if [[ "$file" == input/* && -f "$file" ]]; then
+              files+=("$file")
             fi
           done
+          if [[ ${#files[@]} -gt 0 ]]; then
+            python3 src/main.py -l INFO "${files[@]}"
+            echo "DOCOMMIT=true" >> $GITHUB_ENV
+          fi
 
       - name: commit results
         id: commit-results
@@ -78,7 +83,7 @@ jobs:
         env: 
           ALL_MODIFIED_FILES: ${{ steps.changed-files.outputs.all_modified_files }}
         run: |
-          for file in "$ALL_MODIFIED_FILES"; do
+          for file in $ALL_MODIFIED_FILES; do
             echo "$file was modified"
           done
 
@@ -98,12 +103,17 @@ jobs:
           ALL_MODIFIED_FILES: ${{ steps.changed-files.outputs.all_modified_files }}
         run: |
           echo "DOCOMMIT=false" >> $GITHUB_ENV
-          for file in "$ALL_MODIFIED_FILES"; do
-            if [[  ${file} =~ ^processed/ ]]; then
-              python3 src/main.py -l INFO ${file}
-              echo "DOCOMMIT=true" >> $GITHUB_ENV
+          # collect the processed files that still exist (deleted files are also listed as modified)
+          files=()
+          for file in $ALL_MODIFIED_FILES; do
+            if [[ "$file" == processed/*.json && -f "$file" ]]; then
+              files+=("$file")
             fi
           done
+          if [[ ${#files[@]} -gt 0 ]]; then
+            python3 src/main.py -l INFO "${files[@]}"
+            echo "DOCOMMIT=true" >> $GITHUB_ENV
+          fi
 
       - name: commit results
         id: commit-results
