@@ -1011,6 +1011,22 @@ class GraphicsRenderer(Logger):
             value_out = 0
         return value_out
 
+    @staticmethod
+    def _get_monthly_peak_heating(json_obj, case, month):
+        """
+        Get the monthly peak heating load, using zero for a blank peak when the case has no heating in that month
+
+        :param json_obj: processed results of one program
+        :param case: name of the case, such as '900'
+        :param month: abbreviated name of the month, such as 'Jun'
+        :return: peak heating load in kW, or NAN if it is not available
+        """
+        results = json_obj['monthly_conditioned_zone_loads'][case][month]
+        peak = float(results['peak_heating_kw'])
+        if math.isnan(peak) and float(results['total_heating_kwh']) == 0:
+            return 0.
+        return peak
+
     def _scrub_number_list(self, list_in):
         """
         Remove NAN and non-number in a list of number
@@ -4775,10 +4791,9 @@ class GraphicsRenderer(Logger):
             tmp_data = []
             for month in months:
                 try:
-                    tmp_data.append(
-                        json_obj['monthly_conditioned_zone_loads']['600'][month][
-                            'peak_heating_kw'] - json_obj['monthly_conditioned_zone_loads'][
-                            '900'][month]['peak_heating_kw'])
+                    value_600 = self._get_monthly_peak_heating(json_obj, '600', month)
+                    value_900 = self._get_monthly_peak_heating(json_obj, '900', month)
+                    tmp_data.append(value_600 - value_900)
                 except (KeyError, ValueError):
                     tmp_data.append(float('NaN'))
             data.insert(idx, tmp_data)
@@ -7887,8 +7902,8 @@ class GraphicsRenderer(Logger):
         for month in row_headings:
             row = []
             for tst, json_obj in self.json_data.items():
-                value_600 = float(json_obj['monthly_conditioned_zone_loads']['600'][month]['peak_heating_kw'])
-                value_900 = float(json_obj['monthly_conditioned_zone_loads']['900'][month]['peak_heating_kw'])
+                value_600 = self._get_monthly_peak_heating(json_obj, '600', month)
+                value_900 = self._get_monthly_peak_heating(json_obj, '900', month)
                 if math.isnan(value_600) or math.isnan(value_900):
                     row.append(math.nan)
                 else:
