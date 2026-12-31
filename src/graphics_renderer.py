@@ -47,6 +47,9 @@ class GraphicsRenderer(Logger):
     """
 
     section_type = SectionType()
+    # shown with the CE_b annual mean humidity differences
+    doe_humidity_note = ('Note: The original reference leaves CE510-CE500 blank for DOE-2.2 and DOE-2.1E. '
+                         'The differences shown here use their May-Sep results.')
 
     def __init__(
             self,
@@ -9525,7 +9528,7 @@ class GraphicsRenderer(Logger):
             self._make_markdown_from_table(table_name, table_caption, formatted_table, '')
         return
 
-    def general_ce_b_table_delta(self, table_code, caption_end, json_dict, json_key, sig_digits):
+    def general_ce_b_table_delta(self, table_code, caption_end, json_dict, json_key, sig_digits, note=''):
         table_name = f'section_9_table_b16_5_2_{table_code}'
         table_caption = f'Table B16.5.2-{table_code}. Delta {caption_end}'
         delta_cases = [
@@ -9550,6 +9553,8 @@ class GraphicsRenderer(Logger):
         ]
         data_table = []
         footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
+        if note:
+            footnotes.append(note)
         row_headings = [c[0] + '-' + c[1] for c in delta_cases]
         column_headings = ['Case']
         for _, json_obj in self.json_data.items():
@@ -9605,11 +9610,11 @@ class GraphicsRenderer(Logger):
 
     def render_section_ce_b_table_b16_5_2_21a(self):
         self.general_ce_b_table_delta('21a', 'Annual Mean - Zone Humidity Ratio (kg/kg)',
-                                      'annual_sums_means', 'zone_humidity_ratio_kg_kg', 4)
+                                      'annual_sums_means', 'zone_humidity_ratio_kg_kg', 4, note=self.doe_humidity_note)
 
     def render_section_ce_b_table_b16_5_2_21b(self):
         self.general_ce_b_table_delta('21b', 'Annual Mean - Zone Relative Humidity (%)',
-                                      'annual_sums_means', 'zone_relative_humidity_perc', 2)
+                                      'annual_sums_means', 'zone_relative_humidity_perc', 2, note=self.doe_humidity_note)
 
     def render_section_ce_b_table_b16_5_2_22(self):
         self.general_ce_b_table_delta('22', 'Hourly Integrated Maximum Total Consumption (Wh,electrical)',
@@ -9934,7 +9939,8 @@ class GraphicsRenderer(Logger):
                                        'Relative Humidity (%)',
                                        'annual_sums_means',
                                        'zone_relative_humidity_perc',
-                                       divide=False)
+                                       divide=False,
+                                       note=self.doe_humidity_note)
 
     def render_section_ce_b_chart_b16_5_2_4(self):
         self.general_ce_b_figure_delta(4,
