@@ -142,6 +142,39 @@ class TestInputProcessor(unittest.TestCase):
         self.assertIn('a dash (-) means', text)
         return
 
+    def test_ce_b_delta_chart_scaling(self):
+        cases = [
+            'CE300', 'CE310', 'CE320', 'CE330', 'CE340', 'CE350', 'CE360', 'CE400', 'CE410', 'CE420', 'CE430', 'CE440',
+            'CE500', 'CE500 May-Sep', 'CE510 May-Sep', 'CE520', 'CE525', 'CE530', 'CE540', 'CE545']
+        values = dict.fromkeys(cases, 100.0)
+        values.update({'CE350': 140.0, 'CE360': 500.0, 'CE500': 300.0, 'CE510 May-Sep': 900.0})
+        keys = ['cooling_energy_total_kWh', 'evaporator_load_sensible_kWh', 'evaporator_load_latent_kWh']
+        gr = GraphicsRenderer.__new__(GraphicsRenderer)
+        gr.json_data = {'program': {
+            'identifying_information': {'software_name': 'Program'},
+            'annual_sums_means': {case: dict.fromkeys(keys, value) for case, value in values.items()}}}
+        gr._create_plotly_bar = mock.Mock()
+
+        def get_bars(render_function):
+            """ Get the bars that are not zero as a dictionary of label and value """
+            render_function()
+            _, data_table, row_headings = gr._create_plotly_bar.call_args.args[:3]
+            return {label: row[0] for label, row in zip(row_headings, data_table) if row[0]}
+
+        set_up = {'CE350-CE300, Tstat Set Up': 40.0}
+        dry_coil = {'CE530-CE500, Dry Coil': -200.0}
+        self.assertEqual(get_bars(gr.render_section_ce_b_chart_b16_5_2_2), {
+            **set_up, **dry_coil,
+            '(CE360-CE300)/4, Overload': 100.0, '(CE500-CE300)/2, 0%OA': 100.0, '(CE510-CE500)/4, PLR': 200.0})
+        self.assertEqual(get_bars(gr.render_section_ce_b_chart_b16_5_2_15), {
+            **set_up, **dry_coil,
+            '(CE360-CE300)/4, Overload': 100.0, 'CE500-CE300, 0%OA': 200.0, '(CE510-CE500)/4, PLR': 200.0})
+        self.assertIn('CE350-CE300 divided by 4', gr._create_plotly_bar.call_args.kwargs['note'])
+        self.assertEqual(get_bars(gr.render_section_ce_b_chart_b16_5_2_18), {
+            **set_up, **dry_coil,
+            'CE360-CE300, Overload': 400.0, 'CE500-CE300, 0%OA': 200.0, 'CE510-CE500, PLR': 800.0})
+        return
+
     def test_no_specified_file_returns_error(self):
         with self.assertRaises(AttributeError):
             main(Namespace())
