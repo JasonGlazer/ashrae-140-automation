@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest  # windows-latest | macos-latest
     name: Process input files
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
           token: ${{ secrets.PAT }}
           fetch-depth: 0  # OR "2" -> To retrieve the preceding commit.
@@ -28,10 +28,10 @@ jobs:
             echo "$file was modified"
           done
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v2
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v7
         with:
-          python-version: 3.12
+          python-version: 3.13
 
       - name: Install Pip Dependencies
         shell: bash
@@ -65,7 +65,7 @@ jobs:
     runs-on: ubuntu-latest  # windows-latest | macos-latest
     name: Render formatted JSON files
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
           token: ${{ secrets.PAT }}
           fetch-depth: 0  # OR "2" -> To retrieve the preceding commit.
@@ -82,10 +82,10 @@ jobs:
             echo "$file was modified"
           done
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v2
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v7
         with:
-          python-version: 3.12
+          python-version: 3.13
 
       - name: Install Pip Dependencies
         shell: bash
