@@ -870,7 +870,7 @@ class GraphicsRenderer(Logger):
                         ]),
                     'md'
                 ]))
-        with open(md_name, 'w') as md:
+        with open(md_name, 'w', encoding='utf-8') as md:
             md.write('# ' + caption + '\n')
             # first find the maximum width for each column
             column_widths = [0] * len(table[0])
@@ -6549,7 +6549,7 @@ class GraphicsRenderer(Logger):
         top_table.append(header_row)
         for index, (tst, json_obj) in enumerate(self.json_data.items()):
             sky_600 = json_obj['sky_temperature_output']['600']
-            data_row = [json_obj['identifying_information']['software_name'], 'T(C)']
+            data_row = [json_obj['identifying_information']['software_name'], 'T (°C)']
             if not math.isnan(sky_600['Average']['C']):
                 average = sky_600['Average']['C']
                 averages.append(average)
@@ -6587,7 +6587,7 @@ class GraphicsRenderer(Logger):
 
         # add test spec alt
         alternative = self.test_spec_alt_annual
-        row = [self.test_spec_alt_name, 'T(C)', round(alternative['Average'], 1), round(alternative['Minimum'], 1),
+        row = [self.test_spec_alt_name, 'T (°C)', round(alternative['Average'], 1), round(alternative['Minimum'], 1),
                round(alternative['Maximum'], 1)]
         averages.append(alternative['Average'])
         minimums.append(alternative['Minimum'])
@@ -6601,21 +6601,21 @@ class GraphicsRenderer(Logger):
         minimum_of_averages = min(averages)
         minimum_of_minimums = min(minimums)
         minimum_of_maximums = min(maximums)
-        row = ['Min', 'T(C)', round(minimum_of_averages, 1), round(minimum_of_minimums, 1),
+        row = ['Min', 'T (°C)', round(minimum_of_averages, 1), round(minimum_of_minimums, 1),
                round(minimum_of_maximums, 1)]
         top_table.append(row)
 
         maximum_of_averages = max(averages)
         maximum_of_minimums = max(minimums)
         maximum_of_maximums = max(maximums)
-        row = ['Max', 'T(C)', round(maximum_of_averages, 1), round(maximum_of_minimums, 1),
+        row = ['Max', 'T (°C)', round(maximum_of_averages, 1), round(maximum_of_minimums, 1),
                round(maximum_of_maximums, 1)]
         top_table.append(row)
 
         mean_of_averages = sum(averages) / len(averages)
         mean_of_minimums = sum(minimums) / len(minimums)
         mean_of_maximums = sum(maximums) / len(maximums)
-        row = ['Mean', 'T(C)', round(mean_of_averages, 1), round(mean_of_minimums, 1),
+        row = ['Mean', 'T (°C)', round(mean_of_averages, 1), round(mean_of_minimums, 1),
                round(mean_of_maximums, 1)]
         top_table.append(row)
         row = ['(Max-Min)/Mean $$', ' % ',
@@ -6743,7 +6743,7 @@ class GraphicsRenderer(Logger):
 
     def render_section_tf_table_b8_5a(self):
         figure_name = 'section_7_table_b8_05a'
-        caption = 'Table B8-5a. Free-Float Temperature Output Maximum Annual Hourly Integrated Zone Temperature (C)'
+        caption = 'Table B8-5a. Free-Float Temperature Output Maximum Annual Hourly Integrated Zone Temperature (°C)'
         free_float_cases = {
             '600FF': '600FF - Low Mass Building with South Windows',
             '900FF': '900FF - High Mass Building with South Windows',
@@ -6777,7 +6777,7 @@ class GraphicsRenderer(Logger):
 
     def render_section_tf_table_b8_5b(self):
         figure_name = 'section_7_table_b8_05b'
-        caption = 'Table B8-5b. Free-Float Temperature Output Minimum Annual Hourly Integrated Zone Temperature (C)'
+        caption = 'Table B8-5b. Free-Float Temperature Output Minimum Annual Hourly Integrated Zone Temperature (°C)'
         free_float_cases = {
             '600FF': '600FF - Low Mass Building with South Windows',
             '900FF': '900FF - High Mass Building with South Windows',
@@ -6811,7 +6811,7 @@ class GraphicsRenderer(Logger):
 
     def render_section_tf_table_b8_5c(self):
         figure_name = 'section_7_table_b8_05c'
-        caption = 'Table B8-5c. Free-Float Temperature Output Average Annual Hourly Integrated Zone Temperature (C)'
+        caption = 'Table B8-5c. Free-Float Temperature Output Average Annual Hourly Integrated Zone Temperature (°C)'
         free_float_cases = {
             '600FF': '600FF - Low Mass Building with South Windows',
             '900FF': '900FF - High Mass Building with South Windows',
@@ -8089,10 +8089,10 @@ class GraphicsRenderer(Logger):
     def render_section_he_table_b16_6_5(self):
         table_name = 'section_10_table_b16_6_05'
         chart_name = 'section_10_figure_b16_6_05'
-        caption = 'Table B16.6-5. Mean Zone Temperature (C)'
+        caption = 'Table B16.6-5. Mean Zone Temperature (°C)'
         figure_caption = ('Figure B16.6-5. Comparison of the Mean Zone Temperature for the Fuel-Fired Furnace '
                           'Comparative Test Cases')
-        yaxis_name = "Mean Zone Temperature (C)"
+        yaxis_name = "Mean Zone Temperature (°C)"
         two_hundred_cases = {
             'HE210': 'HE210 Realistic Weather',
             'HE220': 'HE220 Setback Thermostat',
@@ -8117,10 +8117,10 @@ class GraphicsRenderer(Logger):
     def render_section_he_table_b16_6_6(self):
         table_name = 'section_10_table_b16_6_06'
         chart_name = 'section_10_figure_b16_6_06'
-        caption = 'Table B16.6-6. Maximum Zone Temperature (C)'
+        caption = 'Table B16.6-6. Maximum Zone Temperature (°C)'
         figure_caption = ('Figure B16.6-6. Comparison of the Maximum Zone Temperature for the Fuel-Fired Furnace '
                           'Comparative Test Cases')
-        yaxis_name = "Maximum Zone Temperature (C)"
+        yaxis_name = "Maximum Zone Temperature (°C)"
         two_hundred_cases = {
             'HE210': 'HE210 Realistic Weather',
             'HE220': 'HE220 Setback Thermostat',
@@ -8145,10 +8145,10 @@ class GraphicsRenderer(Logger):
     def render_section_he_table_b16_6_7(self):
         table_name = 'section_10_table_b16_6_07'
         chart_name = 'section_10_figure_b16_6_07'
-        caption = 'Table B16.6-7. Minimum Zone Temperature (C)'
+        caption = 'Table B16.6-7. Minimum Zone Temperature (°C)'
         figure_caption = ('Figure B16.6-7. Comparison of the Minimum Zone Temperature for the Fuel-Fired Furnace '
                           'Comparative Test Cases')
-        yaxis_name = "Minimum Zone Temperature (C)"
+        yaxis_name = "Minimum Zone Temperature (°C)"
         two_hundred_cases = {
             'HE210': 'HE210 Realistic Weather',
             'HE220': 'HE220 Setback Thermostat',
@@ -8891,10 +8891,10 @@ class GraphicsRenderer(Logger):
 
     def render_section_ce_a_table_b16_5_1_09a(self):
         table_name = 'section_9_table_b16_5_1_09a'
-        table_caption = 'Table B16.5.1-9a. Indoor Drybulb Temperature: Mean (C)'
+        table_caption = 'Table B16.5.1-9a. Indoor Drybulb Temperature: Mean (°C)'
         chart_name = 'section_9_figure_b16_5_1_18'
         chart_caption = 'Figure B16.5.1-18. HVAC BESTEST: Mean Indoor Drybulb Temperature'
-        yaxis_name = 'Temperature (C)'
+        yaxis_name = 'Temperature (°C)'
         data_table = []
         footnotes = ['$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]', ]
         row_headings = list(self.case_map.values())
@@ -9127,11 +9127,11 @@ class GraphicsRenderer(Logger):
         footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
         row_info = {
             'ODB-Mean':
-                {'heading': 'Mean (C)',
+                {'heading': 'Mean (°C)',
                  'table': 'annual_means_ce300',
                  'keyname': 'outdoor_drybulb_c'},
             'ODB-Max':
-                {'heading': 'Hourly Integrated Maxima (C)',
+                {'heading': 'Hourly Integrated Maxima (°C)',
                  'table': 'annual_weather_data_ce300',
                  'keyname': 'outdoor_drybulb_max_c'},
         }
@@ -9284,10 +9284,10 @@ class GraphicsRenderer(Logger):
 
     def render_section_ce_b_table_b16_5_2_06b(self):
         table_name = 'section_9_table_b16_5_2_06b'
-        table_caption = 'Table B16.5.2-6b. Various Annual Means - Indoor Dry Bulb (C)'
+        table_caption = 'Table B16.5.2-6b. Various Annual Means - Indoor Dry Bulb (°C)'
         chart_name = 'section_9_figure_b16_5_2_27'
         chart_caption = 'Figure B16.5.2-27. HVAC BESTEST: CE300 - CE545 Annual Mean Indoor Dry-Bulb Temperature'
-        yaxis_name = 'Temperature (C)'
+        yaxis_name = 'Temperature (°C)'
         data_table = []
         footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
         row_headings = list(self.case_map.values())
@@ -9372,6 +9372,7 @@ class GraphicsRenderer(Logger):
         data_table = []
         footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
         row_headings = []
+        chart_labels = []  # the reference names the differences differently in the figures
         column_headings = ['Case']
         for _, json_obj in self.json_data.items():
             column_headings.append(json_obj['identifying_information']['software_name'])
@@ -9392,10 +9393,11 @@ class GraphicsRenderer(Logger):
             row_headings.append(test_name.upper() + ' April 30')
             row_headings.append(test_name.upper() + ' June 25')
             row_headings.append('Delta ' + test_name.upper())
+            chart_labels.extend(row_headings[-3:-1] + [test_name.upper() + ' ODB Sensitivity'])
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=sig_digits)
         self._make_markdown_from_table(table_name, table_caption, text_table_with_stats, footnotes)
         if chart_code and yaxis:
-            self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis, chart_caption)
+            self._create_plotly_bar(chart_name, data_table, chart_labels, column_headings, yaxis, chart_caption)
         return
 
     def render_section_ce_b_table_b16_5_2_08a(self):
@@ -9452,12 +9454,12 @@ class GraphicsRenderer(Logger):
         return
 
     def render_section_ce_b_table_b16_5_2_09c(self):
-        self.general_ce_b_table_08_09('9c', 'ODB (C)',
+        self.general_ce_b_table_08_09('9c', 'ODB (°C)',
                                       'outdoor_drybulb_c', 2)
         return
 
     def render_section_ce_b_table_b16_5_2_09d(self):
-        self.general_ce_b_table_08_09('9d', 'EDB (C)',
+        self.general_ce_b_table_08_09('9d', 'EDB (°C)',
                                       'entering_drybulb_c', 2)
         return
 
@@ -9524,12 +9526,12 @@ class GraphicsRenderer(Logger):
 
     def render_section_ce_b_table_b16_5_2_13a(self):
         self.general_ce_b_table_max_min(True, '13a',
-                                        '- Maximum Indoor Dry Bulb (C)',
+                                        '- Maximum Indoor Dry Bulb (°C)',
                                         'annual_cop_zone', 'indoor_db_max', 'c', 2)
 
     def render_section_ce_b_table_b16_5_2_13b(self):
         self.general_ce_b_table_max_min(True, '13b',
-                                        '- Minimum Indoor Dry Bulb (C)',
+                                        '- Minimum Indoor Dry Bulb (°C)',
                                         'annual_cop_zone', 'indoor_db_min', 'c', 2)
 
     def render_section_ce_b_table_b16_5_2_14a(self):
@@ -9568,9 +9570,9 @@ class GraphicsRenderer(Logger):
                            'Evaporator Latent (Wh)': ('evaporator_latent_Wh', 0),
                            'Zone Humidity Ratio (kg/kg)': ('zone_humidity_ratio_kg_kg', 4),
                            'COP2': ('cop2', 3),
-                           'Outdoor Drybulb (C)': ('outdoor_drybulb_c', 2),
-                           'Entering Drybulb (C)': ('entering_drybulb_c', 2),
-                           'Entering Wetbulb (C)': ('entering_wetbulb_c', 2),
+                           'Outdoor Drybulb (°C)': ('outdoor_drybulb_c', 2),
+                           'Entering Drybulb (°C)': ('entering_drybulb_c', 2),
+                           'Entering Wetbulb (°C)': ('entering_wetbulb_c', 2),
                            'Outdoor Humidity Ratio (kg/kg)': ('outdoor_humidity_ratio_kg_kg', 4),
                            }
             column_headings = ['Hour', ]
@@ -9671,7 +9673,7 @@ class GraphicsRenderer(Logger):
                                       'annual_sums_means', 'cop2', 3)
 
     def render_section_ce_b_table_b16_5_2_20b(self):
-        self.general_ce_b_table_delta('20b', 'Annual Mean - Indoor Dry Bulb Temperature (C)',
+        self.general_ce_b_table_delta('20b', 'Annual Mean - Indoor Dry Bulb Temperature (°C)',
                                       'annual_sums_means', 'indoor_dry_bulb_c', 2)
 
     def render_section_ce_b_table_b16_5_2_21a(self):
@@ -9707,11 +9709,11 @@ class GraphicsRenderer(Logger):
                                       'annual_cop_zone', 'cop2_min_value', 3)
 
     def render_section_ce_b_table_b16_5_2_26a(self):
-        self.general_ce_b_table_delta('26a', 'Hourly Integrated Maximum Indoor Dry Bulb Temperature (C)',
+        self.general_ce_b_table_delta('26a', 'Hourly Integrated Maximum Indoor Dry Bulb Temperature (°C)',
                                       'annual_cop_zone', 'indoor_db_max_c', 2)
 
     def render_section_ce_b_table_b16_5_2_26b(self):
-        self.general_ce_b_table_delta('26b', 'Hourly Integrated Minimum Indoor Dry Bulb Temperature (C)',
+        self.general_ce_b_table_delta('26b', 'Hourly Integrated Minimum Indoor Dry Bulb Temperature (°C)',
                                       'annual_cop_zone', 'indoor_db_min_c', 2)
 
     def render_section_ce_b_table_b16_5_2_27a(self):
@@ -9781,15 +9783,15 @@ class GraphicsRenderer(Logger):
                                    'cop2', 3)
 
     def render_section_ce_b_table_b16_5_2_29h(self):
-        self.general_ce_b_table_29('h', 'Outdoor Dry Bulb Temperature (C)',
+        self.general_ce_b_table_29('h', 'Outdoor Dry Bulb Temperature (°C)',
                                    'outdoor_drybulb_c', 2)
 
     def render_section_ce_b_table_b16_5_2_29i(self):
-        self.general_ce_b_table_29('i', 'Entering Dry Bulb Temperature (C)',
+        self.general_ce_b_table_29('i', 'Entering Dry Bulb Temperature (°C)',
                                    'entering_drybulb_c', 2)
 
     def render_section_ce_b_table_b16_5_2_29j(self):
-        self.general_ce_b_table_29('j', 'Entering Wet Bulb Temperature (C)',
+        self.general_ce_b_table_29('j', 'Entering Wet Bulb Temperature (°C)',
                                    'entering_wetbulb_c', 2)
 
     def render_section_ce_b_table_b16_5_2_29k(self):
@@ -9847,12 +9849,12 @@ class GraphicsRenderer(Logger):
 
     def render_section_ce_b_chart_b16_5_2_29(self):
         self.general_ce_b_figure(29, 'Hourly Maximum Indoor Dry-Bulb Temperature',
-                                 'Temperature (C)', 'annual_cop_zone',
+                                 'Temperature (°C)', 'annual_cop_zone',
                                  'indoor_db_max', 'c')
 
     def render_section_ce_b_chart_b16_5_2_31(self):
         self.general_ce_b_figure(31, 'Hourly Minimum Indoor Dry-Bulb Temperature',
-                                 'Temperature (C)', 'annual_cop_zone',
+                                 'Temperature (°C)', 'annual_cop_zone',
                                  'indoor_db_min', 'c')
 
     def render_section_ce_b_chart_b16_5_2_34(self):
@@ -9990,7 +9992,7 @@ class GraphicsRenderer(Logger):
     def render_section_ce_b_chart_b16_5_2_28(self):
         self.general_ce_b_figure_delta(28,
                                        'Annual Mean IDB Sensitivities',
-                                       'Temperature (C)',
+                                       'Temperature (°C)',
                                        'annual_sums_means',
                                        'indoor_dry_bulb_c',
                                        divide=False)
@@ -10055,7 +10057,7 @@ class GraphicsRenderer(Logger):
     def render_section_ce_b_chart_b16_5_2_30(self):
         self.general_ce_b_figure_delta(30,
                                        'Hourly Maximum IDB Sensitivities',
-                                       'Temperature (C)',
+                                       'Temperature (°C)',
                                        'annual_cop_zone',
                                        'indoor_db_max_c',
                                        divide=False)
@@ -10109,7 +10111,7 @@ class GraphicsRenderer(Logger):
     def render_section_ce_b_chart_b16_5_2_51(self):
         self.general_ce_b_figure_24hr('51',
                                       'Outdoor Dry-Bulb Temperature',
-                                      'Temperature (C)',
+                                      'Temperature (°C)',
                                       'outdoor_drybulb_c')
 
     def render_section_ce_b_chart_b16_5_2_52(self):
@@ -10181,7 +10183,7 @@ class GraphicsRenderer(Logger):
     def render_section_ce_b_chart_b16_5_2_50(self):
         self.general_ce_b_figure_24hr_two_series('50',
                                                  'Entering Dry- and Wet-Bulb',
-                                                 'Temperature (C)',
+                                                 'Temperature (°C)',
                                                  'EDB',
                                                  'EWB',
                                                  'entering_drybulb_c',
