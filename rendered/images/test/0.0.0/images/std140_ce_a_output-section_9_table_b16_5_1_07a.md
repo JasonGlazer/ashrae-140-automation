@@ -21,6 +21,6 @@
 | CE195-CE130 |        140 |          141 |             140 |           140 |             142 |              141 |             141 |     |   140 |   142 |      1.5 |     |            142 |              140 |              140 |     |        140 | 
 | CE200-CE100 |        -54 |          -66 |             -53 |           -79 |             -55 |              -42 |             -32 |     |   -79 |   -32 |     87.3 |     |            -55 |              -53 |              -54 |     |        -53 | 
 
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 
 

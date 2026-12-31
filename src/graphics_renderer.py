@@ -8463,7 +8463,7 @@ class GraphicsRenderer(Logger):
             ('CE200', 'CE100', 'ARI v dry'),
         ]
         data_table = []
-        footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
+        footnotes = ['$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]', ]
         row_headings = [c[0] + '-' + c[1] for c in sensitivity_cases]
         chart_row_headings = [c[0] + '-' + c[1] + ' ' + c[2] for c in sensitivity_cases]
         column_headings = ['Case']
@@ -8512,7 +8512,7 @@ class GraphicsRenderer(Logger):
             ('CE200', 'CE100', 'ARI v dry'),
         ]
         data_table = []
-        footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
+        footnotes = ['$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]', ]
         row_headings = [c[0] + '-' + c[1] for c in sensitivity_cases]
         chart_row_headings = [c[0] + '-' + c[1] + ' ' + c[2] for c in sensitivity_cases]
         column_headings = ['Case']
@@ -8561,7 +8561,7 @@ class GraphicsRenderer(Logger):
             ('CE200', 'CE100', 'ARI v dry'),
         ]
         data_table = []
-        footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
+        footnotes = ['$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]', ]
         row_headings = [c[0] + '-' + c[1] for c in sensitivity_cases]
         chart_row_headings = [c[0] + '-' + c[1] + ' ' + c[2] for c in sensitivity_cases]
         column_headings = ['Case']
@@ -8610,7 +8610,7 @@ class GraphicsRenderer(Logger):
             ('CE200', 'CE100', 'ARI v dry'),
         ]
         data_table = []
-        footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
+        footnotes = ['$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]', ]
         row_headings = [c[0] + '-' + c[1] for c in sensitivity_cases]
         chart_row_headings = [c[0] + '-' + c[1] + ' ' + c[2] for c in sensitivity_cases]
         column_headings = ['Case']
@@ -8658,7 +8658,7 @@ class GraphicsRenderer(Logger):
             ('CE200', 'CE100', 'ARI v dry'),
         ]
         data_table = []
-        footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
+        footnotes = ['$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]', ]
         row_headings = [c[0] + '-' + c[1] for c in sensitivity_cases]
         chart_row_headings = [c[0] + '-' + c[1] + ' ' + c[2] for c in sensitivity_cases]
         yaxis_name = 'delta COP'
@@ -8708,7 +8708,7 @@ class GraphicsRenderer(Logger):
             ('CE200', 'CE100', 'ARI v dry'),
         ]
         data_table = []
-        footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
+        footnotes = ['$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]', ]
         row_headings = [c[0] + '-' + c[1] for c in sensitivity_cases]
         chart_row_headings = [c[0] + '-' + c[1] + ' ' + c[2] for c in sensitivity_cases]
         column_headings = ['Case']
@@ -8757,7 +8757,7 @@ class GraphicsRenderer(Logger):
             ('CE200', 'CE100', 'ARI v dry'),
         ]
         data_table = []
-        footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
+        footnotes = ['$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]', ]
         row_headings = [c[0] + '-' + c[1] for c in sensitivity_cases]
         chart_row_headings = [c[0] + '-' + c[1] + ' ' + c[2] for c in sensitivity_cases]
         column_headings = ['Case']
@@ -8806,7 +8806,10 @@ class GraphicsRenderer(Logger):
             ('CE200', 'CE100', 'ARI v dry'),
         ]
         data_table = []
-        footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
+        footnotes = [
+            '$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]',
+            'Note: The original reference shows ---- for the Dev % of CE190-CE180 and CE195-CE185 because its formula '
+            'skips negative means.', ]
         row_headings = [c[0] + '-' + c[1] for c in sensitivity_cases]
         chart_row_headings = [c[0] + '-' + c[1] + ' ' + c[2] for c in sensitivity_cases]
         column_headings = ['Case']

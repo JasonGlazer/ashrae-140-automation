@@ -1,3 +1,4 @@
+import collections
 import os.path
 import unittest
 import tempfile
@@ -198,6 +199,34 @@ class TestInputProcessor(unittest.TestCase):
         self.assertNotIn(gr.doe_humidity_note, gr._make_markdown_from_table.call_args.args[3])
         gr.render_section_ce_b_chart_b16_5_2_38()
         self.assertEqual(gr._create_plotly_bar.call_args.kwargs['note'], gr.doe_humidity_note)
+        return
+
+    def test_ce_a_sensitivity_tables_use_the_analytical_mean(self):
+        cases = [
+            'CE100', 'CE110', 'CE120', 'CE130', 'CE140', 'CE150', 'CE160', 'CE165', 'CE170', 'CE180', 'CE185', 'CE190',
+            'CE195', 'CE200']
+        # two example programs, three analytical solutions, and the tested program
+        ce180_values = {'A': 1190.0, 'B': 1210.0, 'TUD': 1100.0, 'HTAL1': 1100.0, 'HTAL2': 1100.0, 'Tested': 1200.0}
+        gr = GraphicsRenderer.__new__(GraphicsRenderer)
+        gr._section_type = 'CE_a'
+        gr.json_data = {program: {
+            'identifying_information': {'software_column_name': program},
+            'main_table': {case: collections.defaultdict(lambda value=(ce180 if case == 'CE180' else 100.0): value)
+                           for case in cases}}
+            for program, ce180 in ce180_values.items()}
+        gr._create_plotly_bar = mock.Mock()
+        gr._make_markdown_from_table = mock.Mock()
+        for table in ('07a', '07b', '07c', '07d', '08a', '08b', '08c', '08d'):
+            with self.subTest(table=table):
+                getattr(gr, f'render_section_ce_a_table_b16_5_1_{table}')()
+                _, _, text_table, footnotes = gr._make_markdown_from_table.call_args.args
+                dev_column = next(i for i, heading in enumerate(text_table[0]) if 'Dev %' in heading)
+                dev = {row[0]: row[dev_column] for row in text_table[1:]}
+                # 20 / 1000 is 2.0% with the analytical mean, but would be 1.8% with the mean of the example programs
+                self.assertEqual(dev['CE180-CE150'], '2.0')
+                self.assertEqual(dev['CE190-CE180'], '2.0')  # the mean is negative
+                self.assertIn('Mean of Analytical Solutions', footnotes[0])
+                self.assertEqual(any('CE190-CE180' in footnote for footnote in footnotes), table == '08d')
         return
 
     def test_no_specified_file_returns_error(self):

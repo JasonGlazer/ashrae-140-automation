@@ -21,7 +21,9 @@
 | CE195-CE130 |        370 |          370 |             370 |           367 |             368 |              370 |             370 |     |   367 |   370 |      0.9 |     |            370 |              370 |              370 |     |        370 | 
 | CE200-CE100 |       1222 |         1221 |            1221 |          1219 |            1210 |             1221 |            1221 |     |  1210 |  1222 |      1.0 |     |           1221 |             1221 |             1221 |     |       1221 | 
 
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
+
+Note: The original reference shows ---- for the Dev % of CE190-CE180 and CE195-CE185 because its formula skips negative means.
 
 In the Dev % column, >> means above 250%.
 
