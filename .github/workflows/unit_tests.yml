@@ -10,10 +10,10 @@ jobs:
           - os: ubuntu-24.04
             python: python3
             pip_arg: ""
-          - os: macos-14
+          - os: macos-26
             python: python3
             pip_arg: ""
-          - os: windows-2019
+          - os: windows-2025
             python: python
             pip_arg: --user
 
