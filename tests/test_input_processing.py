@@ -10,11 +10,13 @@ from unittest import mock
 
 import matplotlib
 import matplotlib.pyplot as plt
+import pandas as pd
 
 matplotlib.use('Agg')
 this_script_path = pathlib.Path(__file__)
 sys.path.append(str(this_script_path.parent.parent.joinpath('src', )))
-from src.main import create_images, create_markdown, main
+from src.main import create_images, create_markdown, is_baseline, main
+from src.excel_processor import ExcelProcessor
 from src.graphics_renderer import GraphicsRenderer
 from src.input_processor import InputProcessor
 from src.descriptors import ASHRAE140FileNotFoundError
@@ -48,6 +50,35 @@ class TestInputProcessor(unittest.TestCase):
                 render_graphics=None,
                 files=['processed/' + baseline + '/std140_tf_output.json']))
         self.assertFalse(rendered.exists())
+        return
+
+    def test_he_example_programs_are_not_rendered(self):
+        for name, baseline in (('analytical/0', True), ('doe21e/c133', True), ('energyplus/1.0.2', True),
+                               ('esp-r-hot3000/1.7', True), ('trnsys/18.06.0002', False), ('test/0.0.0', False)):
+            with self.subTest(name=name):
+                self.assertEqual(is_baseline(pathlib.Path('processed', name, 'std140_he_output.json')), baseline)
+        return
+
+    def test_ce_a_program_name_is_found_in_either_cell(self):
+        def get_information(name_cells, short_heading):
+            processor = ExcelProcessor.__new__(ExcelProcessor)
+            processor.logger = mock.Mock()
+            processor._get_data = mock.Mock(return_value=pd.DataFrame([
+                ['Program Name and Version (with full build detail):'] + [None] * 4,
+                [name_cells[0], None, None, None, name_cells[1]],
+                ['Program Version Release Date:', None, None, None, '2024-07-17'],
+                [short_heading, None, None, None, 'Short'],
+                ['Results Submission Date:', None, None, None, '2024-08-19']]))
+            information = processor._extract_ce_a_identifying_information()
+            processor.logger.error.assert_not_called()
+            return information
+
+        for name_cells, short_heading in (((None, 'Program 1'), 'Program Name for Tables and Charts:'),
+                                          (('Program 1', None), 'Program Name for Tables and Charts (short):')):
+            with self.subTest(name_cells=name_cells):
+                information = get_information(name_cells, short_heading)
+                self.assertEqual(information['software_name'], 'Program 1')
+                self.assertEqual(information['program_name_short'], 'Short')
         return
 
     def test_failed_figure_is_reported_and_others_still_render(self):
