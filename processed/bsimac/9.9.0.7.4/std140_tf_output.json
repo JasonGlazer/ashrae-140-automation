@@ -1095,22 +1095,22 @@
             "Apr": {
                 "peak_cooling_day": 12,
                 "peak_cooling_hour": 14,
-                "peak_cooling_kw": 3.473,
+                "peak_cooling_kw": 3.4734774774774775,
                 "peak_heating_day": 3.0,
                 "peak_heating_hour": 6.0,
                 "peak_heating_kw": 2.446,
                 "total_cooling_kwh": 218.7,
-                "total_heating_kwh": 511.0
+                "total_heating_kwh": 511.036
             },
             "Aug": {
                 "peak_cooling_day": 26,
                 "peak_cooling_hour": 14,
-                "peak_cooling_kw": 4.192,
+                "peak_cooling_kw": 4.192198198198199,
                 "peak_heating_day": 10.0,
                 "peak_heating_hour": 7.0,
                 "peak_heating_kw": 0.572,
                 "total_cooling_kwh": 658.2,
-                "total_heating_kwh": 1.4
+                "total_heating_kwh": 1.368
             },
             "Dec": {
                 "peak_cooling_day": 1,
@@ -1120,17 +1120,17 @@
                 "peak_heating_hour": 24.0,
                 "peak_heating_kw": 3.171,
                 "total_cooling_kwh": 433.3,
-                "total_heating_kwh": 698.7
+                "total_heating_kwh": 698.704
             },
             "Feb": {
                 "peak_cooling_day": 15,
                 "peak_cooling_hour": 15,
-                "peak_cooling_kw": 4.921,
+                "peak_cooling_kw": 4.921099099099099,
                 "peak_heating_day": 9.0,
                 "peak_heating_hour": 7.0,
                 "peak_heating_kw": 3.041,
                 "total_cooling_kwh": 349.2,
-                "total_heating_kwh": 653.3
+                "total_heating_kwh": 653.26
             },
             "Jan": {
                 "peak_cooling_day": 22,
@@ -1140,77 +1140,77 @@
                 "peak_heating_hour": 7.0,
                 "peak_heating_kw": 3.1,
                 "total_cooling_kwh": 475.4,
-                "total_heating_kwh": 664.0
+                "total_heating_kwh": 663.99
             },
             "Jul": {
                 "peak_cooling_day": 17,
                 "peak_cooling_hour": 14,
-                "peak_cooling_kw": 3.319,
+                "peak_cooling_kw": 3.318738738738739,
                 "peak_heating_day": 25.0,
                 "peak_heating_hour": 6.0,
                 "peak_heating_kw": 0.599,
                 "total_cooling_kwh": 568.4,
-                "total_heating_kwh": 4.8
+                "total_heating_kwh": 4.839
             },
             "Jun": {
                 "peak_cooling_day": 26,
                 "peak_cooling_hour": 15,
-                "peak_cooling_kw": 3.253,
+                "peak_cooling_kw": 3.2525675675675676,
                 "peak_heating_day": 9.0,
                 "peak_heating_hour": 5.0,
                 "peak_heating_kw": 0.805,
                 "total_cooling_kwh": 578.3,
-                "total_heating_kwh": 2.7
+                "total_heating_kwh": 2.735
             },
             "Mar": {
                 "peak_cooling_day": 24,
                 "peak_cooling_hour": 14,
-                "peak_cooling_kw": 4.458,
+                "peak_cooling_kw": 4.457900900900901,
                 "peak_heating_day": 2.0,
                 "peak_heating_hour": 7.0,
                 "peak_heating_kw": 2.275,
                 "total_cooling_kwh": 450.3,
-                "total_heating_kwh": 433.5
+                "total_heating_kwh": 433.508
             },
             "May": {
                 "peak_cooling_day": 10,
                 "peak_cooling_hour": 14,
-                "peak_cooling_kw": 2.774,
+                "peak_cooling_kw": 2.7740990990990992,
                 "peak_heating_day": 3.0,
                 "peak_heating_hour": 5.0,
                 "peak_heating_kw": 1.645,
                 "total_cooling_kwh": 342.7,
-                "total_heating_kwh": 112.8
+                "total_heating_kwh": 112.769
             },
             "Nov": {
                 "peak_cooling_day": 28,
                 "peak_cooling_hour": 14,
-                "peak_cooling_kw": 5.476,
+                "peak_cooling_kw": 5.475918918918919,
                 "peak_heating_day": 26.0,
                 "peak_heating_hour": 8.0,
                 "peak_heating_kw": 3.255,
                 "total_cooling_kwh": 394.3,
-                "total_heating_kwh": 598.7
+                "total_heating_kwh": 598.664
             },
             "Oct": {
                 "peak_cooling_day": 18,
                 "peak_cooling_hour": 14,
-                "peak_cooling_kw": 5.577,
+                "peak_cooling_kw": 5.576702702702702,
                 "peak_heating_day": 6.0,
                 "peak_heating_hour": 7.0,
                 "peak_heating_kw": 1.702,
                 "total_cooling_kwh": 628.4,
-                "total_heating_kwh": 317.0
+                "total_heating_kwh": 316.952
             },
             "Sep": {
                 "peak_cooling_day": 30,
                 "peak_cooling_hour": 14,
-                "peak_cooling_kw": 5.086,
+                "peak_cooling_kw": 5.086018018018018,
                 "peak_heating_day": 28.0,
                 "peak_heating_hour": 24.0,
                 "peak_heating_kw": 1.229,
                 "total_cooling_kwh": 724.8,
-                "total_heating_kwh": 51.8
+                "total_heating_kwh": 51.756
             }
         },
         "900": {
@@ -1221,7 +1221,7 @@
                 "peak_heating_day": 2.0,
                 "peak_heating_hour": 7.0,
                 "peak_heating_kw": 1.997,
-                "total_cooling_kwh": 29.3,
+                "total_cooling_kwh": 29.344021149674617,
                 "total_heating_kwh": 275.7
             },
             "Aug": {
@@ -1231,7 +1231,7 @@
                 "peak_heating_day": NaN,
                 "peak_heating_hour": NaN,
                 "peak_heating_kw": 0.0,
-                "total_cooling_kwh": 532.6,
+                "total_cooling_kwh": 532.643370390456,
                 "total_heating_kwh": 0.0
             },
             "Dec": {
@@ -1241,7 +1241,7 @@
                 "peak_heating_day": 31.0,
                 "peak_heating_hour": 8.0,
                 "peak_heating_kw": 2.12,
-                "total_cooling_kwh": 62.1,
+                "total_cooling_kwh": 62.09158080260303,
                 "total_heating_kwh": 329.8
             },
             "Feb": {
@@ -1251,7 +1251,7 @@
                 "peak_heating_day": 8.0,
                 "peak_heating_hour": 24.0,
                 "peak_heating_kw": 2.551,
-                "total_cooling_kwh": 24.0,
+                "total_cooling_kwh": 24.008744577006507,
                 "total_heating_kwh": 307.4
             },
             "Jan": {
@@ -1261,7 +1261,7 @@
                 "peak_heating_day": 7.0,
                 "peak_heating_hour": 7.0,
                 "peak_heating_kw": 2.322,
-                "total_cooling_kwh": 73.3,
+                "total_cooling_kwh": 73.31405911062907,
                 "total_heating_kwh": 277.8
             },
             "Jul": {
@@ -1271,7 +1271,7 @@
                 "peak_heating_day": NaN,
                 "peak_heating_hour": NaN,
                 "peak_heating_kw": 0.0,
-                "total_cooling_kwh": 440.9,
+                "total_cooling_kwh": 440.89621746203903,
                 "total_heating_kwh": 0.0
             },
             "Jun": {
@@ -1281,7 +1281,7 @@
                 "peak_heating_day": NaN,
                 "peak_heating_hour": NaN,
                 "peak_heating_kw": 0.0,
-                "total_cooling_kwh": 447.5,
+                "total_cooling_kwh": 447.495593817787,
                 "total_heating_kwh": 0.0
             },
             "Mar": {
@@ -1291,7 +1291,7 @@
                 "peak_heating_day": 16.0,
                 "peak_heating_hour": 7.0,
                 "peak_heating_kw": 1.774,
-                "total_cooling_kwh": 86.4,
+                "total_cooling_kwh": 86.3881507592191,
                 "total_heating_kwh": 134.4
             },
             "May": {
@@ -1301,7 +1301,7 @@
                 "peak_heating_day": 4.0,
                 "peak_heating_hour": 6.0,
                 "peak_heating_kw": 1.295,
-                "total_cooling_kwh": 131.1,
+                "total_cooling_kwh": 131.094088937093,
                 "total_heating_kwh": 20.1
             },
             "Nov": {
@@ -1311,7 +1311,7 @@
                 "peak_heating_day": 1.0,
                 "peak_heating_hour": 7.0,
                 "peak_heating_kw": 2.427,
-                "total_cooling_kwh": 72.7,
+                "total_cooling_kwh": 72.6701464208243,
                 "total_heating_kwh": 298.2
             },
             "Oct": {
@@ -1321,7 +1321,7 @@
                 "peak_heating_day": 6.0,
                 "peak_heating_hour": 7.0,
                 "peak_heating_kw": 1.201,
-                "total_cooling_kwh": 296.2,
+                "total_cooling_kwh": 296.187974511931,
                 "total_heating_kwh": 80.5
             },
             "Sep": {
@@ -1331,7 +1331,7 @@
                 "peak_heating_day": 28.0,
                 "peak_heating_hour": 6.0,
                 "peak_heating_kw": 0.113,
-                "total_cooling_kwh": 517.9,
+                "total_cooling_kwh": 517.866052060738,
                 "total_heating_kwh": 2.1
             }
         }
@@ -1890,228 +1890,228 @@
                 "feb_1": {
                     "hour": {
                         "1": {
-                            "C": -30.3
+                            "C": -30.28220323974918
                         },
                         "2": {
-                            "C": -27.5
+                            "C": -27.456656327424668
                         },
                         "3": {
-                            "C": -33.8
+                            "C": -33.837683191739075
                         },
                         "4": {
-                            "C": -37.6
+                            "C": -37.566961070627315
                         },
                         "5": {
-                            "C": -35.0
+                            "C": -35.02305282400056
                         },
                         "6": {
-                            "C": -36.0
+                            "C": -35.99297523116209
                         },
                         "7": {
-                            "C": -38.7
+                            "C": -38.70158985715764
                         },
                         "8": {
-                            "C": -35.4
+                            "C": -35.42354784728005
                         },
                         "9": {
-                            "C": -36.9
+                            "C": -36.868879504929254
                         },
                         "10": {
-                            "C": -36.1
+                            "C": -36.10313628450962
                         },
                         "11": {
-                            "C": -34.6
+                            "C": -34.56359648048738
                         },
                         "12": {
-                            "C": -33.7
+                            "C": -33.67634027504343
                         },
                         "13": {
-                            "C": -31.7
+                            "C": -31.669813898337992
                         },
                         "14": {
-                            "C": -33.2
+                            "C": -33.23728036226362
                         },
                         "15": {
-                            "C": -33.2
+                            "C": -33.224004703556005
                         },
                         "16": {
-                            "C": -33.5
+                            "C": -33.500033968702695
                         },
                         "17": {
-                            "C": -34.0
+                            "C": -34.03821342127293
                         },
                         "18": {
-                            "C": -36.3
+                            "C": -36.34635300510428
                         },
                         "19": {
-                            "C": -36.5
+                            "C": -36.47267853490746
                         },
                         "20": {
-                            "C": -36.9
+                            "C": -36.912983126629086
                         },
                         "21": {
-                            "C": -38.0
+                            "C": -37.97415598766938
                         },
                         "22": {
-                            "C": -38.9
+                            "C": -38.906172087315724
                         },
                         "23": {
-                            "C": -39.0
+                            "C": -38.95546333830828
                         },
                         "24": {
-                            "C": -38.5
+                            "C": -38.51877266831016
                         }
                     }
                 },
                 "july_14": {
                     "hour": {
                         "1": {
-                            "C": 0.8
+                            "C": 0.7569255781631341
                         },
                         "2": {
-                            "C": 0.2
+                            "C": 0.16261402127383917
                         },
                         "3": {
-                            "C": -1.4
+                            "C": -1.4340635026528048
                         },
                         "4": {
-                            "C": -2.7
+                            "C": -2.701481031669175
                         },
                         "5": {
-                            "C": -4.1
+                            "C": -4.1001615672649905
                         },
                         "6": {
-                            "C": -1.8
+                            "C": -1.7789543831850096
                         },
                         "7": {
-                            "C": 0.2
+                            "C": 0.21141098124059
                         },
                         "8": {
-                            "C": 1.2
+                            "C": 1.1997825226619625
                         },
                         "9": {
-                            "C": 2.3
+                            "C": 2.28487869896594
                         },
                         "10": {
-                            "C": 5.1
+                            "C": 5.059056153180279
                         },
                         "11": {
-                            "C": 5.4
+                            "C": 5.40794172744404
                         },
                         "12": {
-                            "C": 5.1
+                            "C": 5.114698717088629
                         },
                         "13": {
-                            "C": 5.6
+                            "C": 5.571124733230363
                         },
                         "14": {
-                            "C": 5.0
+                            "C": 4.991381827929899
                         },
                         "15": {
-                            "C": 6.0
+                            "C": 6.013216213390535
                         },
                         "16": {
-                            "C": 5.5
+                            "C": 5.455651674626154
                         },
                         "17": {
-                            "C": 6.5
+                            "C": 6.538579313111882
                         },
                         "18": {
-                            "C": 5.7
+                            "C": 5.66806392513007
                         },
                         "19": {
-                            "C": 5.2
+                            "C": 5.18948697232139
                         },
                         "20": {
-                            "C": 5.7
+                            "C": 5.717703912681884
                         },
                         "21": {
-                            "C": 2.1
+                            "C": 2.1391123153323406
                         },
                         "22": {
-                            "C": 2.1
+                            "C": 2.1388053409626195
                         },
                         "23": {
-                            "C": 1.5
+                            "C": 1.5410496871002124
                         },
                         "24": {
-                            "C": 0.4
+                            "C": 0.4482709581191102
                         }
                     }
                 },
                 "may_4": {
                     "hour": {
                         "1": {
-                            "C": 3.7
+                            "C": 3.6876104625902713
                         },
                         "2": {
-                            "C": 4.4
+                            "C": 4.424511954408615
                         },
                         "3": {
-                            "C": 3.9
+                            "C": 3.8942670685042344
                         },
                         "4": {
-                            "C": 3.7
+                            "C": 3.6721448593060586
                         },
                         "5": {
-                            "C": 3.7
+                            "C": 3.664138336990675
                         },
                         "6": {
-                            "C": 3.8
+                            "C": 3.8029506150738257
                         },
                         "7": {
-                            "C": 4.3
+                            "C": 4.32130723892584
                         },
                         "8": {
-                            "C": 4.4
+                            "C": 4.394524535439416
                         },
                         "9": {
-                            "C": 4.9
+                            "C": 4.906398010915041
                         },
                         "10": {
-                            "C": 6.2
+                            "C": 6.200796596514579
                         },
                         "11": {
-                            "C": 7.0
+                            "C": 6.9764950476280205
                         },
                         "12": {
-                            "C": 6.3
+                            "C": 6.264739865345916
                         },
                         "13": {
-                            "C": 4.2
+                            "C": 4.191090008000515
                         },
                         "14": {
-                            "C": 3.2
+                            "C": 3.1787541593288893
                         },
                         "15": {
-                            "C": 1.9
+                            "C": 1.9243332949257592
                         },
                         "16": {
-                            "C": 1.1
+                            "C": 1.1489393803412895
                         },
                         "17": {
-                            "C": 3.3
+                            "C": 3.2978857375986763
                         },
                         "18": {
-                            "C": 3.3
+                            "C": 3.297692899351375
                         },
                         "19": {
-                            "C": 2.5
+                            "C": 2.497789287968942
                         },
                         "20": {
-                            "C": 2.0
+                            "C": 1.998338546328796
                         },
                         "21": {
-                            "C": 2.0
+                            "C": 2.006172912480565
                         },
                         "22": {
-                            "C": 1.8
+                            "C": 1.8319028169582907
                         },
                         "23": {
-                            "C": 1.0
+                            "C": 0.9514313342607466
                         },
                         "24": {
-                            "C": 1.0
+                            "C": 0.9517178473979016
                         }
                     }
                 }
@@ -4277,19 +4277,19 @@
                         "kWh": 1.294
                     },
                     "9": {
-                        "kWh": 1.029
+                        "kWh": 1.0285
                     },
                     "10": {
                         "kWh": 0.106
                     },
                     "11": {
-                        "kWh": -0.822
+                        "kWh": -0.8214999999999999
                     },
                     "12": {
-                        "kWh": -1.67
+                        "kWh": -1.6695
                     },
                     "13": {
-                        "kWh": -2.381
+                        "kWh": -2.3804999999999996
                     },
                     "14": {
                         "kWh": -2.566
@@ -4316,7 +4316,7 @@
                         "kWh": 0.499
                     },
                     "22": {
-                        "kWh": 0.724
+                        "kWh": 0.7242
                     },
                     "23": {
                         "kWh": 0.96
