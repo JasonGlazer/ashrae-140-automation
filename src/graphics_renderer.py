@@ -50,6 +50,10 @@ class GraphicsRenderer(Logger):
     # shown with the CE_b annual mean humidity differences
     doe_humidity_note = ('Note: The original reference leaves CE510-CE500 blank for DOE-2.2 and DOE-2.1E. '
                          'The differences shown here use their May-Sep results.')
+    # shown with the CE_b June 28 hourly compressor results
+    compressor_with_fan_note = 'Note: For EnergyPlus, the reported compressor energy includes the condenser fan energy.'
+    compressor_left_out_note = ('Note: EnergyPlus is left blank because its reported compressor energy includes the '
+                                'condenser fan energy, so it cannot be compared with the other programs.')
 
     # alternative sky temperatures in degrees C from the test specification (Annex A1, Section A1.1.1.2), which are
     # shown with the results of the programs in Table B8-16 and Figures B8-6, B8-H10, and B8-H11
@@ -9032,7 +9036,8 @@ class GraphicsRenderer(Logger):
         :param json_key: name of the result
         :return: the result or NAN
         """
-        if json_key == 'cooling_energy_compressor_kWh' and self._compressor_includes_condenser_fan(program, results):
+        compressor_keys = ('cooling_energy_compressor_kWh', 'compressor_Wh')
+        if json_key in compressor_keys and self._compressor_includes_condenser_fan(program, results):
             return math.nan
         return results[json_key]
 
@@ -9550,7 +9555,7 @@ class GraphicsRenderer(Logger):
     def render_section_ce_b_table_b16_5_2_16(self):
         # unlike almost all other table rendering methods, this one generates one table for each
         # software and so it is set up very different looping through the software
-        for index, (_, json_obj) in enumerate(self.json_data.items()):
+        for index, (tst, json_obj) in enumerate(self.json_data.items()):
             table_letter = chr(index + 97)
             table_name = f'section_9_table_b16_5_2_16{table_letter}'
             software_name = json_obj['identifying_information']['software_name']
@@ -9583,7 +9588,10 @@ class GraphicsRenderer(Logger):
                     formatted_row.append(formatting_string.format(data_row[column_index + 1]))
                 formatted_table.append(formatted_row)
 #             text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=2)
-            self._make_markdown_from_table(table_name, table_caption, formatted_table, '')
+            footnotes = []
+            if self._compressor_includes_condenser_fan(tst, json_obj['june28_hourly']['1']):
+                footnotes.append(self.compressor_with_fan_note)
+            self._make_markdown_from_table(table_name, table_caption, formatted_table, footnotes)
         return
 
     def general_ce_b_table_delta(self, table_code, caption_end, json_dict, json_key, sig_digits, note=''):
@@ -9729,15 +9737,19 @@ class GraphicsRenderer(Logger):
         data_table = []
         row_headings = [str(hr) for hr in range(1, 25)]
         column_headings = ['Hour']
+        footnotes = []
         for _, json_obj in self.json_data.items():
             column_headings.append(json_obj['identifying_information']['software_name'])
         for hour in range(1, 25):
             row = []
             for tst, json_obj in self.json_data.items():
-                row.append(json_obj['june28_hourly'][str(hour)][json_key])
+                results = json_obj['june28_hourly'][str(hour)]
+                if json_key == 'compressor_Wh' and self._compressor_includes_condenser_fan(tst, results):
+                    footnotes = [self.compressor_left_out_note]
+                row.append(self._get_ce_b_value(tst, results, json_key))
             data_table.append(row)
         text_table_with_stats = self._add_stats_to_table(row_headings, column_headings, data_table, digits=sig_digits)
-        self._make_markdown_from_table(table_name, table_caption, text_table_with_stats, '')
+        self._make_markdown_from_table(table_name, table_caption, text_table_with_stats, footnotes)
         return
 
     def render_section_ce_b_table_b16_5_2_29a(self):
