@@ -44,7 +44,7 @@ class TestInputProcessor(unittest.TestCase):
         return
 
     def test_failed_figure_is_reported_and_others_still_render(self):
-        rendered = []
+        image = mock.Mock(suffix='.png')
 
         class BrokenRenderer:
             section_type = 'HE'
@@ -57,15 +57,40 @@ class TestInputProcessor(unittest.TestCase):
                 raise KeyError('missing')
 
             def render_section_he_figure_2(self):
-                rendered.append('figure_2')
+                return
 
-        with mock.patch('src.main.GraphicsRenderer', BrokenRenderer):
-            failures = create_images(
+            def render_section_he_figure_3(self):
+                return
+
+        # figure 1 fails, figure 2 writes a file, and figure 3 does not write anything
+        files = [{image: 1}, {image: 1}, {image: 2}, {image: 2}, {image: 2}]
+        with mock.patch('src.main.GraphicsRenderer', BrokenRenderer), \
+                mock.patch('src.main.get_rendered_files', side_effect=files):
+            result = create_images(
                 input_file=pathlib.Path('std140_he_output.json'),
                 args=Namespace(logger_level='ERROR', render_graphics=None),
                 logger_name='console_only_logger')
-        self.assertEqual(failures, ['render_section_he_figure_1 for std140_he_output.json'])
-        self.assertEqual(rendered, ['figure_2'])
+        self.assertEqual(result, {
+            'file': 'std140_he_output.json', 'expected': 3, 'generated': 1, 'tables': 0, 'charts': 1,
+            'failures': [
+                'render_section_he_figure_1 for std140_he_output.json',
+                'render_section_he_figure_3 for std140_he_output.json']})
+        return
+
+    def test_unreadable_spreadsheets_are_reported(self):
+        with tempfile.TemporaryDirectory() as directory:
+            input_directory = pathlib.Path(directory).resolve().joinpath('input', 'program', '1')
+            input_directory.mkdir(parents=True)
+            corrupt = input_directory.joinpath('Std140_HE_Output.xlsx')
+            corrupt.write_text('not a workbook')
+            wrong_type = input_directory.joinpath('Std140_HE_Output.csv')
+            wrong_type.write_text('not a workbook')
+            missing = input_directory.joinpath('Std140_TF_Output.xlsx')
+            failures = main(Namespace(render_graphics=None, files=[str(corrupt), str(wrong_type), str(missing)]))
+        self.assertEqual(failures, [
+            'spreadsheet could not be read: {}'.format(corrupt),
+            'spreadsheet could not be read: {}'.format(wrong_type),
+            'file not found: {}'.format(missing)])
         return
 
     def test_no_specified_file_returns_error(self):

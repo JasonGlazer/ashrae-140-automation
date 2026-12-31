@@ -38,7 +38,7 @@ def processed_path(input_file):
 
 
 def select_inputs(changed, code_changed):
-    selected = {f for f in changed if f.parts[0] == 'input' and f.suffix == '.xlsx' and f.is_file()}
+    selected = {f for f in changed if f.parts[0] == 'input' and f.suffix.lower().startswith('.xls') and f.is_file()}
     if code_changed:
         selected.update(f for f in pathlib.Path('input/Test').glob('*/*.xlsx') if has_graphics(f))
     deleted = {f for f in changed if f.parts[0] == 'processed' and not f.is_file()}

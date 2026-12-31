@@ -32,6 +32,8 @@ Each push to a branch other than `main` runs the `file_processing` workflow, whi
 | Deleted table, figure, or section file in `rendered/images/` | That section is rendered again |
 | Changed `src/*.py`, `requirements.txt`, or the workflow itself | All sections of the `Test` program are processed and rendered |
 
+The run fails if a spreadsheet can't be read or a table or figure can't be rendered. If the branch has an open pull request, a comment shows how many outputs were expected, how many were generated, and which ones failed.
+
 To remove a program for good, delete its files from `input/`, `processed/`, and `rendered/` in the same push.
 
 ### Notes  

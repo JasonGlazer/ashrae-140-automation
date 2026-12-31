@@ -1,4 +1,5 @@
 import argparse
+import json
 import logging
 import re
 import os
@@ -95,15 +96,35 @@ def build_parser():  # pragma: no cover
         '-f',
         nargs='+',
         help='Path of input file to process.  Providing a directory will process all files within the target.')
+    parser.add_argument(
+        '--summary_file',
+        '-s',
+        help='Path of a JSON file to write with the number of expected and generated outputs.')
     return parser
+
+
+def display_path(file):
+    """ Get the path relative to the repository, if it is inside of it """
+    try:
+        return file.relative_to(root_directory).as_posix()
+    except ValueError:
+        return str(file)
+
+
+def get_rendered_files(input_file):
+    """ Get the modification times of the table and figure files that were rendered from a processed file """
+    directory = root_directory.joinpath('rendered', 'images', *input_file.parts[-3:-1], 'images')
+    return {i: i.stat().st_mtime_ns for i in directory.glob(input_file.stem + '-*') if i.suffix in ('.md', '.png')}
 
 
 def create_images(input_file, args, logger_name):
     """
     Render the tables and figures of a processed file. A failure does not stop the remaining ones from being rendered.
-    :return: list of descriptions of the tables and figures that failed to render
+    :return: dictionary with the number of expected and generated outputs and a list of the failures
     """
     failures = []
+    render_functions = []
+    written_files = set()
     try:
         gr = GraphicsRenderer(
             input_file,
@@ -125,19 +146,30 @@ def create_images(input_file, args, logger_name):
                 inspect.getmembers(gr, predicate=inspect.ismethod)
                 if i.startswith('render') and gr.section_type.lower().replace('-', '_') in i]
         for render_function_name, render_function in render_functions:
+            files_before = get_rendered_files(input_file)
             try:
                 render_function()
+                new_files = dict(get_rendered_files(input_file).items() - files_before.items())
+                if not new_files:
+                    raise ASHRAE140TypeError('No table or figure file was written')
+                written_files.update(new_files)
                 gr.logger.info('%s rendered for %s', render_function_name, str(input_file))
             except Exception:
                 traceback.print_exc()
                 gr.logger.error('Error: failed to render %s for %s', render_function_name, str(input_file))
-                failures.append('{} for {}'.format(render_function_name, str(input_file)))
+                failures.append('{} for {}'.format(render_function_name, display_path(input_file)))
             finally:
                 plt.close('all')
     except ASHRAE140TypeError:
         print('failed to render images: {}'.format(str(input_file)))
-        failures.append('all tables and figures for {}'.format(str(input_file)))
-    return failures
+        failures.append('all tables and figures for {}'.format(display_path(input_file)))
+    return {
+        'file': display_path(input_file),
+        'expected': len(render_functions),
+        'generated': len(render_functions) - len([i for i in failures if i.startswith('render_')]),
+        'tables': len([i for i in written_files if i.suffix == '.md']),
+        'charts': len([i for i in written_files if i.suffix == '.png']),
+        'failures': failures}
 
 
 def create_markdown(input_file):
@@ -230,6 +262,9 @@ def main(args=None):
         render_from_input = False
     processed_files = []
     failures = []
+    rendered = []
+    spreadsheets_expected = 0
+    spreadsheets_read = 0
     for f in args.files:
         # Check files argument input.  If it's a directory then make a list of all files contained within.
         f = pathlib.Path(f).joinpath(root_directory, f)
@@ -239,35 +274,45 @@ def main(args=None):
             else:
                 input_files = [f, ]
         else:
-            input_files = []
+            print('Error: file not found: {}'.format(str(f)))
+            failures.append('file not found: {}'.format(display_path(f)))
+            continue
         for input_file in input_files:
             if 'input' in input_file.parts:
+                spreadsheets_expected += 1
                 try:
                     ip = InputProcessor(
                         logger_level=args.logger_level,
                         logger_name=logger_name,
                         input_file_location=str(input_file))
-                    try:
-                        if ip.input_file_location:
-                            ip.logger.info('Processing file: {}'.format(ip.input_file_location))
-                            output_file = ip.run()
-                            if render_from_input:
-                                processed_files.append(output_file)
-                    except ASHRAE140TypeError:
-                        ip.logger.error('Failed to process file: {}'.format(str(input_file)))
-                        continue
-                except ASHRAE140TypeError:
-                    print('failed to process file: {}'.format(str(input_file)))
-                    continue
+                    ip.logger.info('Processing file: {}'.format(ip.input_file_location))
+                    output_file = ip.run()
+                    spreadsheets_read += 1
+                    if render_from_input:
+                        processed_files.append(output_file)
+                except Exception:
+                    # continue with the remaining files so that all failures are reported
+                    traceback.print_exc()
+                    print('Error: failed to process file: {}'.format(str(input_file)))
+                    failures.append('spreadsheet could not be read: {}'.format(display_path(input_file)))
         for input_file in input_files + processed_files:
             # Ignore base files used as comparisons for renderings
             if 'processed' in input_file.parts and not is_baseline(input_file):
-                failures += create_images(input_file=input_file, args=args, logger_name=logger_name)
+                result = create_images(input_file=input_file, args=args, logger_name=logger_name)
+                failures += result['failures']
+                rendered.append(result)
 
         # create a markdown file to list all figures and tables in the rendered folder.  Base files are
         # not rendered so they have no folder to write to.
         if 'processed' in f.parts and not is_baseline(f):
             create_markdown(input_file=f)
+    if getattr(args, 'summary_file', None):
+        with open(args.summary_file, 'w') as summary_file:
+            json.dump({
+                'spreadsheets_expected': spreadsheets_expected,
+                'spreadsheets_read': spreadsheets_read,
+                'rendered': rendered,
+                'failures': failures}, summary_file)
     return failures
 
 
@@ -281,8 +326,8 @@ if __name__ == "__main__":
     if not ip_parser_args.files:
         ip_parser.print_help()
         raise FileNotFoundError('No Files specified for processing')
-    render_failures = main(ip_parser_args)
+    all_failures = main(ip_parser_args)
     logging.shutdown()
-    if render_failures:
+    if all_failures:
         # exit with an error so that the workflow run fails
-        sys.exit('Failed to render:\n  ' + '\n  '.join(render_failures))
+        sys.exit('Failed to process or render:\n  ' + '\n  '.join(all_failures))
