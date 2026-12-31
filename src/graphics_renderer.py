@@ -1053,7 +1053,7 @@ class GraphicsRenderer(Logger):
             'title': dict(text='<br>'.join(lines), font=dict(size=25), xanchor='center', x=0.5),
             'margin': dict(t=100 + 35 * (len(lines) - 1))}
 
-    def _create_plotly_bar(self, file_name, table, row_headings, column_headings, yaxis_title, caption):
+    def _create_plotly_bar(self, file_name, table, row_headings, column_headings, yaxis_title, caption, note=''):
         """"
         Create a plotly bar chart from a data table.
 
@@ -1063,6 +1063,7 @@ class GraphicsRenderer(Logger):
         :param column_headings: a list of headings for each colum of the table
         :param yaxis_title: a string for the title of the y-axis
         :param caption: the caption to be used as the title of the chart
+        :param note: text to show below the chart
         """
         program_name = self.model_results_file.parts[-3].lower()
         version = self.model_results_file.parts[-2].lower()
@@ -1092,6 +1093,11 @@ class GraphicsRenderer(Logger):
                      color_discrete_sequence=self.plotly_colors)
         fig.update_layout(barmode='group', **self._plotly_title(caption),
                           yaxis_title=yaxis_title, xaxis_title="", legend_title=None)
+        if note:
+            # place the note below the slanted case labels
+            fig.update_layout(margin_b=190)
+            fig.add_annotation(text=note, showarrow=False, font=dict(size=16), align='left',
+                               xref='paper', x=0, xanchor='left', yref='paper', y=0, yanchor='top', yshift=-135)
         # fig.show() # for debugging purposes shows the figure in the browser
         # fig.write_html(file_name + '.html') # save the interactive version of the chart
         fig.write_image(img_name, engine='kaleido', width=1400, height=1000)
@@ -9794,7 +9800,15 @@ class GraphicsRenderer(Logger):
                                  'Relative Humidity (%)', 'annual_cop_zone',
                                  'indoor_rel_hum_min', 'perc')
 
-    def general_ce_b_figure_delta(self, chart_number, caption_end, yaxis, json_dict, json_key, divide=True):
+    def general_ce_b_figure_delta(self, chart_number, caption_end, yaxis, json_dict, json_key, divide=True,
+                                  undivided_cases=(), note=''):
+        """
+        Create a bar chart of the differences between CE_b cases
+
+        :param divide: divide the large differences by the number shown in their label
+        :param undivided_cases: first case of the differences to show in full even when divide is True
+        :param note: text to show below the chart
+        """
         chart_name = f'section_9_figure_b16_5_2_{chart_number:02d}'
         chart_caption = f'Figure B16.5.2-{chart_number}. HVAC BESTEST: CE300 - CE545 <br>{caption_end}'
         delta_cases = [
@@ -9824,8 +9838,9 @@ class GraphicsRenderer(Logger):
             column_headings.append(json_obj['identifying_information']['software_name'])
         for case_a_lookup, case_b_lookup, case_name, no_divide_case_name, divisor in delta_cases:
             row = []
-            if not divide and no_divide_case_name:
+            if no_divide_case_name and (not divide or case_a_lookup in undivided_cases):
                 row_headings.append(no_divide_case_name)
+                divisor = 1.
             else:
                 row_headings.append(case_name)
             for tst, json_obj in self.json_data.items():
@@ -9837,11 +9852,9 @@ class GraphicsRenderer(Logger):
                 if math.isnan(case_a_value) or math.isnan(case_b_value):
                     row.append(math.nan)
                 else:
-                    if not divide:
-                        divisor = 1.
                     row.append((float(case_a_value) - float(case_b_value)) / divisor)
             data_table.append(row)
-        self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis, chart_caption)
+        self._create_plotly_bar(chart_name, data_table, row_headings, column_headings, yaxis, chart_caption, note=note)
         return
 
     def render_section_ce_b_chart_b16_5_2_2(self):
@@ -9878,14 +9891,18 @@ class GraphicsRenderer(Logger):
                                        'Annual Sensible Cooling Load Sensitivities',
                                        'Load (kWh thermal)',
                                        'annual_sums_means',
-                                       'evaporator_load_sensible_kWh')
+                                       'evaporator_load_sensible_kWh',
+                                       undivided_cases=('CE500',),
+                                       note='Note: The original reference chart shows CE350-CE300 divided by 4. '
+                                            'The full difference is shown here.')
 
     def render_section_ce_b_chart_b16_5_2_18(self):
         self.general_ce_b_figure_delta(18,
                                        'Annual Latent Cooling Load Sensitivities',
                                        'Load (kWh thermal)',
                                        'annual_sums_means',
-                                       'evaporator_load_latent_kWh')
+                                       'evaporator_load_latent_kWh',
+                                       divide=False)
 
     def render_section_ce_b_chart_b16_5_2_22(self):
         self.general_ce_b_figure_delta(22,
