@@ -8,6 +8,8 @@ on:
 
 jobs:
   process:
+    # the commits made by this workflow have already been processed and rendered
+    if: ${{ !endsWith(github.event.head_commit.author.name, '-Bot') }}
     runs-on: ubuntu-latest  # windows-latest | macos-latest
     name: Process input files
     steps:
@@ -41,17 +43,13 @@ jobs:
         id: process-files
         shell: bash
         env: 
-          ALL_MODIFIED_FILES: ${{ steps.changed-files.outputs.all_modified_files }}
+          CHANGED_FILES: ${{ steps.changed-files.outputs.all_modified_files }}
         run: |
           echo "DOCOMMIT=false" >> $GITHUB_ENV
-          # collect the input files that still exist (deleted files are also listed as modified)
-          files=()
-          for file in $ALL_MODIFIED_FILES; do
-            if [[ "$file" == input/* && -f "$file" ]]; then
-              files+=("$file")
-            fi
-          done
+          python3 .github/scripts/select_files.py process > "$RUNNER_TEMP/files.txt"
+          mapfile -t files < "$RUNNER_TEMP/files.txt"
           if [[ ${#files[@]} -gt 0 ]]; then
+            printf 'selected %s\n' "${files[@]}"
             python3 src/main.py -l INFO "${files[@]}"
             echo "DOCOMMIT=true" >> $GITHUB_ENV
           fi
@@ -62,9 +60,12 @@ jobs:
         run: |
           git config --global user.name 'Processing-Bot'
           git config --global user.email 'processing-bot@users.noreply.github.com'
-          git add .
-          git commit --allow-empty -am "Automated processing"
-          git push
+          git add processed
+          if ! git diff --cached --quiet; then
+            git commit -m "Automated processing"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
   render:
     needs: process
     runs-on: ubuntu-latest  # windows-latest | macos-latest
@@ -87,6 +88,9 @@ jobs:
             echo "$file was modified"
           done
 
+      - name: Get the commit from the process job
+        run: git pull --ff-only origin "$GITHUB_REF_NAME"
+
       - name: Set up Python 3.13
         uses: actions/setup-python@v7
         with:
@@ -96,21 +100,19 @@ jobs:
         shell: bash
         run: pip install -r requirements.txt
 
-      - name: process input files
-        id: process-files
+      - name: render processed files
+        id: render-files
         shell: bash
         env: 
-          ALL_MODIFIED_FILES: ${{ steps.changed-files.outputs.all_modified_files }}
+          CHANGED_FILES: ${{ steps.changed-files.outputs.all_modified_files }}
         run: |
           echo "DOCOMMIT=false" >> $GITHUB_ENV
-          # collect the processed files that still exist (deleted files are also listed as modified)
-          files=()
-          for file in $ALL_MODIFIED_FILES; do
-            if [[ "$file" == processed/*.json && -f "$file" ]]; then
-              files+=("$file")
-            fi
-          done
+          # include the files that the process job just committed
+          CHANGED_FILES="$CHANGED_FILES $(git diff --name-only "$GITHUB_SHA" HEAD -- processed | tr '\n' ' ')"
+          python3 .github/scripts/select_files.py render > "$RUNNER_TEMP/files.txt"
+          mapfile -t files < "$RUNNER_TEMP/files.txt"
           if [[ ${#files[@]} -gt 0 ]]; then
+            printf 'selected %s\n' "${files[@]}"
             python3 src/main.py -l INFO "${files[@]}"
             echo "DOCOMMIT=true" >> $GITHUB_ENV
           fi
@@ -121,6 +123,9 @@ jobs:
         run: |
           git config --global user.name 'Rendering-Bot'
           git config --global user.email 'rendering-bot@users.noreply.github.com'
-          git add .
-          git commit --allow-empty -am "Automated rendering"
-          git push
+          git add rendered
+          if ! git diff --cached --quiet; then
+            git commit -m "Automated rendering"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
