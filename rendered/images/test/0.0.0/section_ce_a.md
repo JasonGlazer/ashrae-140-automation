@@ -327,7 +327,7 @@ In the Dev % column, a dash (-) means it cannot be calculated because the mean i
 | CE195-CE130 |        140 |          141 |             140 |           140 |             142 |              141 |             141 |     |   140 |   142 |      1.5 |     |            142 |              140 |              140 |     |        140 | 
 | CE200-CE100 |        -54 |          -66 |             -53 |           -79 |             -55 |              -42 |             -32 |     |   -79 |   -32 |     87.3 |     |            -55 |              -53 |              -54 |     |        -53 | 
 
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 
 
 # Table B16.5.1-7b. Sensitivities for Space Cooling Electricity Consumption Delta Qcomp (kWh,electrical)
@@ -353,7 +353,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | CE195-CE130 |        122 |          123 |             126 |           124 |                 |              123 |             123 |     |   122 |   126 |      3.0 |     |            123 |              122 |              123 |     |        126 | 
 | CE200-CE100 |        -69 |          -79 |             -58 |           -93 |                 |              -58 |             -50 |     |   -93 |   -50 |     62.3 |     |            -70 |              -69 |              -69 |     |        -58 | 
 
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 
 
 # Table B16.5.1-7c. Sensitivities for Space Cooling Electricity Consumption Delta Q IDfan (kWh,electrical)
@@ -379,7 +379,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | CE195-CE130 |         13 |           13 |               9 |            10 |              12 |               12 |              12 |     |    9 |   13 |     29.1 |     |             12 |               12 |               12 |     |          9 | 
 | CE200-CE100 |         10 |            9 |               4 |            10 |              10 |               11 |              12 |     |    4 |   12 |     78.4 |     |             10 |               10 |               11 |     |          4 | 
 
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 
 
 # Table B16.5.1-7d. Sensitivities for Space Cooling Electricity Consumption Delta Q ODfan (kWh,electrical)
@@ -405,7 +405,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | CE195-CE130 |          6 |            6 |               4 |             6 |                 |                6 |               6 |     |   4 |   6 |     27.2 |     |              6 |                6 |                6 |     |          4 | 
 | CE200-CE100 |          5 |            4 |               2 |             4 |                 |                5 |               6 |     |   2 |   6 |     77.9 |     |              5 |                5 |                5 |     |          2 | 
 
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 
 
 # Table B16.5.1-8a. Sensitivities Delta COP
@@ -431,7 +431,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | CE195-CE130 |       0.40 |         0.40 |            0.38 |          0.38 |            0.40 |             0.40 |            0.39 |     |  0.38 |  0.40 |      4.2 |     |           0.40 |             0.40 |             0.40 |     |       0.38 | 
 | CE200-CE100 |       1.23 |         1.22 |            1.24 |          1.30 |            1.24 |             1.21 |            1.19 |     |  1.19 |  1.30 |      8.9 |     |           1.23 |             1.23 |             1.23 |     |       1.24 | 
 
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 
 
 # Table B16.5.1-8b. Sensitivities Coil Loads, Delta Total (kWh,thermal)
@@ -457,7 +457,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | CE195-CE130 |        383 |          382 |             379 |           387 |             381 |              382 |             382 |     |   379 |   387 |      1.9 |     |            382 |              382 |              382 |     |        379 | 
 | CE200-CE100 |       1698 |         1636 |            1693 |          1728 |            1687 |             1698 |            1700 |     |  1636 |  1728 |      5.4 |     |           1697 |             1697 |             1697 |     |       1693 | 
 
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 
 
 # Table B16.5.1-8c. Sensitivities Coil Loads, Delta Sensible (kWh,thermal)
@@ -483,7 +483,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | CE195-CE130 |         13 |           13 |              10 |            20 |              13 |               12 |              12 |     |    10 |    20 |     81.6 |     |             12 |               12 |               12 |     |         10 | 
 | CE200-CE100 |        476 |          415 |             472 |           509 |             477 |              477 |             479 |     |   415 |   509 |     19.7 |     |            476 |              476 |              476 |     |        472 | 
 
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
 
 
 # Table B16.5.1-8d. Sensitivities Coil Loads, Delta Latent (kWh,thermal)
@@ -509,7 +509,9 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | CE195-CE130 |        370 |          370 |             370 |           367 |             368 |              370 |             370 |     |   367 |   370 |      0.9 |     |            370 |              370 |              370 |     |        370 | 
 | CE200-CE100 |       1222 |         1221 |            1221 |          1219 |            1210 |             1221 |            1221 |     |  1210 |  1222 |      1.0 |     |           1221 |             1221 |             1221 |     |       1221 | 
 
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+$$ ABS[ (Max-Min) / (Mean of Analytical Solutions)]
+
+Note: The original reference shows ---- for the Dev % of CE190-CE180 and CE195-CE185 because its formula skips negative means.
 
 In the Dev % column, >> means above 250%.
 
