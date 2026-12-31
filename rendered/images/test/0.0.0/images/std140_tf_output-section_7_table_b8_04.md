@@ -16,7 +16,7 @@
 | 900 South Windows                                  |     3.039 |     3.376 |     2.556 |      3.040 |      2.896 |     2.940 |     | 2.556 | 3.376 | 2.975 |     27.6 |     |         3.040 | 
 | 910 S. Windows + Overhang                          |     2.493 |     2.722 |     2.103 |      2.222 |      2.212 |     2.081 |     | 2.081 | 2.722 | 2.306 |     27.8 |     |         2.222 | 
 | 920 East & West Windows                            |     3.481 |     3.057 |     2.710 |      3.260 |      3.099 |     3.154 |     | 2.710 | 3.481 | 3.127 |     24.7 |     |         3.260 | 
-| 930 E&W Windows + Overhang + Fins                  |     3.052 |     2.662 |     2.335 |      2.782 |      2.494 |     2.613 |     | 2.335 | 3.052 | 2.656 |     27.0 |     |         2.782 | 
+| 930 E&W Windows + Overhang & Fins                  |     3.052 |     2.662 |     2.335 |      2.782 |      2.494 |     2.613 |     | 2.335 | 3.052 | 2.656 |     27.0 |     |         2.782 | 
 | 940 Case 900 with Htg Temp. Setback                |     3.158 |     3.376 |     2.556 |      3.040 |      2.891 |     2.938 |     | 2.556 | 3.376 | 2.993 |     27.4 |     |         3.040 | 
 | 950 Case 900 with Night Ventilation                |     2.366 |     2.364 |     2.054 |      2.388 |      2.202 |     2.236 |     | 2.054 | 2.388 | 2.268 |     14.7 |     |         2.388 | 
 | 960 Sunspace                                       |           |     1.377 |     1.367 |      1.480 |      1.403 |     1.338 |     | 1.338 | 1.480 | 1.393 |     10.2 |     |         1.480 | 
@@ -40,7 +40,7 @@
 | 320 Thermostat                                     |           |     6.473 |     5.304 |      6.209 |      5.993 |     5.949 |     | 5.304 | 6.473 | 5.986 |     19.5 |     |         6.209 | 
 |                                                    | 
 | 395 Low Mass Solid Conduction                      |     0.547 |     0.357 |     0.308 |      0.377 |      0.294 |     0.265 |     | 0.265 | 0.547 | 0.358 |     78.7 |     |         0.377 | 
-| 400 Low Mass High Cond. Wall Elements              |     0.798 |     0.494 |     0.457 |      0.607 |      0.456 |     0.372 |     | 0.372 | 0.798 | 0.531 |     80.3 |     |         0.607 | 
+| 400 Low Mass High-Cond. Wall Elements              |     0.798 |     0.494 |     0.457 |      0.607 |      0.456 |     0.372 |     | 0.372 | 0.798 | 0.531 |     80.3 |     |         0.607 | 
 | 410 Low Mass Infiltration                          |     1.011 |     0.700 |     0.709 |      0.828 |      0.624 |     0.604 |     | 0.604 | 1.011 | 0.746 |     54.6 |     |         0.828 | 
 | 420 Low Mass Internal Gains                        |     1.208 |     0.909 |     0.917 |      1.033 |      0.836 |     0.814 |     | 0.814 | 1.208 | 0.953 |     41.3 |     |         1.033 | 
 | 430 Low Mass Ext. Shortwave Absorptance            |     2.167 |     1.840 |     1.840 |      1.929 |      1.874 |     1.704 |     | 1.704 | 2.167 | 1.892 |     24.5 |     |         1.929 | 
@@ -69,7 +69,7 @@
 | 900 South Windows                                  |  Oct 1-15 |  Oct 1-14 | Sep 11-14 |   Oct 1-14 |  Oct 12-15 |  Oct 1-14 |     |       |       |       |          |     |      Oct 1-14 | 
 | 910 S. Windows + Overhang                          | Oct 18-14 |  Oct 2-15 | Oct 12-14 |  Oct 18-15 |   Oct 2-15 | Oct 12-15 |     |       |       |       |          |     |     Oct 18-15 | 
 | 920 East & West Windows                            | Jun 26-18 | Jun 26-18 | Jun 26-17 |  Jun 26-18 |  Jun 26-18 | Jun 26-18 |     |       |       |       |          |     |     Jun 26-18 | 
-| 930 E&W Windows + Overhang + Fins                  | Jun 26-18 | Jun 26-18 | Jun 26-17 |  Jun 26-18 |  Jun 26-18 | Jun 26-18 |     |       |       |       |          |     |     Jun 26-18 | 
+| 930 E&W Windows + Overhang & Fins                  | Jun 26-18 | Jun 26-18 | Jun 26-17 |  Jun 26-18 |  Jun 26-18 | Jun 26-18 |     |       |       |       |          |     |     Jun 26-18 | 
 | 940 Case 900 with Htg Temp. Setback                |  Oct 1-15 |  Oct 1-14 | Sep 11-14 |   Oct 1-14 |  Oct 12-15 |  Oct 1-14 |     |       |       |       |          |     |      Oct 1-14 | 
 | 950 Case 900 with Night Ventilation                | Sep 10-15 |  Sep 4-15 | Sep 11-14 |  Sep 11-15 |  Sep 10-15 | Sep 11-15 |     |       |       |       |          |     |     Sep 11-15 | 
 | 960 Sunspace                                       |           | Jun 26-17 | Jun 26-16 |  Jun 26-17 |  Jun 26-17 | Jun 26-17 |     |       |       |       |          |     |     Jun 26-17 | 
@@ -93,7 +93,7 @@
 | 320 Thermostat                                     |           | Jan 22-14 | Jan 22-14 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
 |                                                    | 
 | 395 Low Mass Solid Conduction                      | Jun 26-18 | Jun 14-18 | Jun 14-16 |  Jun 26-19 |   Aug 5-18 | Jun 14-18 |     |       |       |       |          |     |     Jun 26-19 | 
-| 400 Low Mass High Cond. Wall Elements              | Jun 26-18 | Jun 14-15 | Jun 26-17 |  Jun 26-18 |   Aug 5-17 | Jun 14-17 |     |       |       |       |          |     |     Jun 26-18 | 
+| 400 Low Mass High-Cond. Wall Elements              | Jun 26-18 | Jun 14-15 | Jun 26-17 |  Jun 26-18 |   Aug 5-17 | Jun 14-17 |     |       |       |       |          |     |     Jun 26-18 | 
 | 410 Low Mass Infiltration                          | Jun 26-17 | Jun 26-18 | Jun 26-16 |  Jun 26-18 |  Jun 26-18 | Jun 26-18 |     |       |       |       |          |     |     Jun 26-18 | 
 | 420 Low Mass Internal Gains                        | Jun 26-17 | Jun 26-18 | Jun 26-16 |  Jun 26-18 |  Jun 26-17 | Jun 26-18 |     |       |       |       |          |     |     Jun 26-18 | 
 | 430 Low Mass Ext. Shortwave Absorptance            | Jun 26-16 | Jun 26-15 | Jun 26-15 |  Jun 26-16 |  Jul 17-14 | Jun 26-15 |     |       |       |       |          |     |     Jun 26-16 | 
