@@ -276,6 +276,33 @@ class TestInputProcessor(unittest.TestCase):
         self.assertEqual(gr._create_plotly_bar.call_args.kwargs['note'], gr.doe_humidity_note)
         return
 
+    def test_ce_b_hourly_compressor_leaves_out_the_condenser_fan(self):
+        # EnergyPlus and the tested program have no condenser fan result, but only EnergyPlus is known to include it
+        gr = self.get_ce_b_renderer(keys=[], programs={'DOE': {}, 'EnergyPlus': {}, 'Tested': {}})
+        gr.model_name = 'Tested'
+        results = {'DOE': (100.0, 10.0), 'EnergyPlus': (150.0, math.nan), 'Tested': (120.0, math.nan)}
+        for program, (compressor, fan) in results.items():
+            hour_results = collections.defaultdict(lambda: 1.0, compressor_Wh=compressor, condenser_fans_Wh=fan)
+            gr.json_data[program]['june28_hourly'] = {str(hour): hour_results for hour in range(1, 25)}
+
+        gr.render_section_ce_b_table_b16_5_2_29a()
+        _, _, table, footnotes = gr._make_markdown_from_table.call_args.args
+        self.assertEqual(len(table), 25)
+        for row in table[1:]:
+            self.assertEqual([row[1], row[2], row[-1]], ['100', 'nan', '120'])
+            self.assertEqual(row[table[0].index('Mean')], '100')
+        self.assertEqual(footnotes, [gr.compressor_left_out_note])
+        gr.render_section_ce_b_table_b16_5_2_29c()
+        self.assertEqual(gr._make_markdown_from_table.call_args.args[3], [])
+
+        # the tables of the separate programs show the results as submitted
+        gr._make_markdown_from_table.reset_mock()
+        gr.render_section_ce_b_table_b16_5_2_16()
+        tables = [call.args for call in gr._make_markdown_from_table.call_args_list]
+        self.assertEqual([table[1][1] for _, _, table, _ in tables], ['100', '150', '120'])
+        self.assertEqual([footnotes for _, _, _, footnotes in tables], [[], [gr.compressor_with_fan_note], []])
+        return
+
     def test_ce_a_sensitivity_tables_use_the_analytical_mean(self):
         cases = [
             'CE100', 'CE110', 'CE120', 'CE130', 'CE140', 'CE150', 'CE160', 'CE165', 'CE170', 'CE180', 'CE185', 'CE190',
