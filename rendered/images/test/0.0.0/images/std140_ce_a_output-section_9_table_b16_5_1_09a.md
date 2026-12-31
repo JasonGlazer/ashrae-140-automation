@@ -1,4 +1,4 @@
-# Table B16.5.1-9a. Indoor Drybulb Temperature: Mean (C)
+# Table B16.5.1-9a. Indoor Drybulb Temperature: Mean (°C)
 | Case                     | CA-SIS/EDF | clim2000/EDF | DOE-2.1E/CIEMAT | DOE-2.1E/NREL | EnergyPlus/GARD | TRNSYS-ideal/TUD | TRNSYS-real/TUD |     |  Min |  Max | Dev % $$ |     | Analytical/TUD | Analytical/HTAL1 | Analytical/HTAL2 |     | TEST 0.0.0 | 
 |:------------------------ | ----------:| ------------:| ---------------:| -------------:| ---------------:| ----------------:| ---------------:| ---:| ----:| ----:| --------:| ---:| --------------:| ----------------:| ----------------:| ---:| ----------:| 
 | CE100 dry lo IDB hi ODB  |       22.2 |         22.2 |            22.3 |          22.3 |            22.2 |             22.2 |            22.6 |     | 22.2 | 22.6 |      2.0 |     |           22.2 |             22.2 |             22.2 |     |       22.3 | 

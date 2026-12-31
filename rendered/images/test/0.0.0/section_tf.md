@@ -338,7 +338,7 @@ In the Dev % column, a dash (-) means it cannot be calculated because the mean i
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B8-5a. Free-Float Temperature Output Maximum Annual Hourly Integrated Zone Temperature (C)
+# Table B8-5a. Free-Float Temperature Output Maximum Annual Hourly Integrated Zone Temperature (°C)
 | Case                                          |  BSIMAC 9 |       CSE |      DeST | EnergyPlus |     ESP-r |    TRNSYS |     |  Min |  Max | Mean | Dev % $$ |     | TestSoftware1 | 
 |:--------------------------------------------- | ---------:| ---------:| ---------:| ----------:| ---------:| ---------:| ---:| ----:| ----:| ----:| --------:| ---:| -------------:| 
 | 600FF - Low Mass Building with South Windows  |      63.4 |      68.4 |      65.0 |       63.8 |      64.6 |      62.4 |     | 62.4 | 68.4 | 64.6 |      9.3 |     |          63.8 | 
@@ -362,7 +362,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B8-5b. Free-Float Temperature Output Minimum Annual Hourly Integrated Zone Temperature (C)
+# Table B8-5b. Free-Float Temperature Output Minimum Annual Hourly Integrated Zone Temperature (°C)
 | Case                                          |  BSIMAC 9 |     CSE |      DeST | EnergyPlus |   ESP-r |    TRNSYS |     |   Min |   Max |  Mean | Dev % $$ |     | TestSoftware1 | 
 |:--------------------------------------------- | ---------:| -------:| ---------:| ----------:| -------:| ---------:| ---:| -----:| -----:| -----:| --------:| ---:| -------------:| 
 | 600FF - Low Mass Building with South Windows  |      -9.9 |   -12.9 |     -13.5 |      -12.6 |   -13.5 |     -13.8 |     | -13.8 |  -9.9 | -12.7 |     31.1 |     |         -12.6 | 
@@ -386,7 +386,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B8-5c. Free-Float Temperature Output Average Annual Hourly Integrated Zone Temperature (C)
+# Table B8-5c. Free-Float Temperature Output Average Annual Hourly Integrated Zone Temperature (°C)
 | Case                                          | BSIMAC 9 |  CSE | DeST | EnergyPlus | ESP-r | TRNSYS |     |  Min |  Max | Mean | Dev % $$ |     | TestSoftware1 | 
 |:--------------------------------------------- | --------:| ----:| ----:| ----------:| -----:| ------:| ---:| ----:| ----:| ----:| --------:| ---:| -------------:| 
 | 600FF - Low Mass Building with South Windows  |     26.1 | 25.6 | 25.3 |       24.9 |  25.3 |   24.3 |     | 24.3 | 26.1 | 25.2 |      7.3 |     |          24.9 | 
@@ -851,20 +851,20 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 # Table B8-16. Sky Temperature Output, Case 600
 | Case              | Parameter | Annual Hourly<br>Integrated Average | Annual Hourly<br>Integrated Minimum | Annual Hourly<br>Integrated Maximum | 
 |:----------------- | ---------:| -----------------------------------:| -----------------------------------:| -----------------------------------:| 
-| BSIMAC 9          |      T(C) | 
-| CSE               |      T(C) |                                -3.9 |                               -46.2 |                                30.1 | 
-| DeST              |      T(C) |                                -5.9 |                               -46.9 |                                24.6 | 
-| EnergyPlus        |      T(C) |                                -2.0 |                               -38.0 |                                24.7 | 
-| ESP-r             |      T(C) |                                -5.2 |                               -46.9 |                                26.7 | 
-| TRNSYS            |      T(C) |                                -5.1 |                               -46.2 |                                26.0 | 
-| TestSpec-Alt      |      T(C) |                                -5.9 |                               -46.9 |                                24.6 | 
+| BSIMAC 9          |    T (°C) | 
+| CSE               |    T (°C) |                                -3.9 |                               -46.2 |                                30.1 | 
+| DeST              |    T (°C) |                                -5.9 |                               -46.9 |                                24.6 | 
+| EnergyPlus        |    T (°C) |                                -2.0 |                               -38.0 |                                24.7 | 
+| ESP-r             |    T (°C) |                                -5.2 |                               -46.9 |                                26.7 | 
+| TRNSYS            |    T (°C) |                                -5.1 |                               -46.2 |                                26.0 | 
+| TestSpec-Alt      |    T (°C) |                                -5.9 |                               -46.9 |                                24.6 | 
 |                   | 
-| Min               |      T(C) |                                -5.9 |                               -46.9 |                                24.6 | 
-| Max               |      T(C) |                                -2.0 |                               -38.0 |                                30.1 | 
-| Mean              |      T(C) |                                -4.7 |                               -45.2 |                                26.1 | 
+| Min               |    T (°C) |                                -5.9 |                               -46.9 |                                24.6 | 
+| Max               |    T (°C) |                                -2.0 |                               -38.0 |                                30.1 | 
+| Mean              |    T (°C) |                                -4.7 |                               -45.2 |                                26.1 | 
 | (Max-Min)/Mean $$ |        %  |                                83.2 |                                19.8 |                                20.9 | 
 |                   | 
-| TestSoftware1     |      T(C) |                                -2.0 |                               -38.0 |                                24.7 | 
+| TestSoftware1     |    T (°C) |                                -2.0 |                               -38.0 |                                24.7 | 
 |                   | 
 | BSIMAC 9          | Mo Day Hr |                                     | 
 | CSE               | Mo Day Hr |                                     |                           Dec 31 24 |                           Jun 13 15 | 

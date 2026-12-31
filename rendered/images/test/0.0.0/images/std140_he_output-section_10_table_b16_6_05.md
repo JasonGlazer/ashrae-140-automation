@@ -1,4 +1,4 @@
-# Table B16.6-5. Mean Zone Temperature (C)
+# Table B16.6-5. Mean Zone Temperature (°C)
 | Case                     | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E |     |   Min |   Max |  Mean | Dev % $$ |     | Analytical/Quasi-Analytical |  TEST | 
 |:------------------------ | -------------:| ----------:| --------:| ---:| -----:| -----:| -----:| --------:| ---:| ---------------------------:| -----:| 
 | HE210 Realistic Weather  |         20.01 |      20.00 |    19.98 |     | 19.98 | 20.01 | 20.00 |      0.2 |     |                             | 19.98 | 

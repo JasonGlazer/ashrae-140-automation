@@ -1,4 +1,4 @@
-# Table B8-5c. Free-Float Temperature Output Average Annual Hourly Integrated Zone Temperature (C)
+# Table B8-5c. Free-Float Temperature Output Average Annual Hourly Integrated Zone Temperature (°C)
 | Case                                          | BSIMAC 9 |  CSE | DeST | EnergyPlus | ESP-r | TRNSYS |     |  Min |  Max | Mean | Dev % $$ |     | TestSoftware1 | 
 |:--------------------------------------------- | --------:| ----:| ----:| ----------:| -----:| ------:| ---:| ----:| ----:| ----:| --------:| ---:| -------------:| 
 | 600FF - Low Mass Building with South Windows  |     26.1 | 25.6 | 25.3 |       24.9 |  25.3 |   24.3 |     | 24.3 | 26.1 | 25.2 |      7.3 |     |          24.9 | 

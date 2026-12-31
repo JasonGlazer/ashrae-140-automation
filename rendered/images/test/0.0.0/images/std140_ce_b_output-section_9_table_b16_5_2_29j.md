@@ -1,4 +1,4 @@
-# Table B16.5.2-29j. June 28 Hourly Output - Case CE300 - Entering Wet Bulb Temperature (C)
+# Table B16.5.2-29j. June 28 Hourly Output - Case CE300 - Entering Wet Bulb Temperature (°C)
 | Hour | TRNSYS-TUD | DOE-2.2 NT42j | DOE-2.1E ESTSC 120 | ENERGYPLUS | CODYRUN | HOT3000 |     |   Min |   Max |  Mean | Dev % $$ |     | TEST 0.0.0 | 
 |:---- | ----------:| -------------:| ------------------:| ----------:| -------:| -------:| ---:| -----:| -----:| -----:| --------:| ---:| ----------:| 
 | 1    |      16.96 |         17.34 |              17.34 |            |   17.16 |   17.30 |     | 16.96 | 17.34 | 17.22 |      2.2 |     |      17.34 | 

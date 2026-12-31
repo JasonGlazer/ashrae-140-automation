@@ -1,4 +1,4 @@
-# Table B16.5.2-9c. f(ODB) Sensitivity CE500 and CE530, April 30 and June 25, ODB (C)
+# Table B16.5.2-9c. f(ODB) Sensitivity CE500 and CE530, April 30 and June 25, ODB (°C)
 | Case           | TRNSYS-TUD | DOE-2.2 NT42j | DOE-2.1E ESTSC 120 | ENERGYPLUS | CODYRUN | HOT3000 |     |   Min |   Max |  Mean | Dev % $$ |     | TEST 0.0.0 | 
 |:-------------- | ----------:| -------------:| ------------------:| ----------:| -------:| -------:| ---:| -----:| -----:| -----:| --------:| ---:| ----------:| 
 | CE500 April 30 |      16.79 |         16.83 |              16.83 |      16.81 |   16.88 |   16.96 |     | 16.79 | 16.96 | 16.85 |      1.0 |     |      16.83 | 
