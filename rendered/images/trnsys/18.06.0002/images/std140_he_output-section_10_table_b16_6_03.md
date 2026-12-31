@@ -1,4 +1,4 @@
-# Table B16.6-3. Fuel Consumption (m3/2)
+# Table B16.6-3. Fuel Consumption (m3/s)
 | Case                       | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E |     |      Min |      Max |     Mean | Dev % $$ |     | Analytical/Quasi-Analytical | TRNSYS18.06.0002 | 
 |:-------------------------- | -------------:| ----------:| --------:| ---:| --------:| --------:| --------:| --------:| ---:| ---------------------------:| ----------------:| 
 | HE100 100% eff.            |      0.000263 |   0.000263 | 0.000265 |     | 0.000263 | 0.000265 |          |      0.9 |     |                    0.000263 |         0.000263 | 
@@ -14,6 +14,8 @@
 | HE220 Setback Thermostat   |      0.000162 |   0.000167 | 0.000167 |     | 0.000162 | 0.000167 | 0.000165 |      3.3 |     |                             |         0.000168 | 
 | HE230 Undersized Furnace   |      0.000140 |   0.000144 | 0.000146 |     | 0.000140 | 0.000146 | 0.000143 |      4.3 |     |                             |         0.000147 | 
 
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+$$ For HE1xx cases ABS[ (Max-Min) / (Analytic Solution)] and for HE2xx cases ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
 
 

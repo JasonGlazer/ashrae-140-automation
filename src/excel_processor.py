@@ -782,13 +782,15 @@ class ExcelProcessor(Logger):
             self.logger.error('Software name information not found')
             self.software_name = None
         else:
-            self.software_name = df.iloc[1, 4]
+            # the name is in the last column or, in some workbooks, directly below its heading
+            self.software_name = df.iloc[1, 0] if pd.isna(df.iloc[1, 4]) else df.iloc[1, 4]
         if df.iloc[2, 0] != 'Program Version Release Date:':
             self.logger.error('Version release date information not found')
             self.software_release_date = None
         else:
             self.software_release_date = str(df.iloc[2, 4])
-        if df.iloc[3, 0] != 'Program Name for Tables and Charts:':
+        # the heading ends with (short) in some workbooks
+        if not str(df.iloc[3, 0]).startswith('Program Name for Tables and Charts'):
             self.logger.error('Program short name not found')
             self.program_name_short = None
         else:

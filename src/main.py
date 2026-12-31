@@ -21,12 +21,16 @@ from custom_exceptions import ASHRAE140TypeError  # noqa: E402
 
 # program-version of the base files that are used as comparisons for renderings and not rendered themselves
 BASELINE_PROGRAMS = [
+    'analytical-0',
     'basecalc-v1.0e',
     'bsimac-9.9.0.7.4',
     'cse-0.861.1',
     'dest-2.0.20190401',
+    'doe21e-c133',
+    'energyplus-1.0.2',
     'energyplus-9.0.1',
     'esp-r-13.3',
+    'esp-r-hot3000-1.7',
     'fluent-6.1',
     'ght-2.02',
     'matlab-7.0.4.365-r14-sp2',

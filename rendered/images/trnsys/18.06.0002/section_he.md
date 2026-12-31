@@ -1,4 +1,4 @@
-# Section Thermal Fabric
+# Section 10 - Heating Equipment Performance Tests
 
 # Table B16.6-1. Total Furnace Load (GJ)
 | Case                       | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E |     |   Min |   Max |  Mean | Dev % $$ |     | Analytical/Quasi-Analytical | TRNSYS18.06.0002 | 
@@ -16,7 +16,9 @@
 | HE220 Setback Thermostat   |         39.41 |      39.87 |    39.76 |     | 39.41 | 39.87 | 39.68 |      1.2 |     |                             |            39.84 | 
 | HE230 Undersized Furnace   |         34.32 |      34.59 |    34.37 |     | 34.32 | 34.59 | 34.43 |      0.8 |     |                             |            34.67 | 
 
-$$ For HE1xx cases ABS[ (Max-Min) / (Analytics Solution)] and for HE2xx cases ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+$$ For HE1xx cases ABS[ (Max-Min) / (Analytic Solution)] and for HE2xx cases ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
 
 
 # Table B16.6-2. Total Furnace Input (GJ)
@@ -35,10 +37,12 @@ $$ For HE1xx cases ABS[ (Max-Min) / (Analytics Solution)] and for HE2xx cases AB
 | HE220 Setback Thermostat   |         47.87 |      49.35 |    49.47 |     | 47.87 | 49.47 | 48.89 |      3.3 |     |                             |            49.58 | 
 | HE230 Undersized Furnace   |         41.37 |      42.55 |    43.22 |     | 41.37 | 43.22 | 42.38 |      4.4 |     |                             |            43.42 | 
 
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+$$ For HE1xx cases ABS[ (Max-Min) / (Analytic Solution)] and for HE2xx cases ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
 
 
-# Table B16.6-3. Fuel Consumption (m3/2)
+# Table B16.6-3. Fuel Consumption (m3/s)
 | Case                       | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E |     |      Min |      Max |     Mean | Dev % $$ |     | Analytical/Quasi-Analytical | TRNSYS18.06.0002 | 
 |:-------------------------- | -------------:| ----------:| --------:| ---:| --------:| --------:| --------:| --------:| ---:| ---------------------------:| ----------------:| 
 | HE100 100% eff.            |      0.000263 |   0.000263 | 0.000265 |     | 0.000263 | 0.000265 |          |      0.9 |     |                    0.000263 |         0.000263 | 
@@ -54,7 +58,9 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | HE220 Setback Thermostat   |      0.000162 |   0.000167 | 0.000167 |     | 0.000162 | 0.000167 | 0.000165 |      3.3 |     |                             |         0.000168 | 
 | HE230 Undersized Furnace   |      0.000140 |   0.000144 | 0.000146 |     | 0.000140 | 0.000146 | 0.000143 |      4.3 |     |                             |         0.000147 | 
 
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+$$ For HE1xx cases ABS[ (Max-Min) / (Analytic Solution)] and for HE2xx cases ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+
+In the Dev % column, a dash (-) means it cannot be calculated because the mean is zero or not available.
 
 
 # Table B16.6-4. Fan Energy, both fans (kWh)
@@ -68,10 +74,10 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | HE220 Setback Thermostat   |         268.3 |      276.1 |    281.2 |     | 268.3 | 281.2 | 275.2 |      4.7 |     |                             |            276.6 | 
 | HE230 Undersized Furnace   |         458.3 |      431.4 |    478.4 |     | 431.4 | 478.4 | 456.0 |     10.3 |     |                             |            481.6 | 
 
-$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+$$ For HE1xx cases ABS[ (Max-Min) / (Analytic Solution)] and for HE2xx cases ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B16.6-5. Mean Zone Temperature (C)
+# Table B16.6-5. Mean Zone Temperature (°C)
 | Case                     | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E |     |   Min |   Max |  Mean | Dev % $$ |     | Analytical/Quasi-Analytical | TRNSYS18.06.0002 | 
 |:------------------------ | -------------:| ----------:| --------:| ---:| -----:| -----:| -----:| --------:| ---:| ---------------------------:| ----------------:| 
 | HE210 Realistic Weather  |         20.01 |      20.00 |    19.98 |     | 19.98 | 20.01 | 20.00 |      0.2 |     |                             |            20.00 | 
@@ -81,7 +87,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B16.6-6. Maximum Zone Temperature (C)
+# Table B16.6-6. Maximum Zone Temperature (°C)
 | Case                     | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E |     |   Min |   Max |  Mean | Dev % $$ |     | Analytical/Quasi-Analytical | TRNSYS18.06.0002 | 
 |:------------------------ | -------------:| ----------:| --------:| ---:| -----:| -----:| -----:| --------:| ---:| ---------------------------:| ----------------:| 
 | HE210 Realistic Weather  |         21.45 |      20.00 |    20.06 |     | 20.00 | 21.45 | 20.50 |      7.1 |     |                             |            20.00 | 
@@ -91,13 +97,20 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B16.6-7. Minimum Zone Temperature (C)
+# Table B16.6-7. Minimum Zone Temperature (°C)
 | Case                     | ESP-r/HOT3000 | EnergyPlus | DOE-2.1E |     |   Min |   Max |  Mean | Dev % $$ |     | Analytical/Quasi-Analytical | TRNSYS18.06.0002 | 
 |:------------------------ | -------------:| ----------:| --------:| ---:| -----:| -----:| -----:| --------:| ---:| ---------------------------:| ----------------:| 
 | HE210 Realistic Weather  |         20.00 |      20.00 |    19.89 |     | 19.89 | 20.00 | 19.96 |      0.6 |     |                             |            20.00 | 
 | HE220 Setback Thermostat |         15.00 |      15.00 |    14.94 |     | 14.94 | 15.00 | 14.98 |      0.4 |     |                             |            15.00 | 
 | HE230 Undersized Furnace |          1.45 |       4.48 |     3.22 |     |  1.45 |  4.48 |  3.05 |     99.3 |     |                             |             1.53 | 
 
-$$ For HE1xx cases ABS[ (Max-Min) / (Analytics Solution)] and for HE2xx cases ABS[ (Max-Min) / (Mean of Example Simulation Results)]
+$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
+![figure 01](images/std140_he_output-section_10_figure_b16_6_01.png)
+![figure 02](images/std140_he_output-section_10_figure_b16_6_02.png)
+![figure 03](images/std140_he_output-section_10_figure_b16_6_03.png)
+![figure 04](images/std140_he_output-section_10_figure_b16_6_04.png)
+![figure 05](images/std140_he_output-section_10_figure_b16_6_05.png)
+![figure 06](images/std140_he_output-section_10_figure_b16_6_06.png)
+![figure 07](images/std140_he_output-section_10_figure_b16_6_07.png)
