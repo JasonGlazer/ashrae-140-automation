@@ -140,7 +140,7 @@ class GraphicsRenderer(Logger):
                     '460': ['460 Constant Interior Surface Coefficients', 43],
                     '470': ['470 Constant Exterior Surface Coefficients', 44],
                     '800': ['800 High Mass High-Cond. Wall Elements', 45],
-                    '810': ['810 HIgh Mass Cavity Albedo', 46],
+                    '810': ['810 High Mass Cavity Albedo', 46],
                     '600FF': ['600FF - Low Mass Building with South Windows', 47],
                     '650FF': ['650FF - Case 600FF with Night Ventilation', 48],
                     '680FF': ['680FF - Case 600FF with More Insulation', 49],
@@ -1840,8 +1840,8 @@ class GraphicsRenderer(Logger):
                     '920-900 High Mass, E&W Or., Cooling',
                 ],
                 [
-                    '630-620 Low Mass. E&W Shd., Heating',
-                    '630-620 Low Mass. E&W Shd., Cooling',
+                    '630-620 Low Mass, E&W Shd., Heating',
+                    '630-620 Low Mass, E&W Shd., Cooling',
                     '930-920 High Mass, E&W Shd., Heating',
                     '930-920 High Mass, E&W Shd., Cooling',
                 ]
@@ -1977,8 +1977,8 @@ class GraphicsRenderer(Logger):
                     '920-900 High Mass, E&W Or., Cooling',
                 ],
                 [
-                    '630-620 Low Mass. E&W Shd., Heating',
-                    '630-620 Low Mass. E&W Shd., Cooling',
+                    '630-620 Low Mass, E&W Shd., Heating',
+                    '630-620 Low Mass, E&W Shd., Cooling',
                     '930-920 High Mass, E&W Shd., Heating',
                     '930-920 High Mass, E&W Shd., Cooling',
                 ]
@@ -6535,7 +6535,7 @@ class GraphicsRenderer(Logger):
 
     def render_section_tf_table_b8_16_alt(self):
         figure_name = 'section_7_table_b8_16_alt'
-        caption = 'Table B8-16. Sky Temperatures Output, Case 600'
+        caption = 'Table B8-16. Sky Temperature Output, Case 600'
         footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
 
         top_table = []
@@ -6618,7 +6618,7 @@ class GraphicsRenderer(Logger):
         row = ['Mean', 'T(C)', round(mean_of_averages, 1), round(mean_of_minimums, 1),
                round(mean_of_maximums, 1)]
         top_table.append(row)
-        row = ['(Max-Min)/Mean [^1]', ' % ',
+        row = ['(Max-Min)/Mean $$', ' % ',
                round(100 * abs((maximum_of_averages - minimum_of_averages) / mean_of_averages), 1),
                round(100 * abs((maximum_of_minimums - minimum_of_minimums) / mean_of_minimums), 1),
                round(100 * abs((maximum_of_maximums - minimum_of_maximums) / mean_of_maximums), 1)]
@@ -6749,8 +6749,8 @@ class GraphicsRenderer(Logger):
             '900FF': '900FF - High Mass Building with South Windows',
             '650FF': '650FF - Case 600FF with Night Ventilation',
             '950FF': '950FF - Case 900FF with Night Ventilation',
-            '680FF': '680FF - Case 600FF with More Insulation',
-            '980FF': '980FF - Case 900FF with More Insulation',
+            '680FF': '680FF - Case 600FF with Increased Insulation',
+            '980FF': '980FF - Case 900FF with Increased Insulation',
             '960': '960 - Sunspace'}
         data_table = []
         time_stamp_table = []
@@ -6783,8 +6783,8 @@ class GraphicsRenderer(Logger):
             '900FF': '900FF - High Mass Building with South Windows',
             '650FF': '650FF - Case 600FF with Night Ventilation',
             '950FF': '950FF - Case 900FF with Night Ventilation',
-            '680FF': '680FF - Case 600FF with More Insulation',
-            '980FF': '980FF - Case 900FF with More Insulation',
+            '680FF': '680FF - Case 600FF with Increased Insulation',
+            '980FF': '980FF - Case 900FF with Increased Insulation',
             '960': '960 - Sunspace'}
         data_table = []
         time_stamp_table = []
@@ -6817,8 +6817,8 @@ class GraphicsRenderer(Logger):
             '900FF': '900FF - High Mass Building with South Windows',
             '650FF': '650FF - Case 600FF with Night Ventilation',
             '950FF': '950FF - Case 900FF with Night Ventilation',
-            '680FF': '680FF - Case 600FF with More Insulation',
-            '980FF': '980FF - Case 900FF with More Insulation',
+            '680FF': '680FF - Case 600FF with Increased Insulation',
+            '980FF': '980FF - Case 900FF with Increased Insulation',
             '960': '960 - Sunspace'}
         data_table = []
         footnotes = ['$$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]', ]
@@ -7258,7 +7258,7 @@ class GraphicsRenderer(Logger):
 
     def render_section_tf_table_b8_9a(self):
         figure_name = 'section_7_table_b8_09a'
-        caption = 'Table B8-9a. Low Mass In-Depth (Cases 395 thru 440) sensitivity Tests - Annual Heating (MWh)'
+        caption = 'Table B8-9a. Low Mass In-Depth (Cases 395 thru 440) Sensitivity Tests - Annual Heating (MWh)'
         sensitivity_cases = {
             ('400', '395'): '400-395 Surf. Conv. & IR',
             ('410', '400'): '410-400 Infiltration',
@@ -7664,7 +7664,7 @@ class GraphicsRenderer(Logger):
 
     def render_section_tf_table_b8_16(self):
         figure_name = 'section_7_table_b8_16'
-        caption = 'Table B8-16. Sky Temperatures Output, Case 600'
+        caption = 'Table B8-16. Sky Temperature Output, Case 600'
         cases = {
             'Annual Hourly Integrated Average': 'Average',
             'Annual Hourly Integrated Minimum': 'Minimum',

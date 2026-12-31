@@ -218,6 +218,24 @@ class TestInputProcessor(unittest.TestCase):
                     self.assertEqual(list(line.get_ydata()), gr.test_spec_alt_hourly[day])
         return
 
+    def test_tf_alternative_sky_temperature_table_marks_its_footnote(self):
+        def get_results(name, temperature):
+            time_stamp = {'C': temperature, 'Month': 'Jan', 'Day': 1, 'Hour': 5}
+            return {'identifying_information': {'software_name': name},
+                    'sky_temperature_output': {'600': dict.fromkeys(('Average', 'Minimum', 'Maximum'), time_stamp)}}
+
+        gr = GraphicsRenderer.__new__(GraphicsRenderer)
+        gr.json_data = {'a': get_results('Program', -10.0), 'b': get_results('Tested', -20.0)}
+        gr._make_markdown_from_table = mock.Mock()
+        gr.render_section_tf_table_b8_16_alt()
+        _, _, table, footnotes = gr._make_markdown_from_table.call_args.args
+        # the footnote starts with the mark that is used in the table
+        marked_rows = [row for row in table if row[0].endswith(' ' + footnotes[0].split()[0])]
+        self.assertEqual([row[0] for row in marked_rows], ['(Max-Min)/Mean $$'])
+        # the mean of -10.0 and -5.9
+        self.assertEqual(marked_rows[0][2], '51.6')
+        return
+
     def get_ce_b_renderer(self, keys, programs):
         """ Get a renderer with annual results of 100 for all cases except for the changed values of each program """
         cases = [
