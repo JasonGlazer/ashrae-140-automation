@@ -4,10 +4,11 @@ import tempfile
 import pathlib
 import sys
 from argparse import Namespace
+from unittest import mock
 
 this_script_path = pathlib.Path(__file__)
 sys.path.append(str(this_script_path.parent.parent.joinpath('src', )))
-from src.main import main
+from src.main import create_images, main
 from src.input_processor import InputProcessor
 from src.descriptors import ASHRAE140FileNotFoundError
 from src.input_processor import ASHRAE140TypeError
@@ -40,6 +41,31 @@ class TestInputProcessor(unittest.TestCase):
                 render_graphics=None,
                 files=['processed/' + baseline + '/std140_tf_output.json']))
         self.assertFalse(rendered.exists())
+        return
+
+    def test_failed_figure_is_reported_and_others_still_render(self):
+        rendered = []
+
+        class BrokenRenderer:
+            section_type = 'HE'
+            logger = mock.Mock()
+
+            def __init__(self, *args, **kwargs):
+                return
+
+            def render_section_he_figure_1(self):
+                raise KeyError('missing')
+
+            def render_section_he_figure_2(self):
+                rendered.append('figure_2')
+
+        with mock.patch('src.main.GraphicsRenderer', BrokenRenderer):
+            failures = create_images(
+                input_file=pathlib.Path('std140_he_output.json'),
+                args=Namespace(logger_level='ERROR', render_graphics=None),
+                logger_name='console_only_logger')
+        self.assertEqual(failures, ['render_section_he_figure_1 for std140_he_output.json'])
+        self.assertEqual(rendered, ['figure_2'])
         return
 
     def test_no_specified_file_returns_error(self):

@@ -5,6 +5,7 @@ import os
 import sys
 import pathlib
 import inspect
+import traceback
 import matplotlib.pyplot as plt
 
 root_directory = pathlib.Path(__file__).parent.parent.resolve()
@@ -98,6 +99,11 @@ def build_parser():  # pragma: no cover
 
 
 def create_images(input_file, args, logger_name):
+    """
+    Render the tables and figures of a processed file. A failure does not stop the remaining ones from being rendered.
+    :return: list of descriptions of the tables and figures that failed to render
+    """
+    failures = []
     try:
         gr = GraphicsRenderer(
             input_file,
@@ -118,20 +124,20 @@ def create_images(input_file, args, logger_name):
                 (i, j) for i, j in
                 inspect.getmembers(gr, predicate=inspect.ismethod)
                 if i.startswith('render') and gr.section_type.lower().replace('-', '_') in i]
-        try:
-            for render_function_name, render_function in render_functions:
+        for render_function_name, render_function in render_functions:
+            try:
                 render_function()
-                plt.close('all')
                 gr.logger.info('%s rendered for %s', render_function_name, str(input_file))
-        except (ValueError, ASHRAE140TypeError):
-            import traceback
-            print(traceback.print_exc())
-            gr.logger.error('Error: failed to render images: %s', str(input_file))
-            return
+            except Exception:
+                traceback.print_exc()
+                gr.logger.error('Error: failed to render %s for %s', render_function_name, str(input_file))
+                failures.append('{} for {}'.format(render_function_name, str(input_file)))
+            finally:
+                plt.close('all')
     except ASHRAE140TypeError:
         print('failed to render images: {}'.format(str(input_file)))
-        return
-    return
+        failures.append('all tables and figures for {}'.format(str(input_file)))
+    return failures
 
 
 def create_markdown(input_file):
@@ -223,6 +229,7 @@ def main(args=None):
     else:
         render_from_input = False
     processed_files = []
+    failures = []
     for f in args.files:
         # Check files argument input.  If it's a directory then make a list of all files contained within.
         f = pathlib.Path(f).joinpath(root_directory, f)
@@ -255,13 +262,13 @@ def main(args=None):
         for input_file in input_files + processed_files:
             # Ignore base files used as comparisons for renderings
             if 'processed' in input_file.parts and not is_baseline(input_file):
-                create_images(input_file=input_file, args=args, logger_name=logger_name)
+                failures += create_images(input_file=input_file, args=args, logger_name=logger_name)
 
         # create a markdown file to list all figures and tables in the rendered folder.  Base files are
         # not rendered so they have no folder to write to.
         if 'processed' in f.parts and not is_baseline(f):
             create_markdown(input_file=f)
-    return
+    return failures
 
 
 if __name__ == "__main__":
@@ -274,5 +281,8 @@ if __name__ == "__main__":
     if not ip_parser_args.files:
         ip_parser.print_help()
         raise FileNotFoundError('No Files specified for processing')
-    main(ip_parser_args)
+    render_failures = main(ip_parser_args)
     logging.shutdown()
+    if render_failures:
+        # exit with an error so that the workflow run fails
+        sys.exit('Failed to render:\n  ' + '\n  '.join(render_failures))
