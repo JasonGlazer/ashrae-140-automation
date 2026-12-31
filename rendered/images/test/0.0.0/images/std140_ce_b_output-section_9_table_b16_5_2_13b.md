@@ -1,4 +1,4 @@
-# Table B16.5.2-13b. Hourly Integrated Maxima and Minima - Minimum Indoor Dry Bulb (C)
+# Table B16.5.2-13b. Hourly Integrated Maxima and Minima - Minimum Indoor Dry Bulb (°C)
 | Case        | TRNSYS-TUD | DOE-2.2 NT42j | DOE-2.1E ESTSC 120 | ENERGYPLUS |  CODYRUN | HOT3000 |     |  Min |   Max |  Mean | Dev % $$ |     | TEST 0.0.0 | 
 |:----------- | ----------:| -------------:| ------------------:| ----------:| --------:| -------:| ---:| ----:| -----:| -----:| --------:| ---:| ----------:| 
 | CE300       |       7.93 |          8.89 |               8.83 |       8.72 |     8.00 |    6.99 |     | 6.99 |  8.89 |  8.23 |     23.1 |     |       8.83 | 

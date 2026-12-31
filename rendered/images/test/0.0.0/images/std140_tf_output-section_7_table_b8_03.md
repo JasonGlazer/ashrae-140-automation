@@ -45,7 +45,7 @@
 | 420 Low Mass Internal Gains                        |     3.138 |    3.256 |    3.365 |      3.319 |     3.290 |    3.411 |     | 3.138 | 3.411 | 3.297 |      8.3 |     |         3.319 | 
 | 430 Low Mass Ext. Shortwave Absorptance            |     3.300 |    3.254 |    3.360 |      3.316 |     3.285 |    3.409 |     | 3.254 | 3.409 | 3.321 |      4.7 |     |         3.316 | 
 | 440 Low Mass Cavity Albedo                         |           |    3.027 |    3.060 |      3.219 |     3.237 |    3.374 |     | 3.027 | 3.374 | 3.183 |     10.9 |     |         3.219 | 
-| 450 Constant Interior and Exterior Surf Coeffs     |     2.989 |    2.978 |    2.753 |      3.100 |     3.042 |    3.037 |     | 2.753 | 3.100 | 2.983 |     11.6 |     |         3.100 | 
+| 450 Constant Interior and Exterior Surf Coefs      |     2.989 |    2.978 |    2.753 |      3.100 |     3.042 |    3.037 |     | 2.753 | 3.100 | 2.983 |     11.6 |     |         3.100 | 
 | 460 Constant Interior Surface Coefficients         |     3.055 |    2.971 |    2.980 |      3.091 |     3.101 |    3.160 |     | 2.971 | 3.160 | 3.060 |      6.2 |     |         3.091 | 
 | 470 Constant Exterior Surface Coefficients         |     3.118 |    3.001 |    2.807 |      3.207 |     3.169 |    3.231 |     | 2.807 | 3.231 | 3.089 |     13.7 |     |         3.207 | 
 |                                                    | 
@@ -98,7 +98,7 @@
 | 420 Low Mass Internal Gains                        | Dec 31-24 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 430 Low Mass Ext. Shortwave Absorptance            | Dec 31-24 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 440 Low Mass Cavity Albedo                         |           |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
-| 450 Constant Interior and Exterior Surf Coeffs     |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
+| 450 Constant Interior and Exterior Surf Coefs      |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 460 Constant Interior Surface Coefficients         |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 470 Constant Exterior Surface Coefficients         |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 |                                                    | 

@@ -1,4 +1,4 @@
-# Table B16.5.2-26a. Delta Hourly Integrated Maximum Indoor Dry Bulb Temperature (C)
+# Table B16.5.2-26a. Delta Hourly Integrated Maximum Indoor Dry Bulb Temperature (°C)
 | Case        | TRNSYS-TUD | DOE-2.2 NT42j | DOE-2.1E ESTSC 120 | ENERGYPLUS | CODYRUN | HOT3000 |     |   Min |   Max |  Mean | Dev % $$ |     | TEST 0.0.0 | 
 |:----------- | ----------:| -------------:| ------------------:| ----------:| -------:| -------:| ---:| -----:| -----:| -----:| --------:| ---:| ----------:| 
 | CE310-CE300 |       0.88 |          1.78 |               1.61 |       1.47 |    1.57 |    1.00 |     |  0.88 |  1.78 |  1.39 |     65.1 |     |       1.61 | 

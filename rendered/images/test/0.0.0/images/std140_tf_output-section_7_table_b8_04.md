@@ -45,7 +45,7 @@
 | 420 Low Mass Internal Gains                        |     1.208 |     0.909 |     0.917 |      1.033 |      0.836 |     0.814 |     | 0.814 | 1.208 | 0.953 |     41.3 |     |         1.033 | 
 | 430 Low Mass Ext. Shortwave Absorptance            |     2.167 |     1.840 |     1.840 |      1.929 |      1.874 |     1.704 |     | 1.704 | 2.167 | 1.892 |     24.5 |     |         1.929 | 
 | 440 Low Mass Cavity Albedo                         |           |     4.666 |     3.766 |      4.686 |      4.679 |     4.308 |     | 3.766 | 4.686 | 4.421 |     20.8 |     |         4.686 | 
-| 450 Constant Interior and Exterior Surf Coeffs     |     5.812 |     6.180 |     6.063 |      6.466 |      6.501 |     6.313 |     | 5.812 | 6.501 | 6.223 |     11.1 |     |         6.466 | 
+| 450 Constant Interior and Exterior Surf Coefs      |     5.812 |     6.180 |     6.063 |      6.466 |      6.501 |     6.313 |     | 5.812 | 6.501 | 6.223 |     11.1 |     |         6.466 | 
 | 460 Constant Interior Surface Coefficients         |     5.804 |     6.243 |     5.902 |      6.374 |      6.304 |     6.069 |     | 5.804 | 6.374 | 6.116 |      9.3 |     |         6.374 | 
 | 470 Constant Exterior Surface Coefficients         |     5.695 |     6.388 |     5.570 |      6.444 |      6.407 |     6.320 |     | 5.570 | 6.444 | 6.137 |     14.2 |     |         6.444 | 
 |                                                    | 
@@ -98,7 +98,7 @@
 | 420 Low Mass Internal Gains                        | Jun 26-17 | Jun 26-18 | Jun 26-16 |  Jun 26-18 |  Jun 26-17 | Jun 26-18 |     |       |       |       |          |     |     Jun 26-18 | 
 | 430 Low Mass Ext. Shortwave Absorptance            | Jun 26-16 | Jun 26-15 | Jun 26-15 |  Jun 26-16 |  Jul 17-14 | Jun 26-15 |     |       |       |       |          |     |     Jun 26-16 | 
 | 440 Low Mass Cavity Albedo                         |           |  Oct 1-13 | Oct 11-13 |  Oct 18-14 |  Oct 18-14 | Oct 18-14 |     |       |       |       |          |     |     Oct 18-14 | 
-| 450 Constant Interior and Exterior Surf Coeffs     | Jan 22-15 | Jan 22-14 | Jan 22-13 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
+| 450 Constant Interior and Exterior Surf Coefs      | Jan 22-15 | Jan 22-14 | Jan 22-13 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
 | 460 Constant Interior Surface Coefficients         | Jan 22-15 | Jan 22-14 | Jan 22-13 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
 | 470 Constant Exterior Surface Coefficients         | Jan 22-15 | Jan 22-14 | Jan 22-14 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
 |                                                    | 

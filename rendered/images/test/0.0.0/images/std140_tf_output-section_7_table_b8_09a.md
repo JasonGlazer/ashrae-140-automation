@@ -1,4 +1,4 @@
-# Table B8-9a. Low Mass In-Depth (Cases 395 thru 440) sensitivity Tests - Annual Heating (MWh)
+# Table B8-9a. Low Mass In-Depth (Cases 395 thru 440) Sensitivity Tests - Annual Heating (MWh)
 | Case                              | BSIMAC 9 |    CSE |   DeST | EnergyPlus |  ESP-r | TRNSYS |     |    Min |    Max |   Mean | Dev % $$ |     | TestSoftware1 | 
 |:--------------------------------- | --------:| ------:| ------:| ----------:| ------:| ------:| ---:| ------:| ------:| ------:| --------:| ---:| -------------:| 
 | 400-395 Surf. Conv. & IR          |    1.341 |  1.681 |  1.902 |      1.707 |  1.744 |  1.861 |     |  1.341 |  1.902 |  1.706 |     32.9 |     |         1.707 | 

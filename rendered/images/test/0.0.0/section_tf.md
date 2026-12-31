@@ -47,7 +47,7 @@
 | 420 Low Mass Internal Gains                        |    6.399 | 6.834 |  7.433 |      6.906 | 7.027 |  7.236 |     | 6.399 |  7.433 |  6.973 |     14.8 |     |         6.906 | 
 | 430 Low Mass Ext. Shortwave Absorptance            |    5.171 | 5.454 |  5.954 |      5.620 | 5.545 |  5.851 |     | 5.171 |  5.954 |  5.599 |     14.0 |     |         5.620 | 
 | 440 Low Mass Cavity Albedo                         |          | 4.156 |  4.330 |      4.500 | 4.504 |  4.721 |     | 4.156 |  4.721 |  4.442 |     12.7 |     |         4.500 | 
-| 450 Constant Interior and Exterior Surf Coeffs     |    3.743 | 3.990 |  3.375 |      3.962 | 3.850 |  3.871 |     | 3.375 |  3.990 |  3.799 |     16.2 |     |         3.962 | 
+| 450 Constant Interior and Exterior Surf Coefs      |    3.743 | 3.990 |  3.375 |      3.962 | 3.850 |  3.871 |     | 3.375 |  3.990 |  3.799 |     16.2 |     |         3.962 | 
 | 460 Constant Interior Surface Coefficients         |    3.828 | 4.056 |  3.873 |      4.194 | 4.263 |  4.290 |     | 3.828 |  4.290 |  4.084 |     11.3 |     |         4.194 | 
 | 470 Constant Exterior Surface Coefficients         |    4.042 | 3.899 |  3.540 |      4.094 | 3.960 |  4.075 |     | 3.540 |  4.094 |  3.935 |     14.1 |     |         4.094 | 
 |                                                    | 
@@ -106,7 +106,7 @@ In the Dev % column, a dash (-) means it cannot be calculated because the mean i
 | 420 Low Mass Internal Gains                        |    0.228 | 0.141 | 0.119 |      0.153 | 0.142 |  0.109 |     | 0.109 | 0.228 | 0.149 |     79.8 |     |         0.153 | 
 | 430 Low Mass Ext. Shortwave Absorptance            |    1.084 | 0.906 | 0.944 |      0.856 | 0.953 |  0.739 |     | 0.739 | 1.084 | 0.914 |     37.8 |     |         0.856 | 
 | 440 Low Mass Cavity Albedo                         |          | 3.985 | 3.458 |      4.085 | 4.414 |  3.741 |     | 3.458 | 4.414 | 3.937 |     24.3 |     |         4.085 | 
-| 450 Constant Interior and Exterior Surf Coeffs     |    6.172 | 5.689 | 6.161 |      6.507 | 6.613 |  6.531 |     | 5.689 | 6.613 | 6.279 |     14.7 |     |         6.507 | 
+| 450 Constant Interior and Exterior Surf Coefs      |    6.172 | 5.689 | 6.161 |      6.507 | 6.613 |  6.531 |     | 5.689 | 6.613 | 6.279 |     14.7 |     |         6.507 | 
 | 460 Constant Interior Surface Coefficients         |    6.260 | 5.940 | 5.929 |      6.475 | 6.729 |  6.243 |     | 5.929 | 6.729 | 6.263 |     12.8 |     |         6.475 | 
 | 470 Constant Exterior Surface Coefficients         |    5.987 | 5.644 | 5.649 |      6.029 | 6.005 |  6.056 |     | 5.644 | 6.056 | 5.895 |      7.0 |     |         6.029 | 
 |                                                    | 
@@ -163,7 +163,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 420 Low Mass Internal Gains                        |     3.138 |    3.256 |    3.365 |      3.319 |     3.290 |    3.411 |     | 3.138 | 3.411 | 3.297 |      8.3 |     |         3.319 | 
 | 430 Low Mass Ext. Shortwave Absorptance            |     3.300 |    3.254 |    3.360 |      3.316 |     3.285 |    3.409 |     | 3.254 | 3.409 | 3.321 |      4.7 |     |         3.316 | 
 | 440 Low Mass Cavity Albedo                         |           |    3.027 |    3.060 |      3.219 |     3.237 |    3.374 |     | 3.027 | 3.374 | 3.183 |     10.9 |     |         3.219 | 
-| 450 Constant Interior and Exterior Surf Coeffs     |     2.989 |    2.978 |    2.753 |      3.100 |     3.042 |    3.037 |     | 2.753 | 3.100 | 2.983 |     11.6 |     |         3.100 | 
+| 450 Constant Interior and Exterior Surf Coefs      |     2.989 |    2.978 |    2.753 |      3.100 |     3.042 |    3.037 |     | 2.753 | 3.100 | 2.983 |     11.6 |     |         3.100 | 
 | 460 Constant Interior Surface Coefficients         |     3.055 |    2.971 |    2.980 |      3.091 |     3.101 |    3.160 |     | 2.971 | 3.160 | 3.060 |      6.2 |     |         3.091 | 
 | 470 Constant Exterior Surface Coefficients         |     3.118 |    3.001 |    2.807 |      3.207 |     3.169 |    3.231 |     | 2.807 | 3.231 | 3.089 |     13.7 |     |         3.207 | 
 |                                                    | 
@@ -216,7 +216,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 420 Low Mass Internal Gains                        | Dec 31-24 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 430 Low Mass Ext. Shortwave Absorptance            | Dec 31-24 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 440 Low Mass Cavity Albedo                         |           |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
-| 450 Constant Interior and Exterior Surf Coeffs     |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
+| 450 Constant Interior and Exterior Surf Coefs      |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 460 Constant Interior Surface Coefficients         |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 | 470 Constant Exterior Surface Coefficients         |  Nov 26-8 |  Jan 1-1 |  Jan 1-0 |  Dec 31-24 |   Jan 1-1 |  Jan 1-1 |     |       |       |       |          |     |     Dec 31-24 | 
 |                                                    | 
@@ -275,7 +275,7 @@ In the Dev % column, a dash (-) means it cannot be calculated because the mean i
 | 420 Low Mass Internal Gains                        |     1.208 |     0.909 |     0.917 |      1.033 |      0.836 |     0.814 |     | 0.814 | 1.208 | 0.953 |     41.3 |     |         1.033 | 
 | 430 Low Mass Ext. Shortwave Absorptance            |     2.167 |     1.840 |     1.840 |      1.929 |      1.874 |     1.704 |     | 1.704 | 2.167 | 1.892 |     24.5 |     |         1.929 | 
 | 440 Low Mass Cavity Albedo                         |           |     4.666 |     3.766 |      4.686 |      4.679 |     4.308 |     | 3.766 | 4.686 | 4.421 |     20.8 |     |         4.686 | 
-| 450 Constant Interior and Exterior Surf Coeffs     |     5.812 |     6.180 |     6.063 |      6.466 |      6.501 |     6.313 |     | 5.812 | 6.501 | 6.223 |     11.1 |     |         6.466 | 
+| 450 Constant Interior and Exterior Surf Coefs      |     5.812 |     6.180 |     6.063 |      6.466 |      6.501 |     6.313 |     | 5.812 | 6.501 | 6.223 |     11.1 |     |         6.466 | 
 | 460 Constant Interior Surface Coefficients         |     5.804 |     6.243 |     5.902 |      6.374 |      6.304 |     6.069 |     | 5.804 | 6.374 | 6.116 |      9.3 |     |         6.374 | 
 | 470 Constant Exterior Surface Coefficients         |     5.695 |     6.388 |     5.570 |      6.444 |      6.407 |     6.320 |     | 5.570 | 6.444 | 6.137 |     14.2 |     |         6.444 | 
 |                                                    | 
@@ -328,7 +328,7 @@ In the Dev % column, a dash (-) means it cannot be calculated because the mean i
 | 420 Low Mass Internal Gains                        | Jun 26-17 | Jun 26-18 | Jun 26-16 |  Jun 26-18 |  Jun 26-17 | Jun 26-18 |     |       |       |       |          |     |     Jun 26-18 | 
 | 430 Low Mass Ext. Shortwave Absorptance            | Jun 26-16 | Jun 26-15 | Jun 26-15 |  Jun 26-16 |  Jul 17-14 | Jun 26-15 |     |       |       |       |          |     |     Jun 26-16 | 
 | 440 Low Mass Cavity Albedo                         |           |  Oct 1-13 | Oct 11-13 |  Oct 18-14 |  Oct 18-14 | Oct 18-14 |     |       |       |       |          |     |     Oct 18-14 | 
-| 450 Constant Interior and Exterior Surf Coeffs     | Jan 22-15 | Jan 22-14 | Jan 22-13 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
+| 450 Constant Interior and Exterior Surf Coefs      | Jan 22-15 | Jan 22-14 | Jan 22-13 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
 | 460 Constant Interior Surface Coefficients         | Jan 22-15 | Jan 22-14 | Jan 22-13 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
 | 470 Constant Exterior Surface Coefficients         | Jan 22-15 | Jan 22-14 | Jan 22-14 |  Jan 22-14 |  Jan 22-14 | Jan 22-14 |     |       |       |       |          |     |     Jan 22-14 | 
 |                                                    | 
@@ -338,15 +338,15 @@ In the Dev % column, a dash (-) means it cannot be calculated because the mean i
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B8-5a. Free-Float Temperature Output Maximum Annual Hourly Integrated Zone Temperature (C)
+# Table B8-5a. Free-Float Temperature Output Maximum Annual Hourly Integrated Zone Temperature (°C)
 | Case                                          |  BSIMAC 9 |       CSE |      DeST | EnergyPlus |     ESP-r |    TRNSYS |     |  Min |  Max | Mean | Dev % $$ |     | TestSoftware1 | 
 |:--------------------------------------------- | ---------:| ---------:| ---------:| ----------:| ---------:| ---------:| ---:| ----:| ----:| ----:| --------:| ---:| -------------:| 
 | 600FF - Low Mass Building with South Windows  |      63.4 |      68.4 |      65.0 |       63.8 |      64.6 |      62.4 |     | 62.4 | 68.4 | 64.6 |      9.3 |     |          63.8 | 
 | 900FF - High Mass Building with South Windows |      46.0 |      45.1 |      44.5 |       44.3 |      44.3 |      43.3 |     | 43.3 | 46.0 | 44.6 |      6.2 |     |          44.3 | 
 | 650FF - Case 600FF with Night Ventilation     |      62.1 |      66.8 |      62.6 |       62.5 |      63.3 |      61.1 |     | 61.1 | 66.8 | 63.1 |      9.1 |     |          62.5 | 
 | 950FF - Case 900FF with Night Ventilation     |      37.1 |      36.8 |      36.4 |       36.7 |      36.4 |      36.1 |     | 36.1 | 37.1 | 36.6 |      2.7 |     |          36.7 | 
-| 680FF - Case 600FF with More Insulation       |      72.5 |      78.5 |      75.0 |       70.1 |      72.2 |      69.8 |     | 69.8 | 78.5 | 73.0 |     12.0 |     |          70.1 | 
-| 980FF - Case 900FF with More Insulation       |      49.7 |      52.2 |      52.8 |       49.6 |      50.2 |      48.5 |     | 48.5 | 52.8 | 50.5 |      8.5 |     |          49.6 | 
+| 680FF - Case 600FF with Increased Insulation  |      72.5 |      78.5 |      75.0 |       70.1 |      72.2 |      69.8 |     | 69.8 | 78.5 | 73.0 |     12.0 |     |          70.1 | 
+| 980FF - Case 900FF with Increased Insulation  |      49.7 |      52.2 |      52.8 |       49.6 |      50.2 |      48.5 |     | 48.5 | 52.8 | 50.5 |      8.5 |     |          49.6 | 
 | 960 - Sunspace                                |           |      48.9 |      53.2 |       49.9 |      49.5 |      48.1 |     | 48.1 | 53.2 | 49.9 |     10.2 |     |          49.9 | 
 |                                               | 
 | Time Stamps                                   | 
@@ -355,22 +355,22 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 900FF - High Mass Building with South Windows |  Oct 1-17 |  Sep 4-15 | Sep 11-15 |  Sep 12-15 | Sep 12-16 | Sep 12-15 |     |      |      |      |          |     |     Sep 12-15 | 
 | 650FF - Case 600FF with Night Ventilation     | Oct 18-17 |  Oct 1-16 | Oct 11-15 |  Oct 18-16 |  Oct 1-16 |  Oct 1-15 |     |      |      |      |          |     |     Oct 18-16 | 
 | 950FF - Case 900FF with Night Ventilation     |  Oct 1-17 | Sep 11-15 | Sep 11-15 |  Sep 11-16 |  Aug 5-16 | Sep 11-16 |     |      |      |      |          |     |     Sep 11-16 | 
-| 680FF - Case 600FF with More Insulation       | Jan 22-17 | Jan 22-16 | Oct 12-15 |  Jan 22-16 | Oct 12-16 | Jan 22-16 |     |      |      |      |          |     |     Jan 22-16 | 
-| 980FF - Case 900FF with More Insulation       |  Oct 1-17 | Sep 12-15 | Oct 21-14 |  Sep 12-16 | Sep 12-15 | Sep 12-15 |     |      |      |      |          |     |     Sep 12-16 | 
+| 680FF - Case 600FF with Increased Insulation  | Jan 22-17 | Jan 22-16 | Oct 12-15 |  Jan 22-16 | Oct 12-16 | Jan 22-16 |     |      |      |      |          |     |     Jan 22-16 | 
+| 980FF - Case 900FF with Increased Insulation  |  Oct 1-17 | Sep 12-15 | Oct 21-14 |  Sep 12-16 | Sep 12-15 | Sep 12-15 |     |      |      |      |          |     |     Sep 12-16 | 
 | 960 - Sunspace                                |           |  Oct 2-16 | Oct 20-14 |  Oct 12-15 | Oct 12-15 | Oct 12-15 |     |      |      |      |          |     |     Oct 12-15 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B8-5b. Free-Float Temperature Output Minimum Annual Hourly Integrated Zone Temperature (C)
+# Table B8-5b. Free-Float Temperature Output Minimum Annual Hourly Integrated Zone Temperature (°C)
 | Case                                          |  BSIMAC 9 |     CSE |      DeST | EnergyPlus |   ESP-r |    TRNSYS |     |   Min |   Max |  Mean | Dev % $$ |     | TestSoftware1 | 
 |:--------------------------------------------- | ---------:| -------:| ---------:| ----------:| -------:| ---------:| ---:| -----:| -----:| -----:| --------:| ---:| -------------:| 
 | 600FF - Low Mass Building with South Windows  |      -9.9 |   -12.9 |     -13.5 |      -12.6 |   -13.5 |     -13.8 |     | -13.8 |  -9.9 | -12.7 |     31.1 |     |         -12.6 | 
 | 900FF - High Mass Building with South Windows |       0.6 |     2.2 |       1.3 |        1.2 |     1.6 |       0.6 |     |   0.6 |   2.2 |   1.3 |    124.2 |     |           1.2 | 
 | 650FF - Case 600FF with Night Ventilation     |     -16.7 |   -17.8 |     -17.4 |      -17.1 |   -17.5 |     -17.5 |     | -17.8 | -16.7 | -17.3 |      6.1 |     |         -17.1 | 
 | 950FF - Case 900FF with Night Ventilation     |     -13.2 |   -13.2 |     -13.4 |      -12.8 |   -12.5 |     -12.8 |     | -13.4 | -12.5 | -13.0 |      6.6 |     |         -12.8 | 
-| 680FF - Case 600FF with More Insulation       |      -5.7 |    -6.2 |      -6.9 |       -7.1 |    -7.2 |      -8.1 |     |  -8.1 |  -5.7 |  -6.9 |     34.6 |     |          -7.0 | 
-| 980FF - Case 900FF with More Insulation       |       7.3 |    12.5 |      12.4 |        9.9 |    10.5 |       9.5 |     |   7.3 |  12.5 |  10.4 |     50.6 |     |           9.9 | 
+| 680FF - Case 600FF with Increased Insulation  |      -5.7 |    -6.2 |      -6.9 |       -7.1 |    -7.2 |      -8.1 |     |  -8.1 |  -5.7 |  -6.9 |     34.6 |     |          -7.0 | 
+| 980FF - Case 900FF with Increased Insulation  |       7.3 |    12.5 |      12.4 |        9.9 |    10.5 |       9.5 |     |   7.3 |  12.5 |  10.4 |     50.6 |     |           9.9 | 
 | 960 - Sunspace                                |           |     8.0 |       6.7 |        5.1 |     5.0 |       4.2 |     |   4.2 |   8.0 |   5.8 |     65.0 |     |           5.1 | 
 |                                               | 
 | Time Stamps                                   | 
@@ -379,22 +379,22 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 | 900FF - High Mass Building with South Windows |  Feb 8-11 | Feb 9-7 |   Feb 9-7 |    Feb 9-7 | Feb 9-7 |   Feb 9-7 |     |       |       |       |          |     |       Feb 9-7 | 
 | 650FF - Case 600FF with Night Ventilation     | Dec 31-24 | Jan 1-1 | Dec 30-23 |  Dec 31-24 | Jan 1-1 | Dec 31-24 |     |       |       |       |          |     |     Dec 31-24 | 
 | 950FF - Case 900FF with Night Ventilation     | Dec 31-24 | Jan 1-1 | Dec 30-23 |    Feb 9-7 | Feb 9-6 |   Feb 9-6 |     |       |       |       |          |     |       Feb 9-7 | 
-| 680FF - Case 600FF with More Insulation       |  Feb 8-11 | Feb 9-7 |   Feb 9-7 |    Feb 9-7 | Feb 9-7 |   Feb 9-7 |     |       |       |       |          |     |       Feb 9-7 | 
-| 980FF - Case 900FF with More Insulation       |  Feb 8-11 | Nov 4-7 |   Nov 5-6 |    Nov 4-7 | Nov 4-8 |   Nov 4-7 |     |       |       |       |          |     |       Nov 4-7 | 
+| 680FF - Case 600FF with Increased Insulation  |  Feb 8-11 | Feb 9-7 |   Feb 9-7 |    Feb 9-7 | Feb 9-7 |   Feb 9-7 |     |       |       |       |          |     |       Feb 9-7 | 
+| 980FF - Case 900FF with Increased Insulation  |  Feb 8-11 | Nov 4-7 |   Nov 5-6 |    Nov 4-7 | Nov 4-8 |   Nov 4-7 |     |       |       |       |          |     |       Nov 4-7 | 
 | 960 - Sunspace                                |           | Feb 9-8 |   Feb 9-6 |    Feb 9-7 | Feb 9-7 |   Feb 9-7 |     |       |       |       |          |     |       Feb 9-7 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B8-5c. Free-Float Temperature Output Average Annual Hourly Integrated Zone Temperature (C)
+# Table B8-5c. Free-Float Temperature Output Average Annual Hourly Integrated Zone Temperature (°C)
 | Case                                          | BSIMAC 9 |  CSE | DeST | EnergyPlus | ESP-r | TRNSYS |     |  Min |  Max | Mean | Dev % $$ |     | TestSoftware1 | 
 |:--------------------------------------------- | --------:| ----:| ----:| ----------:| -----:| ------:| ---:| ----:| ----:| ----:| --------:| ---:| -------------:| 
 | 600FF - Low Mass Building with South Windows  |     26.1 | 25.6 | 25.3 |       24.9 |  25.3 |   24.3 |     | 24.3 | 26.1 | 25.2 |      7.3 |     |          24.9 | 
 | 900FF - High Mass Building with South Windows |     25.5 | 25.7 | 25.2 |       25.1 |  25.3 |   24.5 |     | 24.5 | 25.7 | 25.2 |      4.9 |     |          25.1 | 
 | 650FF - Case 600FF with Night Ventilation     |     17.6 | 18.5 | 18.0 |       18.4 |  18.9 |   18.4 |     | 17.6 | 18.9 | 18.3 |      7.3 |     |          18.4 | 
 | 950FF - Case 900FF with Night Ventilation     |     15.0 | 14.7 | 14.3 |       14.8 |  14.8 |   14.7 |     | 14.3 | 15.0 | 14.7 |      4.4 |     |          14.8 | 
-| 680FF - Case 600FF with More Insulation       |     31.8 | 33.1 | 33.3 |       31.0 |  31.7 |   30.2 |     | 30.2 | 33.3 | 31.8 |      9.8 |     |          31.0 | 
-| 980FF - Case 900FF with More Insulation       |     30.7 | 33.3 | 33.3 |       31.2 |  31.8 |   30.5 |     | 30.5 | 33.3 | 31.8 |      8.8 |     |          31.2 | 
+| 680FF - Case 600FF with Increased Insulation  |     31.8 | 33.1 | 33.3 |       31.0 |  31.7 |   30.2 |     | 30.2 | 33.3 | 31.8 |      9.8 |     |          31.0 | 
+| 980FF - Case 900FF with Increased Insulation  |     30.7 | 33.3 | 33.3 |       31.2 |  31.8 |   30.5 |     | 30.5 | 33.3 | 31.8 |      8.8 |     |          31.2 | 
 | 960 - Sunspace                                |          | 28.6 | 29.4 |       27.7 |  27.7 |   26.8 |     | 26.8 | 29.4 | 28.1 |      9.5 |     |          27.7 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
@@ -628,7 +628,7 @@ In the Dev % column, >> means above 250%.
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B8-9a. Low Mass In-Depth (Cases 395 thru 440) sensitivity Tests - Annual Heating (MWh)
+# Table B8-9a. Low Mass In-Depth (Cases 395 thru 440) Sensitivity Tests - Annual Heating (MWh)
 | Case                              | BSIMAC 9 |    CSE |   DeST | EnergyPlus |  ESP-r | TRNSYS |     |    Min |    Max |   Mean | Dev % $$ |     | TestSoftware1 | 
 |:--------------------------------- | --------:| ------:| ------:| ----------:| ------:| ------:| ---:| ------:| ------:| ------:| --------:| ---:| -------------:| 
 | 400-395 Surf. Conv. & IR          |    1.341 |  1.681 |  1.902 |      1.707 |  1.744 |  1.861 |     |  1.341 |  1.902 |  1.706 |     32.9 |     |         1.707 | 
@@ -832,7 +832,7 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B8-16. Sky Temperatures Output, Case 600
+# Table B8-16. Sky Temperature Output, Case 600
 | Case                             | BSIMAC 9 |       CSE |      DeST | EnergyPlus |     ESP-r |    TRNSYS | TestSpec-Alt |     |   Min |   Max |  Mean | Dev % $$ |     | TestSoftware1 | 
 |:-------------------------------- | --------:| ---------:| ---------:| ----------:| ---------:| ---------:| ------------:| ---:| -----:| -----:| -----:| --------:| ---:| -------------:| 
 | Annual Hourly Integrated Average |          |      -3.9 |      -5.9 |       -2.0 |      -5.2 |      -5.1 |         -5.9 |     |  -5.9 |  -2.0 |  -4.7 |     83.2 |     |          -2.0 | 
@@ -848,33 +848,33 @@ $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 
 
-# Table B8-16. Sky Temperatures Output, Case 600
-| Case                | Parameter | Annual Hourly<br>Integrated Average | Annual Hourly<br>Integrated Minimum | Annual Hourly<br>Integrated Maximum | 
-|:------------------- | ---------:| -----------------------------------:| -----------------------------------:| -----------------------------------:| 
-| BSIMAC 9            |      T(C) | 
-| CSE                 |      T(C) |                                -3.9 |                               -46.2 |                                30.1 | 
-| DeST                |      T(C) |                                -5.9 |                               -46.9 |                                24.6 | 
-| EnergyPlus          |      T(C) |                                -2.0 |                               -38.0 |                                24.7 | 
-| ESP-r               |      T(C) |                                -5.2 |                               -46.9 |                                26.7 | 
-| TRNSYS              |      T(C) |                                -5.1 |                               -46.2 |                                26.0 | 
-| TestSpec-Alt        |      T(C) |                                -5.9 |                               -46.9 |                                24.6 | 
-|                     | 
-| Min                 |      T(C) |                                -5.9 |                               -46.9 |                                24.6 | 
-| Max                 |      T(C) |                                -2.0 |                               -38.0 |                                30.1 | 
-| Mean                |      T(C) |                                -4.7 |                               -45.2 |                                26.1 | 
-| (Max-Min)/Mean [^1] |        %  |                                83.2 |                                19.8 |                                20.9 | 
-|                     | 
-| TestSoftware1       |      T(C) |                                -2.0 |                               -38.0 |                                24.7 | 
-|                     | 
-| BSIMAC 9            | Mo Day Hr |                                     | 
-| CSE                 | Mo Day Hr |                                     |                           Dec 31 24 |                           Jun 13 15 | 
-| DeST                | Mo Day Hr |                                     |                           Dec 31 23 |                            Aug 4 15 | 
-| EnergyPlus          | Mo Day Hr |                                     |                           Dec 31 24 |                            Aug 4 16 | 
-| ESP-r               | Mo Day Hr |                                     |                           Dec 31 23 |                            Aug 4 15 | 
-| TRNSYS              | Mo Day Hr |                                     |                           Dec 31 24 |                           Jun 13 18 | 
-|                     | Mo Day Hr | 
-|                     | 
-| TestSoftware1       | Mo Day Hr |                                     |                           Dec 31 24 |                            Aug 4 16 | 
+# Table B8-16. Sky Temperature Output, Case 600
+| Case              | Parameter | Annual Hourly<br>Integrated Average | Annual Hourly<br>Integrated Minimum | Annual Hourly<br>Integrated Maximum | 
+|:----------------- | ---------:| -----------------------------------:| -----------------------------------:| -----------------------------------:| 
+| BSIMAC 9          |    T (°C) | 
+| CSE               |    T (°C) |                                -3.9 |                               -46.2 |                                30.1 | 
+| DeST              |    T (°C) |                                -5.9 |                               -46.9 |                                24.6 | 
+| EnergyPlus        |    T (°C) |                                -2.0 |                               -38.0 |                                24.7 | 
+| ESP-r             |    T (°C) |                                -5.2 |                               -46.9 |                                26.7 | 
+| TRNSYS            |    T (°C) |                                -5.1 |                               -46.2 |                                26.0 | 
+| TestSpec-Alt      |    T (°C) |                                -5.9 |                               -46.9 |                                24.6 | 
+|                   | 
+| Min               |    T (°C) |                                -5.9 |                               -46.9 |                                24.6 | 
+| Max               |    T (°C) |                                -2.0 |                               -38.0 |                                30.1 | 
+| Mean              |    T (°C) |                                -4.7 |                               -45.2 |                                26.1 | 
+| (Max-Min)/Mean $$ |        %  |                                83.2 |                                19.8 |                                20.9 | 
+|                   | 
+| TestSoftware1     |    T (°C) |                                -2.0 |                               -38.0 |                                24.7 | 
+|                   | 
+| BSIMAC 9          | Mo Day Hr |                                     | 
+| CSE               | Mo Day Hr |                                     |                           Dec 31 24 |                           Jun 13 15 | 
+| DeST              | Mo Day Hr |                                     |                           Dec 31 23 |                            Aug 4 15 | 
+| EnergyPlus        | Mo Day Hr |                                     |                           Dec 31 24 |                            Aug 4 16 | 
+| ESP-r             | Mo Day Hr |                                     |                           Dec 31 23 |                            Aug 4 15 | 
+| TRNSYS            | Mo Day Hr |                                     |                           Dec 31 24 |                           Jun 13 18 | 
+|                   | Mo Day Hr | 
+|                   | 
+| TestSoftware1     | Mo Day Hr |                                     |                           Dec 31 24 |                            Aug 4 16 | 
 
 $$ ABS[ (Max-Min) / (Mean of Example Simulation Results)]
 

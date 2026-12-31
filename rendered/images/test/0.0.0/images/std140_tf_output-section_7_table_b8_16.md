@@ -1,4 +1,4 @@
-# Table B8-16. Sky Temperatures Output, Case 600
+# Table B8-16. Sky Temperature Output, Case 600
 | Case                             | BSIMAC 9 |       CSE |      DeST | EnergyPlus |     ESP-r |    TRNSYS | TestSpec-Alt |     |   Min |   Max |  Mean | Dev % $$ |     | TestSoftware1 | 
 |:-------------------------------- | --------:| ---------:| ---------:| ----------:| ---------:| ---------:| ------------:| ---:| -----:| -----:| -----:| --------:| ---:| -------------:| 
 | Annual Hourly Integrated Average |          |      -3.9 |      -5.9 |       -2.0 |      -5.2 |      -5.1 |         -5.9 |     |  -5.9 |  -2.0 |  -4.7 |     83.2 |     |          -2.0 | 

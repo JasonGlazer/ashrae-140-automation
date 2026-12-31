@@ -1,4 +1,4 @@
-# Table B16.5.2-6b. Various Annual Means - Indoor Dry Bulb (C)
+# Table B16.5.2-6b. Various Annual Means - Indoor Dry Bulb (°C)
 | Case          | TRNSYS-TUD | DOE-2.2 NT42j | DOE-2.1E ESTSC 120 | ENERGYPLUS | CODYRUN | HOT3000 |     |   Min |   Max |  Mean | Dev % $$ |     | TEST 0.0.0 | 
 |:------------- | ----------:| -------------:| ------------------:| ----------:| -------:| -------:| ---:| -----:| -----:| -----:| --------:| ---:| ----------:| 
 | CE300         |      23.62 |         24.06 |              24.06 |      24.09 |   24.08 |   23.99 |     | 23.62 | 24.09 | 23.98 |      1.9 |     |      24.06 | 

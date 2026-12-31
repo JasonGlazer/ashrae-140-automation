@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 matplotlib.use('Agg')
 this_script_path = pathlib.Path(__file__)
 sys.path.append(str(this_script_path.parent.parent.joinpath('src', )))
-from src.main import create_images, main
+from src.main import create_images, create_markdown, main
 from src.graphics_renderer import GraphicsRenderer
 from src.input_processor import InputProcessor
 from src.descriptors import ASHRAE140FileNotFoundError
@@ -112,6 +112,20 @@ class TestInputProcessor(unittest.TestCase):
             text = pathlib.Path(directory, 'program', '1', 'images', 'std140_output-table.md').read_text()
         dev_index = table[0].index('Dev % $$')
         return [row[dev_index] for row in table[1:]], text
+
+    def test_degree_symbol_is_written_as_utf_8(self):
+        # the default encoding depends on the computer, but GitHub always shows the files as UTF-8
+        gr = GraphicsRenderer.__new__(GraphicsRenderer)
+        gr.model_results_file = pathlib.Path('processed', 'program', '1', 'std140_he_output.json')
+        with tempfile.TemporaryDirectory() as directory:
+            images = pathlib.Path(directory, 'rendered', 'images')
+            gr._make_markdown_from_table('table', 'Temperature (°C)', [['Case'], ['HE210']], [], images)
+            with mock.patch('src.main.root_directory', pathlib.Path(directory)):
+                create_markdown(gr.model_results_file)
+            for file in ('images/std140_he_output-table.md', 'section_he.md'):
+                with self.subTest(file=file):
+                    self.assertIn('# Temperature (°C)', images.joinpath('program', '1', file).read_bytes().decode('utf-8'))
+        return
 
     def test_dev_percent_symbols_have_footnotes(self):
         above_note = 'In the Dev % column, >> means above 250%.'
@@ -218,6 +232,24 @@ class TestInputProcessor(unittest.TestCase):
                     self.assertEqual(list(line.get_ydata()), gr.test_spec_alt_hourly[day])
         return
 
+    def test_tf_alternative_sky_temperature_table_marks_its_footnote(self):
+        def get_results(name, temperature):
+            time_stamp = {'C': temperature, 'Month': 'Jan', 'Day': 1, 'Hour': 5}
+            return {'identifying_information': {'software_name': name},
+                    'sky_temperature_output': {'600': dict.fromkeys(('Average', 'Minimum', 'Maximum'), time_stamp)}}
+
+        gr = GraphicsRenderer.__new__(GraphicsRenderer)
+        gr.json_data = {'a': get_results('Program', -10.0), 'b': get_results('Tested', -20.0)}
+        gr._make_markdown_from_table = mock.Mock()
+        gr.render_section_tf_table_b8_16_alt()
+        _, _, table, footnotes = gr._make_markdown_from_table.call_args.args
+        # the footnote starts with the mark that is used in the table
+        marked_rows = [row for row in table if row[0].endswith(' ' + footnotes[0].split()[0])]
+        self.assertEqual([row[0] for row in marked_rows], ['(Max-Min)/Mean $$'])
+        # the mean of -10.0 and -5.9
+        self.assertEqual(marked_rows[0][2], '51.6')
+        return
+
     def get_ce_b_renderer(self, keys, programs):
         """ Get a renderer with annual results of 100 for all cases except for the changed values of each program """
         cases = [
@@ -256,6 +288,22 @@ class TestInputProcessor(unittest.TestCase):
         self.assertEqual(get_bars(gr.render_section_ce_b_chart_b16_5_2_18), {
             **set_up, **dry_coil,
             'CE360-CE300, Overload': 400.0, 'CE500-CE300, 0%OA': 200.0, 'CE510-CE500, PLR': 800.0})
+        return
+
+    def test_ce_b_specific_day_labels(self):
+        gr = self.get_ce_b_renderer(keys=[], programs={'Program': {}, 'Other': {}, 'Tested': {}})
+        for json_obj in gr.json_data.values():
+            for case in ('ce500', 'ce530'):
+                json_obj[case + '_avg_daily'] = {'April 30': {'cop2': 3.0}, 'June 25': {'cop2': 2.0}}
+        gr.render_section_ce_b_table_b16_5_2_09b()
+        _, _, table, _ = gr._make_markdown_from_table.call_args.args
+        self.assertEqual([row[0] for row in table[1:]], [
+            'CE500 April 30', 'CE500 June 25', 'Delta CE500', 'CE530 April 30', 'CE530 June 25', 'Delta CE530'])
+        _, data_table, labels = gr._create_plotly_bar.call_args.args[:3]
+        self.assertEqual(labels, [
+            'CE500 April 30', 'CE500 June 25', 'CE500 ODB Sensitivity',
+            'CE530 April 30', 'CE530 June 25', 'CE530 ODB Sensitivity'])
+        self.assertEqual([row[0] for row in data_table], [3.0, 2.0, -1.0] * 2)
         return
 
     def test_ce_b_humidity_differences_have_a_note(self):

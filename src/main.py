@@ -218,7 +218,7 @@ def create_markdown(input_file):
             sorted_files.append(img)
 
     # write to markdown files
-    md_file = open(pathlib.Path.joinpath(destination_directory, 'section_' + section + '.md'), 'w')
+    md_file = open(pathlib.Path.joinpath(destination_directory, 'section_' + section + '.md'), 'w', encoding='utf-8')
     section_headers = {
         'tf': '# Section 7 - Building Thermal Envelope and Fabric Load Tests\n',
         'ce_a': '# Section 9 - HVAC Equipment Performance Tests CE100 through CE200\n',
@@ -231,7 +231,7 @@ def create_markdown(input_file):
     md_table_files.sort()
     md_file.write('\n')
     for md_table_file in md_table_files:
-        with open(pathlib.Path.joinpath(destination_directory, 'images', md_table_file), 'r') as f:
+        with open(pathlib.Path.joinpath(destination_directory, 'images', md_table_file), 'r', encoding='utf-8') as f:
             md_file.write(f.read())
 
     for png in sorted_files:
