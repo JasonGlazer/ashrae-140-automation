@@ -142,18 +142,25 @@ class TestInputProcessor(unittest.TestCase):
         self.assertIn('a dash (-) means', text)
         return
 
-    def test_ce_b_delta_chart_scaling(self):
+    def get_ce_b_renderer(self, keys, programs):
+        """ Get a renderer with annual results of 100 for all cases except for the changed values of each program """
         cases = [
             'CE300', 'CE310', 'CE320', 'CE330', 'CE340', 'CE350', 'CE360', 'CE400', 'CE410', 'CE420', 'CE430', 'CE440',
             'CE500', 'CE500 May-Sep', 'CE510 May-Sep', 'CE520', 'CE525', 'CE530', 'CE540', 'CE545']
-        values = dict.fromkeys(cases, 100.0)
-        values.update({'CE350': 140.0, 'CE360': 500.0, 'CE500': 300.0, 'CE510 May-Sep': 900.0})
-        keys = ['cooling_energy_total_kWh', 'evaporator_load_sensible_kWh', 'evaporator_load_latent_kWh']
         gr = GraphicsRenderer.__new__(GraphicsRenderer)
-        gr.json_data = {'program': {
-            'identifying_information': {'software_name': 'Program'},
-            'annual_sums_means': {case: dict.fromkeys(keys, value) for case, value in values.items()}}}
+        gr._section_type = 'CE_b'
+        gr.json_data = {program: {
+            'identifying_information': {'software_name': program},
+            'annual_sums_means': {case: dict.fromkeys(keys, changed_values.get(case, 100.0)) for case in cases}}
+            for program, changed_values in programs.items()}
         gr._create_plotly_bar = mock.Mock()
+        gr._make_markdown_from_table = mock.Mock()
+        return gr
+
+    def test_ce_b_delta_chart_scaling(self):
+        gr = self.get_ce_b_renderer(
+            keys=['cooling_energy_total_kWh', 'evaporator_load_sensible_kWh', 'evaporator_load_latent_kWh'],
+            programs={'Program': {'CE350': 140.0, 'CE360': 500.0, 'CE500': 300.0, 'CE510 May-Sep': 900.0}})
 
         def get_bars(render_function):
             """ Get the bars that are not zero as a dictionary of label and value """
@@ -173,6 +180,24 @@ class TestInputProcessor(unittest.TestCase):
         self.assertEqual(get_bars(gr.render_section_ce_b_chart_b16_5_2_18), {
             **set_up, **dry_coil,
             'CE360-CE300, Overload': 400.0, 'CE500-CE300, 0%OA': 200.0, 'CE510-CE500, PLR': 800.0})
+        return
+
+    def test_ce_b_humidity_differences_have_a_note(self):
+        # the DOE programs have May-Sep results but no annual result for CE500
+        gr = self.get_ce_b_renderer(
+            keys=['zone_humidity_ratio_kg_kg', 'zone_relative_humidity_perc', 'cop2'],
+            programs={'DOE': {'CE500': float('nan'), 'CE510 May-Sep': 99.0}, 'EnergyPlus': {}, 'Tested': {}})
+        for render_function in (gr.render_section_ce_b_table_b16_5_2_21a, gr.render_section_ce_b_table_b16_5_2_21b):
+            render_function()
+            _, _, table, footnotes = gr._make_markdown_from_table.call_args.args
+            doe_values = {row[0]: row[1] for row in table[1:]}
+            self.assertEqual(float(doe_values['CE510-CE500']), -1.0)
+            self.assertEqual(doe_values['CE530-CE500'], 'nan')
+            self.assertIn(gr.doe_humidity_note, footnotes)
+        gr.render_section_ce_b_table_b16_5_2_20a()
+        self.assertNotIn(gr.doe_humidity_note, gr._make_markdown_from_table.call_args.args[3])
+        gr.render_section_ce_b_chart_b16_5_2_38()
+        self.assertEqual(gr._create_plotly_bar.call_args.kwargs['note'], gr.doe_humidity_note)
         return
 
     def test_no_specified_file_returns_error(self):
